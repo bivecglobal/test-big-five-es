@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas). Edición Hispanohablante"
+message: "Si utiliza este manual, el cuadernillo panhispánico (items_v1.0), las tablas de baremos, el libro Excel o las herramientas de calificación, cite oficialmente esta obra."
+type: software
+authors:
+  - family-names: "Imbaquingo Castro"
+    given-names: "Jaime Alexander"
+    orcid: "https://orcid.org/0009-0001-3526-946X"
+    affiliation: "BIVEC Open Lab (Ecuador)"
+version: "1.3.0"
+date-released: "2026-03-31"
+doi: "10.5281/zenodo.25072172"
+url: "https://github.com/bivecglobal/test-big-five-es"
+repository-code: "https://github.com/bivecglobal/test-big-five-es"
+license: "CC-BY-SA-4.0"
+keywords:
+  - "Test de Personalidad Big Five"
+  - "Cuestionario de los Cinco Factores"
+  - "IPIP-NEO-120"
+  - "30 facetas"
+  - "baremos hispanohablantes"
+  - "psicometria abierta"
+  - "BIVEC Open Lab"
+preferred-citation:
+  type: manual
+  title: "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas). Edición Hispanohablante (Primera Edición · Versión 1.3)"
+  authors:
+    - family-names: "Imbaquingo Castro"
+      given-names: "Jaime Alexander"
+      orcid: "https://orcid.org/0009-0001-3526-946X"
+  year: 2026
+  publisher:
+    name: "BIVEC Open Lab"
+  doi: "10.5281/zenodo.25072172"
+  url: "https://doi.org/10.5281/zenodo.25072172"
