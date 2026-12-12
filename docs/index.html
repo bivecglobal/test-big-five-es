@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test de Personalidad Big Five Online Gratis (BF-ES · 120 Ítems · 30 Facetas) — Manual PDF, Baremos y Excel | BIVEC Open Lab</title>
-  <meta name="description" content="Realiza gratis el Test de Personalidad Big Five en español (BF-ES / IPIP-NEO-120, 30 facetas) en celular o PC, o descarga el Manual Técnico PDF, Baremos hispanohablantes (N=2.518), Excel automatizado y sintaxis SPSS. Autor: Jaime Alexander Imbaquingo Castro (2026, BIVEC Open Lab).">
+  <title>Test de Personalidad Big Five en Español (BF-ES · 120 Ítems · 30 Facetas) — Aplicación Online, Manual PDF y Baremos | BIVEC Open Lab</title>
+  <meta name="description" content="Aplica gratis el Test de Personalidad Big Five en español (BF-ES / IPIP-NEO-120, 30 facetas) en celular o PC, o descarga el Manual Técnico PDF, Baremos hispanohablantes (N=2.518), Excel automatizado y sintaxis SPSS. BIVEC Open Lab (2026).">
   <link rel="canonical" href="https://bivecglobal.github.io/test-big-five-es/">
 
-  <!-- OPEN GRAPH / REDES SOCIALES -->
+  <!-- OPEN GRAPH -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Test de Personalidad Big Five (BF-ES · 120 Ítems · 30 Facetas) — Test Online, Manual PDF y Excel">
-  <meta property="og:description" content="Evaluación gratuita y abierta de los Cinco Factores (IPIP-NEO-120) en español con baremos hispanohablantes (N=2.518), calificador web, Excel automatizado y SPSS.">
+  <meta property="og:title" content="Test de Personalidad Big Five (BF-ES · 120 Ítems · 30 Facetas) — BIVEC Open Lab">
+  <meta property="og:description" content="Evaluación psicométrica abierta de los Cinco Factores (IPIP-NEO-120) en español: aplicación online, baremos hispanohablantes (N=2.518), Manual PDF, Excel automatizado y SPSS.">
   <meta property="og:url" content="https://bivecglobal.github.io/test-big-five-es/">
 
-  <!-- ETIQUETAS OFICIALES GOOGLE SCHOLAR / HIGHWIRE PRESS -->
+  <!-- METADATOS GOOGLE SCHOLAR / HIGHWIRE PRESS -->
   <meta name="citation_title" content="Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante">
   <meta name="citation_author" content="Imbaquingo Castro, Jaime Alexander">
   <meta name="citation_publication_date" content="2026/12/12">
@@ -23,7 +23,7 @@
   <meta name="citation_language" content="es">
   <meta name="citation_pdf_url" content="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf">
 
-  <!-- DATOS ESTRUCTURADOS JSON-LD (SCHOLARLY + FAQ PARA GOOGLE E IA) -->
+  <!-- JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +51,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Es gratis y legal usar el Test Big Five (BF-ES) en tesis universitarias y DSpace?",
+            "name": "¿Es legal usar el Test Big Five (BF-ES) en tesis universitarias y DSpace?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Sí. Los 120 reactivos provienen del dominio público IPIP-NEO-120 (CC0 1.0) y el Manual Técnico y baremos (CC BY-SA 4.0) autorizan expresamente su uso y anexo en tesis universitarias DSpace citando el DOI oficial 10.5281/zenodo.25072172."
@@ -62,7 +62,7 @@
             "name": "¿Qué incluye el paquete oficial del Test Big Five en español?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Incluye Manual Técnico PDF de 39 páginas, Cuadernillo de 120 ítems + Hoja de Respuestas en 1 página, Hoja de Perfil y Baremos (N=2.518), Consentimiento Informado CEISH/IRB, Test Automatizado en Excel, Libro Maestro de Baremos, sintaxis SPSS (.sps) y esta herramienta web."
+              "text": "Incluye Manual Técnico PDF de 39 páginas, Cuadernillo de 120 ítems + Hoja de Respuestas en 1 página, Hoja de Perfil y Baremos (N=2.518), Consentimiento Informado CEISH/IRB, Test Automatizado en Excel, Libro Maestro de Baremos, sintaxis SPSS (.sps) y aplicación web."
             }
           }
         ]
@@ -73,145 +73,141 @@
 
   <style>
     :root {
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
-      --primary: #0f172a; --accent: #2563eb; --accent-dark: #1d4ed8;
-      --success: #16a34a; --warn: #d97706; --danger: #dc2626; --border: #e2e8f0;
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --accent: #1e3a8a; --accent-hover: #172554; --subtle: #f1f5f9;
+      --border: #e2e8f0; --ok: #166534; --err: #991b1b;
     }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.55; }
-    header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 2rem 1rem 1.8rem; text-align: center; }
-    header h1 { margin: 0 0 0.45rem; font-size: clamp(1.45rem, 4vw, 2.05rem); line-height: 1.25; }
-    header p { margin: 0.25rem 0; color: #cbd5e1; font-size: 0.95rem; }
-    header a { color: #93c5fd; text-decoration: none; }
-    header a:hover { text-decoration: underline; }
-    .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin-top: 0.85rem; }
-    .pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #f8fafc; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 500; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 0; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: #0f172a; color: #f8fafc; padding: 2.2rem 1.2rem 1.9rem; border-bottom: 3px solid var(--accent); }
+    .header-inner { max-width: 980px; margin: 0 auto; }
+    .kicker { font-size: 0.76rem; letter-spacing: 0.09em; text-transform: uppercase; color: #94a3b8; font-weight: 600; margin-bottom: 0.45rem; }
+    header h1 { margin: 0 0 0.4rem; font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    header .subtitle { margin: 0 0 0.75rem; color: #cbd5e1; font-size: 0.96rem; max-width: 780px; }
+    header .meta-line { font-size: 0.85rem; color: #94a3b8; }
+    header a { color: #e2e8f0; text-decoration: underline; text-underline-offset: 2px; }
+    header a:hover { color: #ffffff; }
 
-    .tabs-bar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .tabs-inner { max-width: 1020px; margin: 0 auto; display: flex; overflow-x: auto; gap: 0.25rem; padding: 0.45rem 0.75rem; scrollbar-width: none; }
+    .tabs-bar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .tabs-inner { max-width: 980px; margin: 0 auto; display: flex; overflow-x: auto; gap: 0.15rem; padding: 0 0.75rem; scrollbar-width: none; }
     .tabs-inner::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 0 0 auto; background: transparent; border: none; color: var(--muted); font-weight: 600; font-size: 0.9rem; padding: 0.6rem 0.95rem; border-radius: 8px; cursor: pointer; transition: 0.15s; white-space: nowrap; }
-    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
-    .tab-btn.active { background: var(--accent); color: #fff; }
+    .tab-btn { flex: 0 0 auto; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 600; font-size: 0.88rem; padding: 0.85rem 1rem; cursor: pointer; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .container { max-width: 1020px; margin: 1.4rem auto 2.5rem; padding: 0 0.9rem; }
+    .container { max-width: 980px; margin: 1.6rem auto 3rem; padding: 0 1rem; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.35rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-    h2 { margin: 0 0 0.75rem; font-size: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 0.45rem; }
-    h3 { margin: 1rem 0 0.5rem; font-size: 1.05rem; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { margin: 0 0 0.85rem; font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { margin: 1.2rem 0 0.55rem; font-size: 1rem; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.91rem; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.85rem; }
-    .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: var(--accent); color: #fff; text-decoration: none; padding: 0.72rem 1rem; border-radius: 8px; font-weight: 600; text-align: center; border: none; cursor: pointer; font-size: 0.92rem; transition: 0.15s; }
-    .btn:hover { background: var(--accent-dark); }
-    .btn.secondary { background: #1e293b; }
-    .btn.secondary:hover { background: #334155; }
-    .btn.success { background: var(--success); }
-    .btn.success:hover { background: #15803d; }
-    .btn.outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn.outline:hover { background: #f8fafc; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; text-decoration: none; padding: 0.68rem 1.05rem; border-radius: 5px; font-weight: 600; border: 1px solid var(--accent); cursor: pointer; font-size: 0.9rem; transition: background 0.15s; }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.secondary { background: #1e293b; border-color: #1e293b; }
+    .btn.secondary:hover { background: #0f172a; }
+    .btn.outline { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
+    .btn.outline:hover { background: var(--subtle); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* TEST INTERACTIVO MOBILE-FIRST */
-    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 0.6rem 0 0.35rem; }
+    /* TEST INTERACTIVO */
+    .progress-wrap { background: #e2e8f0; border-radius: 2px; height: 6px; overflow: hidden; margin: 0.7rem 0 0.35rem; }
     .progress-fill { background: var(--accent); height: 100%; width: 0%; transition: width 0.25s ease; }
-    .progress-meta { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
-    .item-card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 0.85rem; background: #fff; }
-    .item-card.unanswered { border-color: #fca5a5; background: #fef2f2; }
-    .item-text { font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; }
-    .likert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem; }
-    .likert-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.3rem; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; transition: 0.12s; user-select: none; min-height: 68px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    .item-card { border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; background: #fff; }
+    .item-card.unanswered { border-color: #ef4444; background: #fef2f2; }
+    .item-text { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.75rem; color: var(--ink); }
+    .likert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+    .likert-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.6rem 0.3rem; border: 1px solid #cbd5e1; border-radius: 5px; background: #f8fafc; cursor: pointer; transition: 0.12s; user-select: none; min-height: 68px; }
     .likert-opt:hover { border-color: var(--accent); background: #eff6ff; }
     .likert-opt.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .likert-num { font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
-    .likert-lbl { font-size: 0.71rem; line-height: 1.15; margin-top: 0.2rem; }
-    .likert-sub { font-size: 0.64rem; opacity: 0.82; margin-top: 0.12rem; }
+    .likert-num { font-size: 1rem; font-weight: 700; line-height: 1.1; }
+    .likert-lbl { font-size: 0.72rem; line-height: 1.18; margin-top: 0.2rem; }
+    .likert-sub { font-size: 0.65rem; opacity: 0.78; margin-top: 0.12rem; }
 
-    @media (max-width: 600px) {
-      .card { padding: 1rem; }
-      .likert-grid { grid-template-columns: 1fr; gap: 0.4rem; }
-      .likert-opt { flex-direction: row; justify-content: flex-start; gap: 0.65rem; min-height: 46px; padding: 0.55rem 0.85rem; text-align: left; }
-      .likert-lbl, .likert-sub { margin-top: 0; font-size: 0.82rem; }
+    @media (max-width: 620px) {
+      .card { padding: 1.05rem; }
+      .likert-grid { grid-template-columns: 1fr; gap: 0.38rem; }
+      .likert-opt { flex-direction: row; justify-content: flex-start; gap: 0.65rem; min-height: 44px; padding: 0.5rem 0.8rem; text-align: left; }
+      .likert-lbl, .likert-sub { margin-top: 0; font-size: 0.83rem; }
       .likert-sub { margin-left: auto; font-size: 0.75rem; }
     }
 
-    textarea, input[type="text"], input[type="file"], select { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.94rem; margin-bottom: 0.75rem; background: #fff; }
+    textarea, input[type="text"], input[type="file"], select { width: 100%; padding: 0.62rem 0.72rem; border: 1px solid #cbd5e1; border-radius: 5px; font-family: inherit; font-size: 0.92rem; margin-bottom: 0.75rem; background: #fff; color: var(--ink); }
     textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-    /* RESULTADOS Y GRÁFICOS */
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.85rem; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 580px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.7rem; text-align: left; }
-    th { background: #f1f5f9; font-weight: 600; }
-    .bar-row { margin-bottom: 0.85rem; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .bar-track { background: #e2e8f0; border-radius: 999px; height: 14px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .band-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-    .b-mb { background: #e0f2fe; color: #075985; }
-    .b-b  { background: #dbeafe; color: #1e40af; }
-    .b-p  { background: #f1f5f9; color: #334155; }
-    .b-a  { background: #fef3c7; color: #92400e; }
-    .b-ma { background: #fee2e2; color: #991b1b; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.8rem; border: 1px solid var(--border); border-radius: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; min-width: 560px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.62rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: var(--subtle); font-weight: 600; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
 
-    .citation-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 1rem; font-size: 0.9rem; border-radius: 6px; margin-bottom: 0.85rem; }
-    .notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.88rem; margin-bottom: 1rem; }
-    details { border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; background: #fff; }
-    summary { font-weight: 600; cursor: pointer; }
-    footer { text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); background: #fff; }
+    .bar-row { margin-bottom: 0.9rem; }
+    .bar-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; font-size: 0.91rem; font-weight: 600; margin-bottom: 0.28rem; }
+    .bar-track { background: #e2e8f0; border-radius: 2px; height: 10px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .band-tag { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 3px; font-size: 0.75rem; font-weight: 600; background: var(--subtle); color: var(--ink); border: 1px solid #cbd5e1; }
+
+    .citation-box { background: var(--subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 1rem; font-size: 0.89rem; border-radius: 4px; margin-bottom: 0.9rem; }
+    .notice { background: var(--subtle); border: 1px solid var(--border); border-left: 3px solid #334155; color: var(--ink); padding: 0.85rem 1rem; border-radius: 4px; font-size: 0.88rem; margin-bottom: 1rem; }
+    details { border: 1px solid var(--border); border-radius: 5px; padding: 0.75rem 0.95rem; margin-bottom: 0.55rem; background: #fff; }
+    summary { font-weight: 600; cursor: pointer; font-size: 0.93rem; }
+    footer { text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: 0.83rem; border-top: 1px solid var(--border); background: var(--surface); }
+    footer a { color: var(--ink); }
 
     @media print {
       .tabs-bar, .no-print, footer { display: none !important; }
       body { background: #fff; }
-      .card { border: none; box-shadow: none; padding: 0.5rem 0; }
-      .print-only { display: block !important; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 0.8rem 0; }
+      header .subtitle, header .meta-line, header .kicker, header a { color: #333; }
+      .card { border: none; padding: 0.5rem 0; }
     }
-    .print-only { display: none; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)</h1>
-  <p>Evaluación Gratuita de los Cinco Factores (30 Facetas) · Manual Técnico, Baremos Hispanohablantes, Excel y SPSS</p>
-  <p><strong>Jaime Alexander Imbaquingo Castro (2026)</strong> · BIVEC Open Lab · DOI: <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">10.5281/zenodo.25072172</a></p>
-  <div class="badge-row">
-    <span class="pill">120 Ítems · 30 Facetas</span>
-    <span class="pill">Baremos N = 2.518 (15 países)</span>
-    <span class="pill">100 % Abierto · Autorizado DSpace</span>
-    <span class="pill">Celular y PC</span>
+  <div class="header-inner">
+    <div class="kicker">BIVEC Open Lab · Serie Psicométrica Abierta</div>
+    <h1>Test de Personalidad Big Five (BF-ES)</h1>
+    <p class="subtitle">Cuestionario de los Cinco Factores (30 Facetas · 120 Reactivos IPIP-NEO-120). Aplicación online, baremos hispanohablantes (N = 2.518), Manual Técnico PDF, Excel y SPSS.</p>
+    <div class="meta-line">
+      Autor: <strong>Jaime Alexander Imbaquingo Castro</strong> (2026) · Versión 1.3.0 ·
+      DOI: <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">10.5281/zenodo.25072172</a> ·
+      <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">Repositorio GitHub</a>
+    </div>
   </div>
 </header>
 
-<nav class="tabs-bar no-print" aria-label="Secciones principales">
+<nav class="tabs-bar no-print" aria-label="Navegación principal">
   <div class="tabs-inner">
-    <button class="tab-btn active" onclick="openTab('tab-test', this)">📝 Tomar el Test (120 ítems)</button>
-    <button class="tab-btn" onclick="openTab('tab-scorer', this)">🧮 Calificador Rápido / Lote CSV</button>
-    <button class="tab-btn" onclick="openTab('tab-downloads', this)">📥 Descargar Manual, Excel y SPSS</button>
-    <button class="tab-btn" onclick="openTab('tab-cite', this)">📌 Citar (Zenodo APA 7 / BibTeX)</button>
-    <button class="tab-btn" onclick="openTab('tab-faq', this)">❓ Info Técnica y FAQ</button>
+    <button class="tab-btn active" onclick="openTab('tab-test', this)">Aplicación Online (120 ítems)</button>
+    <button class="tab-btn" onclick="openTab('tab-scorer', this)">Calificador y Lotes CSV</button>
+    <button class="tab-btn" onclick="openTab('tab-downloads', this)">Manual, Excel y SPSS</button>
+    <button class="tab-btn" onclick="openTab('tab-cite', this)">Citación Zenodo</button>
+    <button class="tab-btn" onclick="openTab('tab-faq', this)">Ficha Técnica y FAQ</button>
   </div>
 </nav>
 
 <main class="container">
 
-  <!-- PESTAÑA 1: TEST INTERACTIVO MOBILE + PC -->
+  <!-- PESTAÑA 1: TEST INTERACTIVO -->
   <section id="tab-test" class="tab-panel active">
     <div id="test-intro" class="card">
-      <h2>📝 Aplicación Interactiva del Test Big Five (BF-ES · 120 Ítems)</h2>
-      <p class="muted">Responde con sinceridad qué tan exactamente te describe cada frase. Tiempo estimado: <strong>8 a 12 minutos</strong>. Tu progreso se guarda automáticamente en este dispositivo por si necesitas pausar.</p>
+      <h2>Aplicación Interactiva — Test Big Five (BF-ES · 120 Ítems)</h2>
+      <p class="muted">Responde con sinceridad qué tan exactamente te describe cada enunciado. Duración estimada: <strong>8 a 12 minutos</strong>. El avance se guarda localmente en este dispositivo.</p>
       <div class="notice">
-        <strong>Privacidad local:</strong> El cálculo se ejecuta directamente en tu navegador (celular o PC). Ningún dato personal se envía a servidores externos. Al finalizar obtendrás tu perfil de 5 macrodominios, 30 facetas, informe orientativo imprimible en PDF y descarga de tus respuestas en CSV.
+        <strong>Privacidad por diseño:</strong> El procesamiento se ejecuta íntegramente en tu navegador. Ningún dato personal se transmite a servidores externos. Al concluir obtendrás el perfil de 5 macrodominios, 30 facetas, lectura dimensional orientativa imprimible en PDF y exportación CSV.
       </div>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:0.65rem;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:0.75rem;">
         <div>
-          <label for="evalName" style="font-size:0.85rem;font-weight:600;">Código o Nombre (opcional, solo para tu PDF):</label>
+          <label for="evalName" style="font-size:0.84rem;font-weight:600;display:block;margin-bottom:0.25rem;">Código o identificador (opcional, solo para el PDF)</label>
           <input type="text" id="evalName" placeholder="Ej. PART-001">
         </div>
         <div>
-          <label for="evalNorm" style="font-size:0.85rem;font-weight:600;">Baremo de referencia:</label>
+          <label for="evalNorm" style="font-size:0.84rem;font-weight:600;display:block;margin-bottom:0.25rem;">Baremo normativo de referencia</label>
           <select id="evalNorm">
             <option value="general">General Unificado (Estándar · N = 2.518)</option>
             <option value="varones">Referencia Clínica: Varones (n = 1.356)</option>
@@ -220,15 +216,15 @@
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn success" onclick="startTest()">Comenzar / Continuar Test</button>
-        <button class="btn outline" onclick="resetTest()">Reiniciar respuestas guardadas</button>
+        <button class="btn" onclick="startTest()">Iniciar / Continuar Cuestionario</button>
+        <button class="btn outline" onclick="resetTest()">Reiniciar respuestas</button>
       </div>
     </div>
 
     <div id="test-runner" class="card" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <h2 style="border:none;margin:0;padding:0;">Cuestionario BF-ES (<span id="pageLabel">Bloque 1 de 12</span>)</h2>
-        <button class="btn outline" style="padding:0.4rem 0.7rem;font-size:0.82rem;" onclick="exitToIntro()">Pausar</button>
+        <h2 style="border:none;margin:0;padding:0;">Cuestionario BF-ES — <span id="pageLabel">Bloque 1 de 12</span></h2>
+        <button class="btn outline" style="padding:0.38rem 0.72rem;font-size:0.82rem;" onclick="exitToIntro()">Pausar</button>
       </div>
       <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
       <div class="progress-meta">
@@ -237,8 +233,8 @@
       </div>
       <div id="itemsContainer"></div>
       <div class="btn-row" style="justify-content:space-between;">
-        <button class="btn outline" id="btnPrev" onclick="prevPage()">← Anterior</button>
-        <button class="btn" id="btnNext" onclick="nextPage()">Siguiente bloque →</button>
+        <button class="btn outline" id="btnPrev" onclick="prevPage()">Anterior</button>
+        <button class="btn" id="btnNext" onclick="nextPage()">Siguiente bloque</button>
       </div>
     </div>
 
@@ -248,22 +244,22 @@
   <!-- PESTAÑA 2: CALIFICADOR RÁPIDO Y EN LOTE CSV -->
   <section id="tab-scorer" class="tab-panel">
     <div class="card">
-      <h2>🧮 Calificador Individual (120 Respuestas Crudas)</h2>
-      <p class="muted">Si aplicaste el cuadernillo en papel o Google Forms, pega las <strong>120 respuestas crudas (1 a 5)</strong> separadas por comas, espacios o tabulaciones. Se invierten automáticamente los 55 ítems negativos (<code>NEG_ITEMS</code>) y se verifica calidad (<code>LongString</code> e <code>IRV</code>).</p>
-      <textarea id="rawInput" rows="3" placeholder="Ejemplo: 4, 4, 3, 4, 4, 3, 3, 4, 2, 4, ... (120 valores del 1 al 5)"></textarea>
+      <h2>Calificador Individual (120 Respuestas Crudas)</h2>
+      <p class="muted">Pega las <strong>120 respuestas crudas (1 a 5)</strong> separadas por comas, espacios o tabulaciones. Invierte automáticamente los 55 reactivos negativos (<code>NEG_ITEMS</code>) y verifica <code>LongString</code> e <code>IRV</code>.</p>
+      <textarea id="rawInput" rows="3" placeholder="4, 4, 3, 4, 4, 3, 3, 4, 2, 4, ... (120 valores del 1 al 5)"></textarea>
       <div class="btn-row">
         <button class="btn" onclick="calificarProtocolo()">Calificar Protocolo</button>
-        <button class="btn secondary" onclick="cargarEjemplo()">Cargar Ejemplo de Prueba</button>
+        <button class="btn outline" onclick="cargarEjemplo()">Cargar ejemplo</button>
       </div>
       <div id="resultados"></div>
     </div>
 
     <div class="card">
-      <h2>📊 Calificador en Lote para Tesistas e Investigadores (CSV → CSV Calificado)</h2>
-      <p class="muted">Sube un archivo <code>.csv</code> donde cada fila sea un participante y contenga <strong>120 columnas con valores del 1 al 5</strong> (si la primera columna es un ID de participante, se conserva). Todo se procesa localmente en tu navegador y genera un CSV listo para <strong>SPSS, Jamovi, R o Excel</strong> con las 30 facetas, 5 dominios, POMP, T, LongString, IRV y estado de validez.</p>
+      <h2>Calificador por Lotes para Investigación y Tesis (CSV)</h2>
+      <p class="muted">Sube un archivo <code>.csv</code> con una fila por participante y <strong>120 columnas con valores del 1 al 5</strong> (si la primera columna es un código de participante, se conserva). Devuelve un archivo CSV listo para <strong>SPSS, Jamovi, R o Excel</strong> con las 30 facetas, 5 dominios, POMP, T, LongString, IRV y estado de validez.</p>
       <input type="file" id="batchFile" accept=".csv,text/csv">
       <div class="btn-row">
-        <button class="btn success" onclick="procesarLoteCSV()">Calificar Lote y Descargar CSV</button>
+        <button class="btn" onclick="procesarLoteCSV()">Procesar Lote y Descargar CSV</button>
       </div>
       <div id="batchStatus" class="muted" style="margin-top:0.65rem;"></div>
     </div>
@@ -272,17 +268,22 @@
   <!-- PESTAÑA 3: DESCARGAS OFICIALES -->
   <section id="tab-downloads" class="tab-panel">
     <div class="card">
-      <h2>📥 Paquete Oficial BF-ES v1.3.0 (100 % Gratuito · Acceso Abierto)</h2>
-      <p class="muted">Todos los archivos están listos para imprimir, aplicar, calificar y anexar en tesis universitarias (DSpace) e investigaciones:</p>
-      <div class="btn-grid">
-        <a class="btn" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf" target="_blank" rel="noopener">📄 Manual Técnico Completo (39 págs. PDF)</a>
-        <a class="btn success" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" target="_blank" rel="noopener">📗 Test Automatizado en Excel (v1.3)</a>
-        <a class="btn secondary" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf" target="_blank" rel="noopener">📝 Anexo 1: Cuadernillo + Hoja (PDF)</a>
-        <a class="btn secondary" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf" target="_blank" rel="noopener">📊 Anexo 2: Baremos + Hoja de Perfil (PDF)</a>
-        <a class="btn secondary" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf" target="_blank" rel="noopener">⚖️ Anexo 3: Consentimiento CEISH (PDF)</a>
-        <a class="btn outline" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx" target="_blank" rel="noopener">📑 Libro Maestro de Baremos (Excel)</a>
-        <a class="btn outline" href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Calificador_SPSS.sps" target="_blank" rel="noopener">🧪 Sintaxis Oficial SPSS (.sps)</a>
-        <a class="btn outline" href="https://github.com/bivecglobal/test-big-five-es/raw/main/datos/clave_correccion.json" target="_blank" rel="noopener">⚙️ Clave de Corrección (.json)</a>
+      <h2>Paquete Oficial BF-ES v1.3.0 (Acceso Abierto)</h2>
+      <p class="muted">Materiales listos para imprimir, administrar, calificar y anexar en tesis universitarias (DSpace) e investigaciones:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Recurso Oficial</th><th>Contenido</th><th>Descarga</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Manual Técnico del Test Big Five (BF-ES)</strong></td><td>39 páginas: fundamentos, equivalencia NEO-PI-R/BFQ, clave, caso resuelto, psicometría y baremos.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf" target="_blank" rel="noopener">Descargar PDF</a></td></tr>
+            <tr><td><strong>Test Big Five (BF-ES) Automatizado en Excel</strong></td><td>Aplicación, calificación automática sin macros, informe y hoja de perfil integrados.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" target="_blank" rel="noopener">Descargar Excel</a></td></tr>
+            <tr><td><strong>Libro Maestro de Baremos en Excel</strong></td><td>9 hojas: auditoría P0–P6, baremos punto por punto (General, Varones, Mujeres) y calificador.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx" target="_blank" rel="noopener">Descargar Excel</a></td></tr>
+            <tr><td><strong>Anexo 1: Cuadernillo y Hoja de Respuestas</strong></td><td>120 ítems (<code>items_v1.0</code>) en 2 páginas + Hoja de Respuestas en 1 página.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf" target="_blank" rel="noopener">Descargar PDF</a></td></tr>
+            <tr><td><strong>Anexo 2: Baremos y Hoja de Perfil</strong></td><td>Tablas de baremos hispanohablantes (N = 2.518) y Hoja de Perfil imprimible.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf" target="_blank" rel="noopener">Descargar PDF</a></td></tr>
+            <tr><td><strong>Anexo 3: Consentimiento Informado (CEISH/IRB)</strong></td><td>Plantilla ética y cláusula de anonimización para tesis y formularios digitales.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf" target="_blank" rel="noopener">Descargar PDF</a></td></tr>
+            <tr><td><strong>Sintaxis Oficial SPSS</strong></td><td>Script <code>.sps</code> de inversión, prorrateo, 30 facetas, 5 dominios, POMP, T e IRV.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Calificador_SPSS.sps" target="_blank" rel="noopener">Descargar .sps</a></td></tr>
+            <tr><td><strong>Clave de Corrección JSON</strong></td><td>Especificación estructurada para Python, R y aplicaciones web.</td><td><a href="https://github.com/bivecglobal/test-big-five-es/raw/main/datos/clave_correccion.json" target="_blank" rel="noopener">Ver JSON</a></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -290,14 +291,14 @@
   <!-- PESTAÑA 4: CITACIÓN OFICIAL ZENODO -->
   <section id="tab-cite" class="tab-panel">
     <div class="card">
-      <h2>📌 Citación Oficial Zenodo (APA 7.ª ed. y BibTeX)</h2>
-      <p class="muted">El uso de este manual, cuadernillo, baremos, Excel, SPSS y herramienta web es libre y gratuito citando la obra oficial registrada en Zenodo:</p>
+      <h2>Citación Oficial (Zenodo · APA 7.ª ed. y BibTeX)</h2>
+      <p class="muted">El uso de los materiales y la aplicación web es libre y gratuito citando la obra oficial registrada en Zenodo:</p>
 
       <div class="citation-box">
-        <strong>Referencia Oficial Zenodo (APA 7.ª ed.):</strong><br>
+        <strong>Referencia APA 7.ª edición (Zenodo):</strong><br>
         <span id="apaText">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, Primera edición, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172</span>
         <div class="btn-row">
-          <button class="btn" style="padding:0.45rem 0.85rem;font-size:0.84rem;" onclick="copyText('apaText', this)">Copiar APA 7</button>
+          <button class="btn" style="padding:0.42rem 0.85rem;font-size:0.83rem;" onclick="copyText('apaText', this)">Copiar APA 7</button>
         </div>
       </div>
 
@@ -314,26 +315,26 @@
   url          = {https://doi.org/10.5281/zenodo.25072172}
 }</pre>
         <div class="btn-row">
-          <button class="btn secondary" style="padding:0.45rem 0.85rem;font-size:0.84rem;" onclick="copyText('bibtexText', this)">Copiar BibTeX</button>
+          <button class="btn secondary" style="padding:0.42rem 0.85rem;font-size:0.83rem;" onclick="copyText('bibtexText', this)">Copiar BibTeX</button>
         </div>
       </div>
 
       <div class="citation-box">
-        <strong>Párrafo listo para la sección «Instrumentos» en tesis (APA JARS):</strong><br>
+        <strong>Párrafo sugerido para la sección «Instrumentos» (APA JARS):</strong><br>
         <span id="jarsText">Para evaluar la personalidad dimensional se administró el Test de Personalidad Big Five (BF-ES): Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120), en su adaptación lingüística panhispánica y Manual Técnico Hispanohablante (Imbaquingo Castro, 2026), basado en el inventario de dominio público IPIP-NEO-120 (Johnson, 2014). El instrumento consta de 120 reactivos (65 directos y 55 inversos) en escala Likert de exactitud de 5 puntos (1 = Muy inexacto a 5 = Muy exacto), distribuidos en 5 macrodominios y 30 facetas primarias (4 ítems por faceta), con baremos hispanohablantes de referencia (N = 2.518, 15 países; α = 0,783 a 0,888; ω = 0,788 a 0,893).</span>
         <div class="btn-row">
-          <button class="btn outline" style="padding:0.45rem 0.85rem;font-size:0.84rem;" onclick="copyText('jarsText', this)">Copiar párrafo para tesis</button>
+          <button class="btn outline" style="padding:0.42rem 0.85rem;font-size:0.83rem;" onclick="copyText('jarsText', this)">Copiar párrafo</button>
         </div>
       </div>
       <p class="muted"><strong>Fuente base (citar conjuntamente):</strong> Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. <em>Journal of Research in Personality</em>, 51, 78–89. https://doi.org/10.1016/j.jrp.2014.05.003</p>
     </div>
   </section>
 
-  <!-- PESTAÑA 5: INFO TÉCNICA Y FAQ (SEO ATEMPORAL) -->
+  <!-- PESTAÑA 5: FICHA TÉCNICA Y FAQ -->
   <section id="tab-faq" class="tab-panel">
     <div class="card">
-      <h2>🧠 Ficha Psicométrica y Preguntas Frecuentes</h2>
-      <p class="muted">El <strong>Test de Personalidad Big Five (BF-ES)</strong> evalúa los 5 grandes factores de la personalidad y 30 facetas primarias con arquitectura equivalente al NEO-PI-R y BFQ, pero en formato 100 % abierto y gratuito:</p>
+      <h2>Ficha Psicométrica y Preguntas Frecuentes</h2>
+      <p class="muted">El <strong>Test de Personalidad Big Five (BF-ES)</strong> evalúa 5 macrodominios y 30 facetas primarias con arquitectura equivalente a NEO-PI-R y BFQ en formato de acceso abierto:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Macrodominio</th><th>Equivalencia BFQ</th><th>6 Facetas Primarias</th><th>α / ω</th><th>SEM</th></tr></thead>
@@ -349,16 +350,16 @@
 
       <h3>Preguntas Frecuentes</h3>
       <details>
-        <summary>¿Es legal usar este Test Big Five en tesis universitarias y subirlo a DSpace?</summary>
-        <p class="muted">Sí. Los 120 reactivos son de dominio público (CC0 1.0) y el Manual Técnico/Baremos (CC BY-SA 4.0) incluyen exención expresa para anexar el cuadernillo y tablas en tesis DSpace citando el DOI oficial <code>10.5281/zenodo.25072172</code>.</p>
+        <summary>¿Es legal utilizar el BF-ES en tesis universitarias y anexarlo en DSpace?</summary>
+        <p class="muted">Sí. Los 120 reactivos son de dominio público (CC0 1.0) y el Manual Técnico/Baremos (CC BY-SA 4.0) autorizan expresamente anexar el cuadernillo y tablas en repositorios DSpace citando el DOI oficial <code>10.5281/zenodo.25072172</code>.</p>
       </details>
       <details>
-        <summary>¿Por qué aparecen dos DOIs de Zenodo?</summary>
-        <p class="muted"><code>10.5281/zenodo.25072172</code> cita exactamente la Versión 1.3.0. <code>10.5281/zenodo.25072171</code> es el Concept DOI que siempre redirige a la última edición publicada.</p>
+        <summary>¿Cuál es la diferencia entre los dos DOIs de Zenodo?</summary>
+        <p class="muted"><code>10.5281/zenodo.25072172</code> identifica exactamente la Versión 1.3.0. <code>10.5281/zenodo.25072171</code> es el Concept DOI que siempre resuelve a la última edición publicada.</p>
       </details>
       <details>
-        <summary>¿Cómo puedo aportar los datos anonimizados de mi tesis para los baremos v2.0?</summary>
-        <p class="muted">Si aplicaste el BF-ES usando el Consentimiento Informado CEISH (Anexo 3), puedes abrir un Issue en <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">GitHub</a> para sumarte a la Red de Colaboradores Hispanohablantes y recibir crédito en la próxima edición.</p>
+        <summary>¿Cómo colaborar con datos anonimizados para los baremos v2.0?</summary>
+        <p class="muted">Si administró el BF-ES usando el Consentimiento Informado CEISH (Anexo 3), puede abrir un Issue en <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">GitHub</a> para integrarse a la Red de Colaboradores Hispanohablantes y figurar con crédito oficial en la próxima edición.</p>
       </details>
     </div>
   </section>
@@ -367,7 +368,7 @@
 
 <footer>
   © 2026 <strong>Jaime Alexander Imbaquingo Castro</strong> · BIVEC Open Lab (Ecuador) · ORCID: <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">0009-0001-3526-946X</a><br>
-  <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">Repositorio GitHub</a> · <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">DOI Zenodo v1.3.0</a> · Licencia Manual/Baremos: CC BY-SA 4.0 · Reactivos: CC0 1.0 · Web: MIT/GPLv3.
+  <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">DOI Zenodo v1.3.0</a> · Manual y Baremos: CC BY-SA 4.0 · Reactivos: CC0 1.0 · Web: MIT / GPLv3.
 </footer>
 
 <script>
@@ -411,7 +412,7 @@ const NORMS = {
 };
 
 const DOMAINS = [
-  { code: "N", name: "Neuroticismo (N)", sem: 5.02, color: "#dc2626",
+  { code: "N", name: "Neuroticismo (N)", sem: 5.02,
     descHigh: "Mayor sensibilidad emocional, reactividad al estrés y tendencia a experimentar preocupación o tensión.",
     descMid: "Equilibrio emocional típico: responde al estrés cotidiano con capacidad de recuperación habitual.",
     descLow: "Alta estabilidad emocional, calma frente a la presión y baja reactividad ante contratiempos.",
@@ -420,7 +421,7 @@ const DOMAINS = [
       { c:"N3", n:"Depresión", items:[11,41,71,101] }, { c:"N4", n:"Autoconsciencia", items:[16,46,76,106] },
       { c:"N5", n:"Inmoderación*", items:[21,51,81,111] }, { c:"N6", n:"Vulnerabilidad", items:[26,56,86,116] }
     ]},
-  { code: "E", name: "Extraversión (E)", sem: 4.76, color: "#d97706",
+  { code: "E", name: "Extraversión (E)", sem: 4.76,
     descHigh: "Alta energía social, iniciativa interpersonal, asertividad y búsqueda de estimulación.",
     descMid: "Balance entre sociabilidad y espacios personales; se adapta a entornos grupales e individuales.",
     descLow: "Perfil reservado, reflexivo e independiente; prefiere entornos tranquilos e interacciones selectivas.",
@@ -429,7 +430,7 @@ const DOMAINS = [
       { c:"E3", n:"Asertividad", items:[12,42,72,102] }, { c:"E4", n:"Nivel de Actividad*", items:[17,47,77,107] },
       { c:"E5", n:"Búsqueda de Emociones", items:[22,52,82,112] }, { c:"E6", n:"Alegría", items:[27,57,87,117] }
     ]},
-  { code: "O", name: "Apertura a la Experiencia (O)", sem: 5.20, color: "#7c3aed",
+  { code: "O", name: "Apertura a la Experiencia (O)", sem: 5.20,
     descHigh: "Curiosidad intelectual, sensibilidad estética, imaginación activa e interés por ideas nuevas.",
     descMid: "Equilibrio entre pensamiento práctico e interés selectivo por la novedad y la creatividad.",
     descLow: "Enfoque práctico, concreto y orientado a lo conocido, con preferencia por métodos probados.",
@@ -438,7 +439,7 @@ const DOMAINS = [
       { c:"O3", n:"Emocionalidad", items:[13,43,73,103] }, { c:"O4", n:"Aventura", items:[18,48,78,108] },
       { c:"O5", n:"Intelecto", items:[23,53,83,113] }, { c:"O6", n:"Liberalismo*", items:[28,58,88,118] }
     ]},
-  { code: "A", name: "Amabilidad (A)", sem: 4.74, color: "#16a34a",
+  { code: "A", name: "Amabilidad (A)", sem: 4.74,
     descHigh: "Orientación cooperativa, empática, altruista y proclive a mantener relaciones armoniosas.",
     descMid: "Combina trato cordial y cooperación con capacidad para mantener criterios firmes cuando es necesario.",
     descLow: "Estilo directo, escéptico o competitivo; prioriza la objetividad y el criterio propio sobre el consenso.",
@@ -447,7 +448,7 @@ const DOMAINS = [
       { c:"A3", n:"Altruismo", items:[14,44,74,104] }, { c:"A4", n:"Cooperación*", items:[19,49,79,109] },
       { c:"A5", n:"Modestia", items:[24,54,84,114] }, { c:"A6", n:"Empatía", items:[29,59,89,119] }
     ]},
-  { code: "C", name: "Responsabilidad (C)", sem: 4.59, color: "#2563eb",
+  { code: "C", name: "Responsabilidad (C)", sem: 4.59,
     descHigh: "Alta organización, autodisciplina, orientación al logro, cumplimiento y planificación cuidadosa.",
     descMid: "Cumplimiento funcional con flexibilidad razonable entre estructura y espontaneidad.",
     descLow: "Estilo espontáneo y flexible; puede requerir apoyos externos para sostener rutinas o metas largas.",
@@ -498,7 +499,7 @@ function exitToIntro() {
 }
 
 function resetTest() {
-  if (!confirm("¿Deseas borrar las respuestas guardadas en este dispositivo y empezar desde cero?")) return;
+  if (!confirm("¿Deseas borrar las respuestas guardadas en este dispositivo y reiniciar?")) return;
   answers = new Array(120).fill(null);
   localStorage.removeItem(STORAGE_KEY);
   currentPage = 0;
@@ -536,7 +537,7 @@ function renderPage() {
   }
   document.getElementById("itemsContainer").innerHTML = html;
   document.getElementById("btnPrev").disabled = currentPage === 0;
-  document.getElementById("btnNext").textContent = currentPage === totalPages - 1 ? "Finalizar y Ver Informe →" : "Siguiente bloque →";
+  document.getElementById("btnNext").textContent = currentPage === totalPages - 1 ? "Finalizar y generar informe" : "Siguiente bloque";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -582,11 +583,11 @@ function nextPage() {
 }
 
 function bandaPorT(t) {
-  if (t < 37.2) return { name:"Muy Bajo", cls:"b-mb" };
-  if (t < 44.8) return { name:"Bajo", cls:"b-b" };
-  if (t <= 55.2) return { name:"Promedio", cls:"b-p" };
-  if (t <= 62.8) return { name:"Alto", cls:"b-a" };
-  return { name:"Muy Alto", cls:"b-ma" };
+  if (t < 37.2) return "Muy Bajo";
+  if (t < 44.8) return "Bajo";
+  if (t <= 55.2) return "Promedio";
+  if (t <= 62.8) return "Alto";
+  return "Muy Alto";
 }
 
 function scoreProtocol(nums, normKey = "general") {
@@ -622,48 +623,48 @@ function scoreProtocol(nums, normKey = "general") {
 function renderReportHTML(res, nums, participantLabel, includeActions) {
   const fecha = new Date().toLocaleDateString("es-EC");
   let html = `<div class="card">
-    <h2>📊 Informe Psicométrico Orientativo — Test Big Five (BF-ES)</h2>
-    <p class="muted"><strong>Evaluado/Código:</strong> ${participantLabel || "Anónimo"} · <strong>Fecha:</strong> ${fecha} · <strong>Baremo:</strong> ${res.normLabel}</p>
-    <p style="font-size:0.9rem;"><strong>Control de Calidad del Protocolo:</strong>
+    <h2>Informe Psicométrico Orientativo — Test Big Five (BF-ES)</h2>
+    <p class="muted"><strong>Código:</strong> ${participantLabel || "Anónimo"} · <strong>Fecha:</strong> ${fecha} · <strong>Baremo:</strong> ${res.normLabel}</p>
+    <p style="font-size:0.89rem;"><strong>Control de Calidad:</strong>
       LongString = <strong>${res.maxRun}</strong> (${res.maxRun <= 15 ? "Válido ≤15" : "Revisar >15"}) ·
       IRV = <strong>${res.irv.toFixed(2)}</strong> (${res.irv >= 0.25 && res.irv <= 1.60 ? "Válido 0,25–1,60" : "Revisar"}) ·
-      Estado: <strong style="color:${res.valid ? '#16a34a' : '#dc2626'}">${res.valid ? "Protocolo Válido" : "Requiere Revisión"}</strong>
+      Estado: <strong style="color:${res.valid ? '#166534' : '#991b1b'}">${res.valid ? "Protocolo Válido" : "Requiere Revisión"}</strong>
     </p>`;
 
-  html += `<h3>Perfil Visual de los 5 Macrodominios (Métrica POMP 0–100 %)</h3>`;
+  html += `<h3>Perfil de los 5 Macrodominios (Métrica POMP 0–100 %)</h3>`;
   res.domains.forEach(d => {
     html += `<div class="bar-row">
       <div class="bar-head">
         <span>${d.name}</span>
-        <span>T = ${d.t.toFixed(1)} · POMP ${d.pomp.toFixed(1)} % <span class="band-badge ${d.banda.cls}">${d.banda.name}</span></span>
+        <span>T = ${d.t.toFixed(1)} · POMP ${d.pomp.toFixed(1)} % <span class="band-tag">${d.banda}</span></span>
       </div>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, d.pomp)).toFixed(1)}%; background:${d.color};"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, d.pomp)).toFixed(1)}%;"></div></div>
       <div class="muted" style="font-size:0.84rem;margin-top:0.2rem;">${d.interp}</div>
     </div>`;
   });
 
-  html += `<h3>Tabla Completa de Macrodominios y 30 Facetas</h3>
+  html += `<h3>Resultados Detallados (5 Macrodominios y 30 Facetas)</h3>
     <div class="table-wrap"><table>
       <thead><tr><th>Macrodominio / Facetas</th><th>PD</th><th>IC 95 % (PD)</th><th>POMP</th><th>T Lineal</th><th>Banda</th></tr></thead><tbody>`;
   res.domains.forEach(d => {
     const fText = d.facets.map(f => `${f.code} ${f.name}: <strong>${f.pd}</strong>`).join(" · ");
     html += `<tr style="background:#f8fafc;font-weight:600;">
       <td>${d.name}</td><td>${d.pd}</td><td>[${d.icLow.toFixed(1)} ; ${d.icHigh.toFixed(1)}]</td>
-      <td>${d.pomp.toFixed(1)} %</td><td>${d.t.toFixed(1)}</td><td><span class="band-badge ${d.banda.cls}">${d.banda.name}</span></td>
+      <td>${d.pomp.toFixed(1)} %</td><td>${d.t.toFixed(1)}</td><td><span class="band-tag">${d.banda}</span></td>
     </tr>
     <tr><td colspan="6" style="font-size:0.83rem;color:#334155;">Facetas (rango 4–20): ${fText}</td></tr>`;
   });
   html += `</tbody></table></div>`;
 
   html += `<p class="muted" style="font-size:0.8rem;margin-top:0.9rem;border-top:1px solid #e2e8f0;padding-top:0.65rem;">
-    <strong>Nota ética y citación oficial:</strong> Este perfil constituye una lectura dimensional orientativa y no reemplaza una evaluación clínica profesional. Fuente: Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
+    <strong>Nota ética y referencia oficial:</strong> Este informe constituye una lectura dimensional orientativa y no sustituye una evaluación clínica profesional. Fuente: Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
   </p>`;
 
   if (includeActions) {
     html += `<div class="btn-row no-print">
-      <button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar Informe PDF</button>
-      <button class="btn success" onclick="downloadSingleCSV()">📥 Descargar mis datos (CSV para Excel/SPSS)</button>
-      <button class="btn outline" onclick="startTest()">✏️ Revisar respuestas</button>
+      <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn secondary" onclick="downloadSingleCSV()">Descargar CSV (Excel / SPSS)</button>
+      <button class="btn outline" onclick="startTest()">Revisar respuestas</button>
     </div>`;
   }
   html += `</div>`;
@@ -691,7 +692,7 @@ function downloadSingleCSV() {
     ...Array.from({length:120}, (_,i) => `i${i+1}`)
   ];
   const row = [label, normKey, res.maxRun, res.irv.toFixed(3), res.valid ? "Valido" : "Revisar",
-    ...res.domains.flatMap(d => [d.pd, d.t.toFixed(2), d.pomp.toFixed(2), d.banda.name]),
+    ...res.domains.flatMap(d => [d.pd, d.t.toFixed(2), d.pomp.toFixed(2), d.banda]),
     ...res.domains.flatMap(d => d.facets.map(f => f.pd)),
     ...answers
   ];
@@ -709,7 +710,7 @@ function calificarProtocolo() {
   const nums = (document.getElementById("rawInput").value.match(/[1-5]/g) || []).map(Number);
   const out = document.getElementById("resultados");
   if (nums.length !== 120) {
-    out.innerHTML = `<p style="color:#dc2626;font-weight:600;margin-top:0.8rem;">Se detectaron ${nums.length} respuestas válidas (1–5). Ingresa exactamente las 120 respuestas.</p>`;
+    out.innerHTML = `<p style="color:#991b1b;font-weight:600;margin-top:0.8rem;">Se detectaron ${nums.length} respuestas válidas (1–5). Ingresa exactamente las 120 respuestas.</p>`;
     return;
   }
   const res = scoreProtocol(nums, "general");
@@ -746,17 +747,17 @@ function procesarLoteCSV() {
       if (nums.length !== 120) { skipped++; return; }
       const r = scoreProtocol(nums, "general");
       outRows.push([id, r.maxRun, r.irv.toFixed(3), r.valid ? "Valido" : "Revisar",
-        ...r.domains.flatMap(d => [d.pd, d.t.toFixed(2), d.pomp.toFixed(2), d.banda.name]),
+        ...r.domains.flatMap(d => [d.pd, d.t.toFixed(2), d.pomp.toFixed(2), d.banda]),
         ...r.domains.flatMap(d => d.facets.map(f => f.pd))
       ].join(","));
       ok++;
     });
     if (ok === 0) {
-      status.innerHTML = `<span style="color:#dc2626;">No se encontraron filas válidas con exactamente 120 respuestas (1–5). Revisa el formato del CSV.</span>`;
+      status.innerHTML = `<span style="color:#991b1b;">No se encontraron filas válidas con exactamente 120 respuestas (1–5).</span>`;
       return;
     }
     triggerCSVDownload("BF-ES_Resultados_Lote.csv", outRows.join("\n"));
-    status.innerHTML = `<span style="color:#16a34a;font-weight:600;">Listo: ${ok} protocolos calificados y descargados</span> (${skipped} filas omitidas por encabezado o incompletas).`;
+    status.innerHTML = `<span style="color:#166534;font-weight:600;">Listo: ${ok} protocolos calificados y descargados</span> (${skipped} filas omitidas).`;
   };
   reader.readAsText(file, "UTF-8");
 }
@@ -773,8 +774,8 @@ function copyText(id, btn) {
   const text = document.getElementById(id).textContent.trim();
   navigator.clipboard.writeText(text).then(() => {
     const old = btn.textContent;
-    btn.textContent = "✓ Copiado";
-    setTimeout(() => btn.textContent = old, 1800);
+    btn.textContent = "Copiado";
+    setTimeout(() => btn.textContent = old, 1600);
   });
 }
 </script>
