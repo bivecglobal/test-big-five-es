@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual, Baremos, Excel, SPSS y Calificador CSV — Test Big Five (BF-ES) | BIVEC Open Lab</title>
+  <meta name="description" content="Descarga el Manual Técnico PDF del Test Big Five en español (BF-ES v1.3.0), cuadernillo de 120 ítems, baremos hispanohablantes (N=2.518), Excel automatizado, sintaxis SPSS y calificador por lotes CSV.">
+  <link rel="canonical" href="https://bivecglobal.github.io/test-big-five-es/recursos.html">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root { --bg:#fff; --subtle:#f6f8fb; --ink:#1b2430; --accent:#1e3a5f; --accent-h:#152c4a; --muted:#5c6878; --line:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    header { height:56px; padding:0 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); font-size:0.875rem; position:sticky; top:0; background:rgba(255,255,255,0.96); backdrop-filter:blur(6px); z-index:20; }
+    header a { text-decoration:none; color:var(--accent); font-weight:500; }
+    header a:hover { text-decoration:underline; }
+    main { max-width:800px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    h1 { font-size:1.65rem; font-weight:600; letter-spacing:-0.025em; margin:0 0 0.5rem; color:var(--accent); }
+    h2 { font-size:1.08rem; font-weight:600; margin:2.2rem 0 0.75rem; padding-top:1.4rem; border-top:1px solid var(--line); color:var(--accent); }
+    p.sub { color:var(--muted); margin:0 0 1.35rem; font-size:0.93rem; }
+
+    .dl-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+    .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; padding:0.85rem 0; border-bottom:1px solid var(--line); font-size:0.92rem; }
+    .dl-info { flex:1; min-width:0; }
+    .dl-tag { display:inline-block; font-size:0.72rem; font-weight:600; color:var(--accent); background:#eef3f8; padding:0.1rem 0.45rem; border-radius:4px; margin-left:0.4rem; vertical-align:middle; }
+    .dl-actions { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; }
+
+    .btn { min-height:38px; padding:0 0.95rem; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.84rem; font-weight:500; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; white-space:nowrap; transition:background 0.15s; }
+    .btn:hover { background:var(--accent-h); }
+    .btn:disabled { opacity:0.6; cursor:wait; }
+    .btn-ghost { background:#fff; color:var(--accent); border-color:#cbd5e1; }
+    .btn-ghost:hover { background:var(--subtle); border-color:var(--accent); }
+    .btn-sm { min-height:34px; padding:0 0.72rem; font-size:0.81rem; }
+
+    input[type="file"] { width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; margin-bottom:0.75rem; background:#fff; }
+    .cite { background:var(--subtle); border:1px solid var(--line); border-radius:6px; padding:1rem; font-size:0.85rem; margin-bottom:0.75rem; word-break:break-word; }
+
+    .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:6px; }
+    table { width:100%; border-collapse:collapse; font-size:0.85rem; min-width:480px; }
+    th, td { padding:0.55rem 0.7rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { font-weight:600; background:var(--subtle); color:var(--accent); }
+
+    /* Modal responsivo (PC y celular) */
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.6); display:none; align-items:center; justify-content:center; z-index:80; padding:0.75rem; }
+    .modal-bg.open { display:flex; }
+    .modal-box { background:#fff; max-width:940px; width:100%; height:90dvh; border-radius:10px; padding:0.85rem; display:flex; flex-direction:column; gap:0.65rem; overflow:hidden; }
+    .modal-top { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:0.6rem; }
+    .modal-title { font-size:0.93rem; font-weight:600; color:var(--accent); margin:0; }
+    .modal-body { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; background:#f8fafc; border:1px solid var(--line); border-radius:6px; position:relative; }
+
+    /* Controles PDF.js */
+    .pdf-bar { display:none; align-items:center; justify-content:center; gap:0.5rem; flex-wrap:wrap; padding:0.45rem; background:var(--subtle); border-bottom:1px solid var(--line); font-size:0.82rem; position:sticky; top:0; z-index:5; }
+    .pdf-bar.show { display:flex; }
+    .pdf-pages { display:flex; flex-direction:column; align-items:center; gap:0.75rem; padding:0.75rem; }
+    .pdf-pages canvas { max-width:100%; height:auto !important; background:#fff; box-shadow:0 1px 6px rgba(15,23,42,0.12); border-radius:3px; }
+
+    /* Controles Excel */
+    .xls-tabs { display:none; gap:0.35rem; overflow-x:auto; padding:0.45rem 0.6rem; background:var(--subtle); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+    .xls-tabs.show { display:flex; }
+    .xls-tab { padding:0.32rem 0.7rem; border:1px solid #cbd5e1; border-radius:5px; background:#fff; color:var(--ink); font-size:0.78rem; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .xls-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .xls-wrap { padding:0.5rem; overflow:auto; }
+    .xls-table { width:max-content; min-width:100%; border-collapse:collapse; font-size:0.78rem; background:#fff; }
+    .xls-table td, .xls-table th { border:1px solid #e2e8f0; padding:0.35rem 0.55rem; max-width:300px; white-space:pre-wrap; word-break:break-word; }
+    .xls-table tr:first-child td { background:#eef3f8; font-weight:600; color:var(--accent); }
+
+    .modal-code { margin:0; padding:1rem; font-family:ui-monospace,Menlo,monospace; font-size:0.78rem; white-space:pre-wrap; word-break:break-word; }
+    .pv-status { padding:2rem 1rem; text-align:center; color:var(--muted); font-size:0.88rem; }
+
+    @media (max-width: 640px) {
+      header { padding:0 0.9rem; font-size:0.83rem; }
+      main { padding:1.4rem 0.95rem 3rem; }
+      h1 { font-size:1.38rem; }
+      .dl-list li { flex-direction:column; align-items:stretch; gap:0.55rem; }
+      .dl-actions { width:100%; }
+      .dl-actions .btn { flex:1; }
+      .modal-bg { padding:0; }
+      .modal-box { height:100dvh; border-radius:0; padding:0.7rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="./">← Volver al Test Big Five</a>
+  <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">Repositorio</a>
+</header>
+<main>
+  <h1>Documentación técnica y calificación — BF-ES v1.3.0</h1>
+  <p class="sub">Paquete abierto para psicólogos, docentes e investigadores (autorizado para anexar en repositorios DSpace citando el DOI oficial). Todas las descargas son directas.</p>
+
+  <ul class="dl-list">
+    <li>
+      <div class="dl-info">Manual Técnico Completo (39 páginas)<span class="dl-tag">PDF</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Manual Técnico Completo (39 págs.)','BF-ES_Manual_Tecnico_Completo_v1.3.pdf')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Manual_Tecnico_Completo_v1.3.pdf', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Test Automatizado en Excel (sin macros)<span class="dl-tag">XLSX</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Test Automatizado en Excel','BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Libro Maestro de Baremos en Excel (9 hojas)<span class="dl-tag">XLSX</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Libro Maestro de Baremos (9 hojas)','BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Sintaxis Oficial SPSS<span class="dl-tag">SPS</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewText('Sintaxis Oficial SPSS (.sps)','BF-ES_Calificador_SPSS.sps')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Calificador_SPSS.sps', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Anexo 1: Cuadernillo de 120 ítems y Hoja de Respuestas<span class="dl-tag">PDF</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 1: Cuadernillo y Hoja de Respuestas','BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Anexo 2: Tablas de Baremos y Hoja de Perfil<span class="dl-tag">PDF</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 2: Tablas de Baremos y Hoja de Perfil','BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Anexo 3: Consentimiento Informado CEISH / IRB<span class="dl-tag">PDF</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 3: Consentimiento Informado CEISH / IRB','BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf', this)">Descargar</button>
+      </div>
+    </li>
+    <li>
+      <div class="dl-info">Clave de Corrección Estructurada<span class="dl-tag">JSON</span></div>
+      <div class="dl-actions">
+        <button class="btn btn-ghost btn-sm" onclick="previewText('Clave de Corrección JSON','datos/clave_correccion.json')">Vista previa</button>
+        <button class="btn btn-sm" onclick="directDownload('datos/clave_correccion.json', this)">Descargar</button>
+      </div>
+    </li>
+  </ul>
+
+  <h2>Calificador por lotes (CSV → CSV calificado)</h2>
+  <p class="sub">Sube un archivo <code>.csv</code> con una fila por participante y 120 columnas con valores del 1 al 5 (si la primera columna es un ID, se conserva). Procesamiento 100 % local en tu dispositivo.</p>
+  <input type="file" id="batchFile" accept=".csv,text/csv">
+  <button class="btn" onclick="runBatch()">Calificar lote y descargar CSV</button>
+  <p id="batchMsg" class="sub" style="margin-top:0.6rem;"></p>
+
+  <h2>Propiedades psicométricas (N = 2.518 · 15 países)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Macrodominio</th><th>Equivalencia BFQ</th><th>α / ω</th><th>SEM</th></tr></thead>
+      <tbody>
+        <tr><td>Neuroticismo (N)</td><td>Estabilidad Emocional (inv.)</td><td>0,879 / 0,881</td><td>5,02</td></tr>
+        <tr><td>Extraversión (E)</td><td>Energía</td><td>0,868 / 0,875</td><td>4,76</td></tr>
+        <tr><td>Apertura (O)</td><td>Apertura Mental</td><td>0,783 / 0,788</td><td>5,20</td></tr>
+        <tr><td>Amabilidad (A)</td><td>Afabilidad</td><td>0,835 / 0,842</td><td>4,74</td></tr>
+        <tr><td>Responsabilidad (C)</td><td>Tesón</td><td>0,888 / 0,893</td><td>4,59</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Citación oficial (Zenodo · APA 7)</h2>
+  <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, Primera edición, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172</div>
+  <button class="btn btn-ghost" onclick="navigator.clipboard.writeText(document.getElementById('apa').textContent);this.textContent='Copiado';setTimeout(()=>this.textContent='Copiar APA 7',1500);">Copiar APA 7</button>
+</main>
+
+<div id="pvModal" class="modal-bg" onclick="if(event.target===this)closePreview()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <p id="pvTitle" class="modal-title">Vista previa</p>
+      <div style="display:flex;gap:0.45rem;">
+        <button id="pvDlBtn" class="btn btn-sm" onclick="downloadCurrentPreview(this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
+      </div>
+    </div>
+    <div id="pvBody" class="modal-body">
+      <div id="pdfBar" class="pdf-bar">
+        <button class="btn btn-ghost btn-sm" id="pdfPrev" onclick="stepPdf(-1)">← Anterior</button>
+        <span id="pdfPageInfo">Página 1 / 1</span>
+        <button class="btn btn-ghost btn-sm" id="pdfNext" onclick="stepPdf(1)">Siguiente →</button>
+      </div>
+      <div id="xlsTabs" class="xls-tabs"></div>
+      <div id="pvContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const RAW_BASE = "https://raw.githubusercontent.com/bivecglobal/test-big-five-es/main/";
+let currentRelPath = "";
+let pdfDoc = null;
+let pdfPageNum = 1;
+let pdfRendering = false;
+let currentWorkbook = null;
+
+function rawUrl(relPath) { return RAW_BASE + relPath; }
+function fileNameOf(relPath) { return relPath.split("/").pop(); }
+
+async function directDownload(relPath, btn) {
+  const orig = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Bajando..."; }
+  try {
+    const res = await fetch(rawUrl(relPath));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileNameOf(relPath);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch (e) {
+    window.open(rawUrl(relPath), "_blank", "noopener");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
+function downloadCurrentPreview(btn) {
+  if (currentRelPath) directDownload(currentRelPath, btn);
+}
+
+function openModal(title, relPath) {
+  currentRelPath = relPath;
+  document.getElementById("pvTitle").textContent = title;
+  document.getElementById("pdfBar").classList.remove("show");
+  document.getElementById("xlsTabs").classList.remove("show");
+  document.getElementById("xlsTabs").innerHTML = "";
+  document.getElementById("pvContent").innerHTML = '<div class="pv-status">Cargando documento...</div>';
+  document.getElementById("pvModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closePreview() {
+  document.getElementById("pvModal").classList.remove("open");
+  document.body.style.overflow = "";
+  pdfDoc = null;
+  currentWorkbook = null;
+}
+
+async function previewPDF(title, relPath) {
+  openModal(title, relPath);
+  const content = document.getElementById("pvContent");
+  try {
+    if (typeof pdfjsLib === "undefined") throw new Error("PDF.js no disponible");
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const loadingTask = pdfjsLib.getDocument({ url: rawUrl(relPath), disableRange: false });
+    pdfDoc = await loadingTask.promise;
+    pdfPageNum = 1;
+    document.getElementById("pdfBar").classList.add("show");
+    content.innerHTML = '<div class="pdf-pages"><canvas id="pdfCanvas"></canvas></div>';
+    await renderPdfPage(1);
+  } catch (e) {
+    content.innerHTML = '<div class="pv-status">No se pudo renderizar el PDF en este navegador. Pulsa <strong>Descargar</strong> para abrirlo directamente.</div>';
+  }
+}
+
+async function renderPdfPage(num) {
+  if (!pdfDoc || pdfRendering) return;
+  pdfRendering = true;
+  try {
+    const page = await pdfDoc.getPage(num);
+    const canvas = document.getElementById("pdfCanvas");
+    const ctx = canvas.getContext("2d");
+    const containerW = Math.max(280, document.getElementById("pvBody").clientWidth - 28);
+    const unscaled = page.getViewport({ scale: 1 });
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = Math.min(1.8, (containerW / unscaled.width)) * dpr;
+    const viewport = page.getViewport({ scale });
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    canvas.style.width = (viewport.width / dpr) + "px";
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    document.getElementById("pdfPageInfo").textContent = `Página ${num} de ${pdfDoc.numPages}`;
+    document.getElementById("pdfPrev").disabled = num <= 1;
+    document.getElementById("pdfNext").disabled = num >= pdfDoc.numPages;
+    document.getElementById("pvBody").scrollTop = 0;
+  } finally {
+    pdfRendering = false;
+  }
+}
+
+function stepPdf(delta) {
+  if (!pdfDoc) return;
+  const next = pdfPageNum + delta;
+  if (next < 1 || next > pdfDoc.numPages) return;
+  pdfPageNum = next;
+  renderPdfPage(pdfPageNum);
+}
+
+async function previewExcel(title, relPath) {
+  openModal(title, relPath);
+  const content = document.getElementById("pvContent");
+  try {
+    if (typeof XLSX === "undefined") throw new Error("XLSX no disponible");
+    const res = await fetch(rawUrl(relPath));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = await res.arrayBuffer();
+    currentWorkbook = XLSX.read(buf, { type: "array" });
+    const tabs = document.getElementById("xlsTabs");
+    tabs.innerHTML = "";
+    currentWorkbook.SheetNames.forEach((name, idx) => {
+      const b = document.createElement("button");
+      b.className = "xls-tab" + (idx === 0 ? " active" : "");
+      b.textContent = name;
+      b.onclick = () => {
+        tabs.querySelectorAll(".xls-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderExcelSheet(name);
+      };
+      tabs.appendChild(b);
+    });
+    tabs.classList.add("show");
+    renderExcelSheet(currentWorkbook.SheetNames[0]);
+  } catch (e) {
+    content.innerHTML = '<div class="pv-status">No se pudo cargar la vista previa del libro Excel. Pulsa <strong>Descargar</strong> para abrirlo localmente.</div>';
+  }
+}
+
+function renderExcelSheet(sheetName) {
+  const ws = currentWorkbook.Sheets[sheetName];
+  const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+  const maxRows = Math.min(rows.length, 100);
+  let html = '<div class="xls-wrap"><table class="xls-table"><tbody>';
+  for (let i = 0; i < maxRows; i++) {
+    const r = rows[i];
+    if (!r || r.every(v => v === "")) continue;
+    html += "<tr>";
+    const cols = Math.min(r.length, 24);
+    for (let j = 0; j < cols; j++) {
+      const val = String(r[j] ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      html += `<td>${val}</td>`;
+    }
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  if (rows.length > 100) html += `<p style="font-size:0.78rem;color:#5c6878;margin:0.6rem 0 0;">Mostrando las primeras 100 filas de ${rows.length}. Descarga el archivo para ver el libro completo con fórmulas.</p>`;
+  html += "</div>";
+  document.getElementById("pvContent").innerHTML = html;
+  document.getElementById("pvBody").scrollTop = 0;
+}
+
+async function previewText(title, relPath) {
+  openModal(title, relPath);
+  const content = document.getElementById("pvContent");
+  try {
+    const res = await fetch(rawUrl(relPath));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const txt = await res.text();
+    const pre = document.createElement("pre");
+    pre.className = "modal-code";
+    pre.textContent = txt;
+    content.innerHTML = "";
+    content.appendChild(pre);
+  } catch (e) {
+    content.innerHTML = '<div class="pv-status">No se pudo cargar el archivo. Usa el botón <strong>Descargar</strong>.</div>';
+  }
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePreview(); });
+
+const NEG = new Set([9,19,24,30,39,40,48,49,51,53,54,60,62,67,68,69,70,73,74,75,78,79,80,81,83,84,85,88,89,90,92,94,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,113,114,115,116,118,119,120]);
+const DOM = [
+  { c:"N", m:64.27, sd:14.42, f:[[1,31,61,91],[6,36,66,96],[11,41,71,101],[16,46,76,106],[21,51,81,111],[26,56,86,116]] },
+  { c:"E", m:83.42, sd:13.09, f:[[2,32,62,92],[7,37,67,97],[12,42,72,102],[17,47,77,107],[22,52,82,112],[27,57,87,117]] },
+  { c:"O", m:86.62, sd:11.17, f:[[3,33,63,93],[8,38,68,98],[13,43,73,103],[18,48,78,108],[23,53,83,113],[28,58,88,118]] },
+  { c:"A", m:87.25, sd:11.65, f:[[4,34,64,94],[9,39,69,99],[14,44,74,104],[19,49,79,109],[24,54,84,114],[29,59,89,119]] },
+  { c:"C", m:88.23, sd:13.73, f:[[5,35,65,95],[10,40,70,100],[15,45,75,105],[20,50,80,110],[25,55,85,115],[30,60,90,120]] }
+];
+function runBatch() {
+  const file = document.getElementById("batchFile").files[0];
+  const msg = document.getElementById("batchMsg");
+  if (!file) { msg.textContent = "Selecciona un archivo .csv primero."; return; }
+  const r = new FileReader();
+  r.onload = () => {
+    const lines = r.result.split(/\r?\n/).filter(l => l.trim());
+    const out = ["ID,LongString,IRV,PD_N,T_N,PD_E,T_E,PD_O,T_O,PD_A,T_A,PD_C,T_C"];
+    let ok = 0;
+    lines.forEach((line, i) => {
+      const cols = line.split(/[;,\t]/).map(s => s.trim().replace(/^"|"$/g,""));
+      let id = `P${i+1}`, nums = cols.map(Number).filter(n => n>=1 && n<=5 && Number.isInteger(n));
+      if (cols.length >= 121 && (isNaN(Number(cols[0])) || cols.slice(1,121).every(x => /^[1-5]$/.test(x)))) {
+        id = cols[0].replace(/,/g,"");
+        nums = cols.slice(1,121).map(Number).filter(n => n>=1 && n<=5 && Number.isInteger(n));
+      }
+      if (nums.length !== 120) return;
+      let maxRun=1, cur=1; for (let k=1;k<120;k++){ if(nums[k]===nums[k-1]){cur++; if(cur>maxRun)maxRun=cur;} else cur=1; }
+      const mean = nums.reduce((a,b)=>a+b,0)/120;
+      const irv = Math.sqrt(nums.reduce((a,b)=>a+Math.pow(b-mean,2),0)/119);
+      const proc = nums.map((v,k)=>NEG.has(k+1)?6-v:v);
+      const vals = [id, maxRun, irv.toFixed(3)];
+      DOM.forEach(d => {
+        const pd = d.f.reduce((s, items) => s + items.reduce((ss, it) => ss + proc[it-1], 0), 0);
+        const t = 50 + 10 * ((pd - d.m) / d.sd);
+        vals.push(pd, t.toFixed(2));
+      });
+      out.push(vals.join(",")); ok++;
+    });
+    if (!ok) { msg.textContent = "No se encontraron filas con 120 respuestas válidas (1–5)."; return; }
+    const blob = new Blob(["\uFEFF" + out.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "BF-ES_Lote_Calificado.csv"; a.click();
+    msg.textContent = `Listo: ${ok} protocolos calificados y descargados.`;
+  };
+  r.readAsText(file, "UTF-8");
+}
+</script>
+</body>
+</html>
