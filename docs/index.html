@@ -121,6 +121,18 @@
     .kpi-lbl { font-size: 0.77rem; color: var(--muted); margin-top: 0.25rem; }
     .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; margin-bottom: 1rem; }
     .sync-pill.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .webview-bar { display:none; background:#fffbeb; color:#92400e; border-bottom:1px solid #fde68a; padding:0.55rem 1rem; font-size:0.79rem; text-align:center; line-height:1.4; }
+    .q-guide { font-size:0.82rem; color:var(--muted); background:var(--subtle); border-left:3px solid var(--accent); padding:0.55rem 0.8rem; border-radius:0 6px 6px 0; margin-bottom:1.25rem; line-height:1.45; transition:opacity 0.25s; }
+    .q-guide.subtle { opacity:0.62; font-size:0.76rem; padding:0.35rem 0.65rem; }
+    .pill-group { display:flex; flex-wrap:wrap; gap:0.45rem; }
+    .pill-btn { padding:0.42rem 0.85rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; transition:all 0.14s; }
+    .pill-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .pill-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
+    .receipt-card { background:#fff; border:1px solid #bbf7d0; border-top:4px solid #166534; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+    .receipt-code { font-family:ui-monospace,Menlo,monospace; font-size:1.35rem; font-weight:700; color:var(--accent); background:var(--subtle); padding:0.5rem 0.85rem; border-radius:6px; display:inline-block; margin:0.5rem 0 0.85rem; letter-spacing:0.04em; }
+    .consort-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:0.9rem 1rem; margin:1.1rem 0 1.4rem; font-size:0.83rem; line-height:1.5; }
+    .swipe-hint { display:none; font-size:0.75rem; color:#8c97a8; }
+    @media (max-width: 600px) { .swipe-hint { display:inline; } }
 
     .start-foot { margin-top: 1.65rem; font-size: 0.83rem; color: var(--muted); }
     .start-foot a { text-decoration: underline; text-underline-offset: 2px; color: var(--accent); }
@@ -313,6 +325,9 @@
 </head>
 <body>
 
+<div id="webviewBar" class="webview-bar no-print">
+  Estás en el navegador interno de WhatsApp/Instagram. Para evitar bloqueos al descargar el PDF o perder tu avance, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).
+</div>
 <div class="top-progress no-print"><div id="topBar" class="top-progress-fill"></div></div>
 
 <header class="no-print">
@@ -330,32 +345,56 @@
 
   <!-- 1. INICIO -->
   <section id="view-start" class="stage start-wrap">
-    <h1>Test de Personalidad Big Five</h1>
-    <p class="start-sub">Evalúa 5 dimensiones y 30 facetas de personalidad con el inventario abierto IPIP-NEO-120 en español. Resultados inmediatos, sin registro y con cálculo privado en tu dispositivo.</p>
-    <div class="start-meta">
+    <div id="inviteEyebrow" class="study-tag" style="display:none;margin-bottom:0.75rem;"></div>
+    <h1 id="startTitle">Test de Personalidad Big Five</h1>
+    <p id="startSub" class="start-sub">Evalúa 5 dimensiones y 30 facetas de personalidad con el inventario abierto IPIP-NEO-120 en español. Resultados inmediatos, sin registro y con cálculo privado en tu dispositivo.</p>
+    <div id="startMeta" class="start-meta">
       <div><strong>120 preguntas</strong>Una por pantalla</div>
       <div><strong>8–10 minutos</strong>Avance guardado</div>
-      <div><strong>Informe PDF y Excel</strong>Baremos en español (N = 2.518)</div>
+      <div><strong>Privacidad total</strong>Sin nombre ni correo</div>
     </div>
+
+    <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
+      <label for="invitePidInput">Código de participante o iniciales (opcional — no escribas tu nombre completo)</label>
+      <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. P-014 o MA-482 (solo si tu evaluador te dio uno)">
+    </div>
+
     <div id="consentBox" class="consent-row">
       <input type="checkbox" id="chkConsent" onchange="document.getElementById('consentBox').classList.remove('need')">
       <label for="chkConsent" style="cursor:pointer;">
-        Participo voluntariamente. Mis respuestas se procesan de forma privada y anónima (sin guardar nombre ni correo) para generar mi informe.
+        Participo voluntariamente. Mis respuestas se procesan de forma privada y anónima (sin guardar nombre ni correo) para fines estadísticos y generación de resultados.
         <button type="button" onclick="document.getElementById('ethicModal').classList.add('open')">Privacidad y marco ético</button>
       </label>
     </div>
 
     <div class="btn-row">
       <button id="btnStart" class="btn" onclick="startQuiz()">Aplicar para mí</button>
-      <button class="btn btn-ghost" onclick="toggleGroupPanel()">Aplicar a un grupo o estudio</button>
+      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleGroupPanel()">Aplicar a un grupo o estudio</button>
       <button id="btnReset" class="btn btn-ghost" style="display:none;" onclick="resetQuiz()">Empezar de nuevo</button>
     </div>
 
     <div id="groupPanel" class="group-panel">
-      <label for="groupCodeInput">Código o nombre corto del estudio, curso o grupo:</label>
-      <div class="group-row" style="margin-bottom:0.55rem;">
+      <label for="groupCodeInput">1. Nombre o código de tu estudio, curso o grupo:</label>
+      <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Tesis-UCE-2026 o Grupo-Psicologia">
         <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución o universidad (opcional)">
+      </div>
+      <div style="margin-bottom:0.75rem;">
+        <label>2. Ámbito / propósito de aplicación:</label>
+        <div id="purposePills" class="pill-group">
+          <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPill('purposePills', this)">Tesis / Investigación</button>
+          <button type="button" class="pill-btn" data-val="clinica" onclick="pickPill('purposePills', this)">Clínica</button>
+          <button type="button" class="pill-btn" data-val="org" onclick="pickPill('purposePills', this)">Organizacional / Selección</button>
+          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPill('purposePills', this)">Docencia</button>
+        </div>
+      </div>
+      <div style="margin-bottom:0.85rem;">
+        <label>3. ¿Qué verá el participante al finalizar?</label>
+        <div id="showResPills" class="pill-group">
+          <button type="button" class="pill-btn active" data-val="0" onclick="pickPill('showResPills', this)">Solo confirmación (Modo ciego)</button>
+          <button type="button" class="pill-btn" data-val="1" onclick="pickPill('showResPills', this)">Mostrar perfil orientativo</button>
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">Modo ciego es ideal para clínica, selección y diseños ciegos (entrega comprobante sin puntajes). Perfil orientativo aumenta la finalización en tesis con voluntarios.</div>
       </div>
       <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
@@ -386,11 +425,15 @@
 
     <div id="studyMetaBanner" style="display:none;margin-top:1.1rem;padding:0.75rem 0.95rem;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;font-size:0.84rem;color:var(--accent);"></div>
 
-    <p class="start-foot">Documentación técnica: <a href="./recursos.html">Manual PDF (39 págs.), Excel automatizado, sintaxis SPSS, calificador por lotes y cita APA 7</a>.</p>
+    <p id="startFoot" class="start-foot">Documentación técnica: <a href="./recursos.html">Manual PDF (39 págs.), Excel automatizado, sintaxis SPSS, calificador por lotes y cita APA 7</a>.</p>
   </section>
 
   <!-- 2. UNA PREGUNTA POR PANTALLA -->
   <section id="view-quiz" class="stage q-wrap" style="display:none;">
+    <div id="qGuide" class="q-guide">
+      <strong>Responde según cómo eres habitualmente, no como te gustaría ser.</strong><br>
+      No hay respuestas correctas ni incorrectas; tu primera impresión suele ser la más precisa.
+    </div>
     <div id="qCounter" class="q-counter">Pregunta 1 de 120</div>
     <div id="qText" class="q-text">Me preocupo por las cosas.</div>
 
@@ -411,52 +454,80 @@
     <div class="q-nav">
       <button id="btnBack" class="link-btn" onclick="goBack()">← Anterior</button>
       <span class="kbd-hint">Teclas 1–5 para responder</span>
+      <span class="swipe-hint">Desliza → para regresar</span>
       <button class="link-btn" onclick="pauseQuiz()">Pausar</button>
     </div>
   </section>
 
-  <!-- 3. PASO FINAL OPCIONAL -->
+  <!-- 3. PASO FINAL OPCIONAL (EDAD + SEXO POST-Q120 PARA BAREMOS SIN SESGO) -->
   <section id="view-finish" class="stage" style="display:none;">
-    <h1 style="font-size:1.6rem;font-weight:600;margin:0 0 0.45rem;">120 de 120 preguntas respondidas</h1>
-    <p class="start-sub" style="margin-bottom:1.5rem;">Estos datos son opcionales y solo sirven para personalizar la cabecera de tu informe.</p>
-    <div class="field">
-      <label for="fName">Tu nombre o código de participante (opcional — solo para tu informe)</label>
-      <input id="fName" type="text" placeholder="Ej. María Pérez o PART-001">
+    <h1 style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">120 de 120 preguntas respondidas</h1>
+    <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): tu edad y sexo ayudan a actualizar baremos hispanohablantes con total anonimato.</p>
+
+    <div style="display:grid;grid-template-columns:120px 1fr;gap:0.85rem;align-items:end;margin-bottom:1.15rem;">
+      <div class="field" style="margin:0;">
+        <label for="fAge">Edad (opcional)</label>
+        <input id="fAge" type="number" inputmode="numeric" min="14" max="99" placeholder="Ej. 24">
+      </div>
+      <div class="field" style="margin:0;">
+        <label>Sexo (opcional)</label>
+        <div id="sexPills" class="pill-group">
+          <button type="button" class="pill-btn" data-val="F" onclick="pickPill('sexPills', this)">Mujer</button>
+          <button type="button" class="pill-btn" data-val="M" onclick="pickPill('sexPills', this)">Hombre</button>
+          <button type="button" class="pill-btn" data-val="O" onclick="pickPill('sexPills', this)">Otro</button>
+          <button type="button" class="pill-btn active" data-val="N" onclick="pickPill('sexPills', this)">Prefiero no decir</button>
+        </div>
+      </div>
     </div>
-    <div class="field">
-      <label for="fEvaluator">Evaluador/a o profesional responsable (opcional)</label>
-      <input id="fEvaluator" type="text" placeholder="Ej. Psic. Ana Gómez o Autoadministrado">
+
+    <div id="openWebFields">
+      <div class="field">
+        <label for="fName">Tu nombre o código de participante (opcional — solo para tu PDF local)</label>
+        <input id="fName" type="text" placeholder="Ej. María Pérez o PART-001">
+      </div>
+      <div class="field">
+        <label for="fEvaluator">Evaluador/a o profesional responsable (opcional)</label>
+        <input id="fEvaluator" type="text" placeholder="Ej. Psic. Ana Gómez o Autoadministrado">
+      </div>
+      <div class="field">
+        <label for="fClinic">Consultorio, universidad o institución (opcional — aparece en el membrete del PDF)</label>
+        <input id="fClinic" type="text" placeholder="Dejar vacío para formato estándar neutro">
+      </div>
+      <label class="chk-inline">
+        <input type="checkbox" id="fIncludeSig" checked>
+        Incluir firma del evaluador y fecha en el PDF
+      </label>
+      <div class="field">
+        <label for="fNorm">Baremo normativo de referencia</label>
+        <select id="fNorm">
+          <option value="general">General Hispanohablante (Estándar · N = 2.518)</option>
+          <option value="varones">Referencia Clínica: Varones (n = 1.356)</option>
+          <option value="mujeres">Referencia Clínica: Mujeres (n = 1.162)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fScope">Ámbito de aplicación (opcional)</label>
+        <select id="fScope">
+          <option value="Autoconocimiento / Orientación">Autoconocimiento / Orientación</option>
+          <option value="Clínico / Evaluación Psicológica">Clínico / Evaluación Psicológica</option>
+          <option value="Académico / Investigación">Académico / Investigación</option>
+          <option value="Organizacional / Desarrollo">Organizacional / Desarrollo</option>
+        </select>
+      </div>
+      <label class="chk-inline" style="background:#fff;border-color:var(--line);font-weight:400;font-size:0.82rem;color:var(--muted);">
+        <input type="checkbox" id="fPractice">
+        Solo estoy probando la herramienta (no incluir este intento en baremos)
+      </label>
     </div>
-    <div class="field">
-      <label for="fClinic">Consultorio, universidad o institución (opcional — aparece en el membrete del PDF)</label>
-      <input id="fClinic" type="text" placeholder="Dejar vacío para formato estándar neutro">
-    </div>
-    <label class="chk-inline">
-      <input type="checkbox" id="fIncludeSig" checked>
-      Incluir firma del evaluador y fecha en el PDF
-    </label>
-    <div class="field">
-      <label for="fNorm">Baremo normativo de referencia</label>
-      <select id="fNorm">
-        <option value="general">General Hispanohablante (Estándar · N = 2.518)</option>
-        <option value="varones">Referencia Clínica: Varones (n = 1.356)</option>
-        <option value="mujeres">Referencia Clínica: Mujeres (n = 1.162)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="fScope">Ámbito de aplicación (opcional)</label>
-      <select id="fScope">
-        <option value="Autoconocimiento / Orientación">Autoconocimiento / Orientación</option>
-        <option value="Clínico / Evaluación Psicológica">Clínico / Evaluación Psicológica</option>
-        <option value="Académico / Investigación">Académico / Investigación</option>
-        <option value="Organizacional / Desarrollo">Organizacional / Desarrollo</option>
-      </select>
-    </div>
+
     <div class="btn-row">
-      <button class="btn" onclick="renderReport(false)">Generar informe completo</button>
-      <button class="btn btn-ghost" onclick="renderReport(true)">Omitir y ver informe</button>
+      <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Generar informe completo</button>
+      <button id="btnFinishSkip" class="btn btn-ghost" onclick="finishAssessment(true)">Omitir y ver informe</button>
     </div>
   </section>
+
+  <!-- 3B. PANTALLA DE AGRADECIMIENTO Y COMPROBANTE (MODO CIEGO DE ESTUDIO) -->
+  <section id="view-thanks" class="stage" style="display:none;"></section>
 
   <!-- 4. INFORME PSICOMÉTRICO COMPLETO -->
   <section id="view-report" class="stage-wide report" style="display:none;"></section>
@@ -588,10 +659,27 @@ const DOMAINS = [
     ]}
 ];
 
+// Detectar navegador interno de WhatsApp / Instagram
+if (/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || "")) {
+  const wb = document.getElementById("webviewBar");
+  if (wb) wb.style.display = "block";
+}
+
+function pickPill(groupId, btn) {
+  document.querySelectorAll(`#${groupId} .pill-btn`).forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function getPillVal(groupId, fallback) {
+  const a = document.querySelector(`#${groupId} .pill-btn.active`);
+  return a ? a.dataset.val : fallback;
+}
+
 const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const STUDY_CODE = (URL_PARAMS.get("estudio") || "").trim().toUpperCase();
 const PANEL_CODE = (URL_PARAMS.get("panel") || "").trim().toUpperCase();
+const URL_PID = (URL_PARAMS.get("pid") || "").trim().slice(0, 28);
+let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
 
 let PANEL_KEY = "";
 if (PANEL_CODE) {
@@ -606,38 +694,65 @@ if (PANEL_CODE) {
 }
 
 if (STUDY_CODE) {
+  // Modo túnel para participante invitado (limpio, sin controles de evaluador)
   const b = document.getElementById("studyBadge");
   b.textContent = `Estudio: ${STUDY_CODE}`;
   b.style.display = "inline-block";
+  const grpBtn = document.getElementById("btnGroupToggle");
+  if (grpBtn) grpBtn.style.display = "none";
+  const sFoot = document.getElementById("startFoot");
+  if (sFoot) sFoot.style.display = "none";
+  const eye = document.getElementById("inviteEyebrow");
+  if (eye) { eye.textContent = `Evaluación invitada · Código ${STUDY_CODE}`; eye.style.display = "inline-block"; }
+  document.getElementById("startTitle").textContent = "Has sido invitado a participar";
+  document.getElementById("startSub").textContent = `Evaluación Big Five (BF-ES · 120 afirmaciones) para el estudio ${STUDY_CODE}. Tus respuestas se registrarán de forma anónima.`;
+  const pidWrap = document.getElementById("invitePidWrap");
+  if (pidWrap) pidWrap.style.display = "block";
+  if (URL_PID) document.getElementById("invitePidInput").value = URL_PID;
+  const owFields = document.getElementById("openWebFields");
+  if (owFields) owFields.style.display = "none";
+  document.getElementById("btnFinishPrimary").textContent = "Finalizar y enviar respuestas";
+  document.getElementById("btnFinishSkip").textContent = "Omitir edad/sexo y finalizar";
   document.getElementById("fScope").value = "Académico / Investigación";
+
   fetch(`${API_BASE}/api/studies/${encodeURIComponent(STUDY_CODE)}/meta`)
     .then(r => r.ok ? r.json() : null)
     .then(meta => {
       if (!meta || !meta.found) return;
-      const box = document.getElementById("studyMetaBanner");
-      box.style.display = "block";
+      STUDY_META = meta;
+      document.getElementById("startTitle").textContent = meta.title || STUDY_CODE;
+      document.getElementById("startSub").textContent =
+        `Has sido invitado a participar en esta evaluación${meta.institution ? " (" + meta.institution + ")" : ""}. Tus respuestas son anónimas y se envían al finalizar.`;
       if (!meta.is_open) {
+        const box = document.getElementById("studyMetaBanner");
+        box.style.display = "block";
         box.style.background = "#fffbeb"; box.style.color = "#92400e";
-        box.innerHTML = `<strong>Estudio pausado (${meta.code}):</strong> ${meta.title}. Puedes realizar el test para tu informe personal, pero el estudio ya cerró la recepción grupal.`;
-      } else {
-        box.innerHTML = `<strong>Estudio grupal activo:</strong> ${meta.title}${meta.institution ? " · " + meta.institution : ""} (código <code>${meta.code}</code>). Tus respuestas se enviarán de forma anónima al finalizar.`;
+        box.innerHTML = `<strong>Este estudio ya cerró su recolección (${meta.code}).</strong> Si crees que es un error, contacta a quien te envió el enlace.`;
+        document.getElementById("btnStart").disabled = true;
       }
     }).catch(() => {});
 }
 
-const K_ANS = "bfes_answers_v13";
-const K_SEC = "bfes_elapsed_v13";
+const K_ANS = `bfes_answers_v15_${STUDY_CODE || "open"}`;
+const K_SEC = `bfes_elapsed_v15_${STUDY_CODE || "open"}`;
+const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
 let answers = new Array(120).fill(null);
 let itemRts = new Array(120).fill(null);
 let elapsedSec = 0, startTs = null, qShownAt = null, idx = 0, advanceTimer = null, isAdvancing = false;
 let lastReportData = null;
 let submittedSignature = null;
 let lastCreatedStudy = null;
+let submissionId = "";
 
 try {
   const s = JSON.parse(localStorage.getItem(K_ANS) || "null");
   if (Array.isArray(s) && s.length === 120) answers = s;
   elapsedSec = parseInt(localStorage.getItem(K_SEC) || "0", 10) || 0;
+  submissionId = localStorage.getItem(K_SUB) || "";
+  if (!submissionId) {
+    submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
+    localStorage.setItem(K_SUB, submissionId);
+  }
 } catch(e) {}
 
 document.addEventListener("visibilitychange", () => {
@@ -645,11 +760,51 @@ document.addEventListener("visibilitychange", () => {
   else if (document.getElementById("view-quiz").style.display === "block") { startTs = Date.now(); qShownAt = Date.now(); }
 });
 
+// Protección contra recarga accidental o botón Atrás de Android a mitad del test
+window.addEventListener("beforeunload", e => {
+  const answered = answers.filter(v => v !== null).length;
+  if (document.getElementById("view-quiz").style.display === "block" && answered > 0 && answered < 120) {
+    saveClock();
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+let quizHistoryPushed = false;
+window.addEventListener("popstate", () => {
+  if (document.getElementById("view-quiz").style.display === "block") {
+    if (idx > 0) {
+      goBack();
+      try { history.pushState({ bfesQuiz: true }, ""); } catch(e) {}
+    } else {
+      pauseQuiz();
+    }
+  }
+});
+
+// Navegación con gesto táctil en celular (deslizar a la derecha = pregunta anterior)
+let touchStartX = 0, touchStartY = 0;
+const quizSectionEl = document.getElementById("view-quiz");
+if (quizSectionEl) {
+  quizSectionEl.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+  }, { passive: true });
+  quizSectionEl.addEventListener("touchend", e => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    if (dx > 65 && dy < 55 && idx > 0) goBack();
+  }, { passive: true });
+}
+
 function show(id) {
-  ["view-start","view-quiz","view-finish","view-report","view-panel"].forEach(v => {
+  ["view-start","view-quiz","view-finish","view-thanks","view-report","view-panel"].forEach(v => {
     const el = document.getElementById(v);
     if (el) el.style.display = (v === id) ? "block" : "none";
   });
+  if (id === "view-quiz" && !quizHistoryPushed) {
+    try { history.pushState({ bfesQuiz: true }, ""); quizHistoryPushed = true; } catch(e) {}
+  }
   if (id !== "view-quiz") document.getElementById("headerCounter").textContent = "";
 }
 
@@ -662,6 +817,8 @@ async function createRealStudy() {
   if (isCreatingStudy) return;
   const raw = document.getElementById("groupCodeInput").value.trim();
   const inst = document.getElementById("groupInstInput").value.trim();
+  const purpose = getPillVal("purposePills", "tesis");
+  const show_results = getPillVal("showResPills", "0") === "1";
   const hp = document.getElementById("hpField").value;
   const errEl = document.getElementById("groupErr");
   const btn = document.getElementById("btnCreateStudy");
@@ -674,7 +831,7 @@ async function createRealStudy() {
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: raw, title: raw, institution: inst, website_url: hp })
+      body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose, show_results, website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo crear el estudio.");
@@ -774,8 +931,13 @@ function pauseQuiz() {
 function resetQuiz() {
   if (!confirm("¿Borrar las respuestas guardadas y comenzar de nuevo?")) return;
   answers = new Array(120).fill(null);
-  elapsedSec = 0; startTs = null; isAdvancing = false;
-  try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); } catch(e) {}
+  itemRts = new Array(120).fill(null);
+  elapsedSec = 0; startTs = null; isAdvancing = false; submittedSignature = null;
+  try {
+    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC);
+    submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
+    localStorage.setItem(K_SUB, submissionId);
+  } catch(e) {}
   syncStartUI(); show("view-start");
 }
 
@@ -793,6 +955,8 @@ function renderQuestion() {
   document.getElementById("qText").textContent = ITEMS[idx];
   document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
   document.getElementById("btnBack").disabled = (idx === 0);
+  const guide = document.getElementById("qGuide");
+  if (guide) guide.classList.toggle("subtle", idx >= 5);
   document.querySelectorAll(".circle-btn").forEach(btn => {
     btn.classList.remove("selected");
     if (Number(btn.dataset.v) === answers[idx]) btn.classList.add("selected");
@@ -1073,20 +1237,62 @@ function renderReport(useStd) {
   document.getElementById("view-report").innerHTML = html;
   show("view-report");
   window.scrollTo({ top: 0 });
-  submitProtocolToDB(normKey, label);
+  submitProtocolToDB(normKey, label, useStd);
 }
 
-async function submitProtocolToDB(normKey, label) {
+async function finishAssessment(useStd) {
+  const normKey = useStd ? "general" : document.getElementById("fNorm").value;
+  const pidInvite = document.getElementById("invitePidInput") ? document.getElementById("invitePidInput").value.trim() : "";
+  const label = STUDY_CODE ? (pidInvite || "Anónimo") : (useStd ? "" : document.getElementById("fName").value.trim());
+
+  // Si es estudio en Modo Ciego (show_results = false), mostrar SOLO comprobante de agradecimiento sin puntajes
+  if (STUDY_CODE && !STUDY_META.show_results) {
+    const el = document.getElementById("view-thanks");
+    el.innerHTML = `<div class="receipt-card"><p style="color:var(--muted);margin:0;">Registrando tus respuestas de forma anónima...</p></div>`;
+    show("view-thanks");
+    window.scrollTo({ top: 0 });
+    const resp = await submitProtocolToDB(normKey, label, useStd);
+    const code = resp?.receipt_code || `BF-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
+    const nowTxt = new Date().toLocaleString("es-EC", { dateStyle: "medium", timeStyle: "short" });
+    const title = (STUDY_META.title || STUDY_CODE).replace(/</g, "&lt;");
+    const inst = STUDY_META.institution ? ` · ${STUDY_META.institution.replace(/</g, "&lt;")}` : "";
+    const copyTxt = `Comprobante de participación BF-ES\nEstudio: ${STUDY_META.title || STUDY_CODE} (${STUDY_CODE})\nCódigo de confirmación: ${code}\nParticipante: ${label}\nFecha: ${nowTxt}`;
+    el.innerHTML = `
+      <div class="receipt-card">
+        <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación completada</div>
+        <h1 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${title}</strong>${inst}. El evaluador responsable recibirá el protocolo directamente en su panel.</p>
+        <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
+        <div class="receipt-code">${code}</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${STUDY_CODE}</strong> · Participante: <strong>${label.replace(/</g,"&lt;")}</strong> · ${nowTxt}</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="navigator.clipboard.writeText(${JSON.stringify(copyTxt)});this.textContent='Comprobante copiado';setTimeout(()=>this.textContent='Copiar comprobante',1600);">Copiar comprobante</button>
+        </div>
+      </div>
+    `;
+    try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); } catch(e) {}
+    return;
+  }
+
+  renderReport(useStd);
+}
+
+async function submitProtocolToDB(normKey, label, useStd) {
   const resp120 = answers.map(v => (v >= 1 && v <= 5) ? String(v) : "").join("");
-  if (resp120.length !== 120) return;
-  const sig = `${resp120}|${STUDY_CODE || "OPEN"}`;
-  if (submittedSignature === sig) return;
+  if (resp120.length !== 120) return null;
+  const sig = `${resp120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
+  if (submittedSignature === sig) return null;
   submittedSignature = sig;
 
   const validRts = itemRts.filter(x => typeof x === "number" && x > 0).sort((a, b) => a - b);
   const rtMedianMs = validRts.length ? validRts[Math.floor(validRts.length / 2)] : 0;
   const rtFastPct = validRts.length ? Math.round((validRts.filter(x => x < 1000).length / validRts.length) * 100) : 0;
-  const sexCode = normKey === "varones" ? "M" : (normKey === "mujeres" ? "F" : "N");
+
+  const ageRaw = !useStd && document.getElementById("fAge") ? parseInt(document.getElementById("fAge").value, 10) : NaN;
+  const ageYr = (!isNaN(ageRaw) && ageRaw >= 14 && ageRaw <= 99) ? ageRaw : null;
+  const pillSex = !useStd ? getPillVal("sexPills", "N") : "N";
+  const sexCode = pillSex !== "N" ? pillSex : (normKey === "varones" ? "M" : (normKey === "mujeres" ? "F" : "N"));
+  const isPractice = !STUDY_CODE && document.getElementById("fPractice") && document.getElementById("fPractice").checked;
 
   try {
     const res = await fetch(`${API_BASE}/api/submit`, {
@@ -1098,24 +1304,26 @@ async function submitProtocolToDB(normKey, label) {
         rt_median_ms: rtMedianMs,
         rt_fast_pct: rtFastPct,
         norm_consent: 1,
-        intent_flag: STUDY_CODE ? "study" : "self",
+        intent_flag: isPractice ? "practice" : (STUDY_CODE ? "study" : "self"),
+        age_yr: ageYr,
         sex_code: sexCode,
         study_code: STUDY_CODE || null,
-        participant_code: STUDY_CODE ? (label || "Anónimo").slice(0, 32) : ""
+        participant_code: STUDY_CODE ? (label || "Anónimo").slice(0, 32) : "",
+        submission_id: submissionId || ""
       })
     });
     const data = await res.json().catch(() => null);
     const slot = document.getElementById("syncStatusSlot");
-    if (!slot) return;
-    if (STUDY_CODE) {
+    if (slot && STUDY_CODE) {
       if (res.ok && data?.ok) {
-        slot.innerHTML = `<div class="sync-pill">Respuesta registrada de forma anónima en el estudio <strong>${STUDY_CODE}</strong>${data.tier === "quarantine" ? " (marcada para revisión de validez)" : ""}.</div>`;
+        slot.innerHTML = `<div class="sync-pill">Respuesta registrada en el estudio <strong>${STUDY_CODE}</strong> · Comprobante: <strong>${data.receipt_code || "OK"}</strong></div>`;
       } else {
         slot.innerHTML = `<div class="sync-pill warn">No se pudo registrar en el estudio (${data?.error || "sin conexión"}). Tu informe local sigue disponible abajo.</div>`;
       }
     }
+    return data;
   } catch (e) {
-    // Graceful offline fallback: PDF and Excel remain 100% functional
+    return null;
   }
 }
 
@@ -1570,11 +1778,15 @@ async function loadEvaluatorPanel() {
       });
     }
 
+    const validPct = k.total_n ? ((k.valid_n / k.total_n) * 100).toFixed(1) : "0.0";
+    const flagPct = k.total_n ? ((k.flagged_n / k.total_n) * 100).toFixed(1) : "0.0";
+    const consortTxt = `Se recolectaron N = ${k.total_n} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta (duración, consistencia intra-sujeto y rachas idénticas), se marcaron n = ${k.flagged_n} protocolos (${flagPct} %) para revisión, conformando una muestra analítica válida de n = ${k.valid_n} (${validPct} %).`;
+
     el.innerHTML = `
       <div class="rep-banner">
         <div>
           <h1>Panel del Evaluador — ${st.title.replace(/</g,"&lt;")}</h1>
-          <p class="rep-sub">Código: <strong>${st.code}</strong>${st.institution ? " · " + st.institution.replace(/</g,"&lt;") : ""} · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
+          <p class="rep-sub">Código: <strong>${st.code}</strong>${st.institution ? " · " + st.institution.replace(/</g,"&lt;") : ""} · Modo: <strong>${st.show_results ? "Perfil visible" : "Modo ciego (solo comprobante)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
         </div>
         <div class="btn-row">
           <button class="btn btn-sm" onclick="downloadGroupExcel(this)">Descargar Excel Grupal (.xlsx)</button>
@@ -1590,13 +1802,19 @@ async function loadEvaluatorPanel() {
 
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-val">${k.total_n}</div><div class="kpi-lbl">Protocolos recibidos</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${k.valid_n}</div><div class="kpi-lbl">Protocolos válidos</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--warn);">${k.flagged_n}</div><div class="kpi-lbl">Para revisar (CONSORT)</div></div>
-        <div class="kpi-card"><div class="kpi-val">${k.total_n ? (m.N ?? "—") : "—"}</div><div class="kpi-lbl">Media T · Neuroticismo</div></div>
-        <div class="kpi-card"><div class="kpi-val">${k.total_n ? (m.C ?? "—") : "—"}</div><div class="kpi-lbl">Media T · Responsabilidad</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${k.valid_n} <span style="font-size:0.85rem;font-weight:500;">(${validPct}%)</span></div><div class="kpi-lbl">Protocolos válidos</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--warn);">${k.flagged_n} <span style="font-size:0.85rem;font-weight:500;">(${flagPct}%)</span></div><div class="kpi-lbl">Para revisar (CONSORT)</div></div>
+        <div class="kpi-card"><div class="kpi-val">${k.valid_n ? (m.N ?? "—") : "—"}</div><div class="kpi-lbl">Media T · N (solo válidos)</div></div>
+        <div class="kpi-card"><div class="kpi-val">${k.valid_n ? (m.C ?? "—") : "—"}</div><div class="kpi-lbl">Media T · C (solo válidos)</div></div>
       </div>
 
-      <div class="sec-h">Últimas respuestas recibidas (máx. 30 en vista rápida · todas en Excel)</div>
+      ${k.total_n ? `<div class="consort-box">
+        <strong style="color:var(--accent);">Texto listo para tu tesis / informe (APA JARS · CONSORT):</strong>
+        <div id="consortText" style="margin:0.35rem 0 0.55rem;color:var(--ink);">${consortTxt}</div>
+        <button class="btn btn-ghost btn-sm" style="height:32px;" onclick="copyTextValue('consortText', this)">Copiar párrafo CONSORT</button>
+      </div>` : ""}
+
+      <div class="sec-h">Respuestas recibidas (todas las filas se incluyen en el Excel con columna Incluir_Analisis)</div>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>ID / Pseudónimo</th><th>Fecha</th><th>Duración</th><th>Perfil T (N·E·O·A·C)</th><th>LongStr / r_pers</th><th>Estado</th><th>Criterio CONSORT</th></tr></thead>
@@ -1675,7 +1893,7 @@ async function downloadGroupExcel(btn) {
     // HOJA 2: BASE SPSS / JAMOVI / R (1 FILA = 1 PARTICIPANTE, 5 DOMINIOS + 30 FACETAS + 120 ÍTEMS)
     const ws2 = wb.addWorksheet("Base_SPSS_Jamovi");
     const spssHeader = [
-      "ID_Registro","Pseudonimo","Estudio","Pais","Sexo","Duracion_Seg","RT_Mediana_ms","LongString","IRV","r_pers","Nivel_Validez","Motivo_Revision",
+      "ID_Registro","Pseudonimo","Estudio","Pais","Edad","Sexo","Duracion_Seg","RT_Mediana_ms","LongString","IRV","r_pers","Incluir_Analisis","Estado_Validez","Motivo_Revision",
       ...DOMAINS.flatMap(d => [`PD_${d.code}`,`T_${d.code}`]),
       ...DOMAINS.flatMap(d => d.facets.map(f => f.c)),
       ...Array.from({length:120}, (_,i) => `i${i+1}`)
@@ -1697,10 +1915,11 @@ async function downloadGroupExcel(btn) {
         const t = 50 + 10 * ((dpd - m) / sd);
         domVals.push(dpd, Number(t.toFixed(2)));
       });
+      const isOk = r.normative_tier !== "quarantine";
       ws2.addRow([
-        r.id, r.participant_code || `P-${r.id}`, data.study.code, r.country_iso || "", r.sex_code || "",
+        r.id, r.participant_code || `P-${r.id}`, data.study.code, r.country_iso || "", r.age_yr || "", r.sex_code || "",
         r.duration_sec, r.rt_median_ms || 0, r.longstring, Number((r.irv_x100/100).toFixed(2)), Number((r.r_pers_x100/100).toFixed(2)),
-        r.normative_tier, (r.reasons || []).join("; "),
+        isOk ? 1 : 0, isOk ? "VALIDO" : "REVISAR", (r.reasons || []).join("; "),
         ...domVals, ...facVals, ...nums
       ]);
     });
