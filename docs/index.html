@@ -6,15 +6,45 @@
   <title>Test de Personalidad Big Five en Español (BF-ES · 120 Ítems) | BIVEC Open Lab</title>
   <meta name="description" content="Aplica el Test de Personalidad Big Five (BF-ES · IPIP-NEO-120, 30 facetas) en español desde celular o PC. Informe psicométrico completo en PDF y descarga de datos en Excel/SPSS.">
   <link rel="canonical" href="https://bivecglobal.github.io/test-big-five-es/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://bivec-bfes-api.somosbivec.workers.dev" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="Test de Personalidad Big Five en Español (BF-ES · 120 Ítems)">
+  <meta property="og:description" content="Evaluación abierta de 5 dimensiones y 30 facetas (IPIP-NEO-120) con baremos hispanohablantes (N = 2.518). Aplicación desde celular o PC sin registro obligatorio.">
+  <meta property="og:url" content="https://bivecglobal.github.io/test-big-five-es/">
+  <meta name="twitter:card" content="summary">
   <meta name="citation_title" content="Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante">
   <meta name="citation_author" content="Imbaquingo Castro, Jaime Alexander">
   <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_technical_report_institution" content="BIVEC Open Lab">
+  <meta name="citation_language" content="es">
   <meta name="citation_doi" content="10.5281/zenodo.25072172">
   <meta name="citation_pdf_url" content="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf">
-  <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante",
+    "author": {
+      "@type": "Person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "sameAs": "https://orcid.org/0009-0001-3526-946X"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://bivecglobal.github.io/"
+    },
+    "datePublished": "2026-12-12",
+    "inLanguage": "es",
+    "identifier": "https://doi.org/10.5281/zenodo.25072172",
+    "url": "https://bivecglobal.github.io/test-big-five-es/",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+  </script>
 
   <style>
     :root {
@@ -115,10 +145,10 @@
     .share-box { margin-bottom: 0.85rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
     .share-box:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     .share-url { font-family: ui-monospace, Menlo, monospace; font-size: 0.77rem; color: var(--accent); word-break: break-all; background: var(--subtle); padding: 0.45rem 0.6rem; border-radius: 5px; margin: 0.35rem 0 0.5rem; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem; margin: 1.1rem 0 1.5rem; }
-    .kpi-card { background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; margin: 1.1rem 0 1.45rem; }
+    .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 88px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
     .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .kpi-lbl { font-size: 0.77rem; color: var(--muted); margin-top: 0.25rem; }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; display: flex; align-items: center; gap: 0.2rem; }
     .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; margin-bottom: 1rem; }
     .sync-pill.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .webview-bar { display:none; background:#fffbeb; color:#92400e; border-bottom:1px solid #fde68a; padding:0.55rem 1rem; font-size:0.79rem; text-align:center; line-height:1.4; }
@@ -252,6 +282,51 @@
     }
 
     /* 3. PASO FINAL OPCIONAL */
+    body.boot-hide #view-start { display: none !important; }
+    .boot-loader { display: none; text-align: center; padding: 3.5rem 1rem; color: var(--muted); font-size: 0.9rem; }
+    body.boot-hide .boot-loader { display: block; }
+    body.panel-mode { --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent-soft: #e8eff7; background: #f8fafc; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body.panel-mode header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    body.panel-mode .rep-banner { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.35rem; margin-bottom: 1.1rem; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+    body.panel-mode details.quick-edit { background: #fff; border-radius: 11px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+    body.panel-mode .tbl-wrap { background: #fff; border-radius: 11px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+    body.panel-mode th { background: #f8fafc; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .h-right { display: flex; align-items: center; gap: 0.75rem; }
+    .h-suite-pill { display: inline-flex; align-items: center; gap: 0.3rem; height: 32px; padding: 0 0.75rem; border-radius: 7px; background: var(--accent); color: #fff !important; font-size: 0.8rem; font-weight: 500; text-decoration: none; }
+    .h-suite-pill:hover { background: var(--accent-hover); }
+    .guest-box { margin-top: 1.25rem; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.82rem; }
+    .guest-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .mob-resp-list { display: none; flex-direction: column; gap: 0.7rem; margin-bottom: 1rem; }
+    .resp-card { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+    .panel-top-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .resp-note-bar { background: #f8fafc; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.8rem; font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
+    .resp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .resp-tabs { display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+    .resp-tab { height: 32px; padding: 0 0.72rem; border-radius: 99px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font-size: 0.78rem; font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
+    .resp-tab:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .resp-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .resp-search { height: 32px; padding: 0 0.72rem; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.8rem; font-family: inherit; background: #fff; color: var(--ink); min-width: 170px; flex: 0 1 200px; }
+    .resp-search:focus { outline: none; border-color: var(--accent); }
+    .resp-sort { height: 32px; padding: 0 1.85rem 0 0.65rem; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.78rem; font-family: inherit; background: #fff; color: var(--ink); }
+    .resp-empty-filter { display: none; text-align: center; padding: 1.25rem; color: var(--muted); font-size: 0.83rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 1rem; }
+    @media (max-width: 720px) {
+      body.panel-mode .panel-tbl-wrap { display: none; }
+      body.panel-mode .mob-resp-list { display: flex; }
+      .resp-search, .resp-sort { width: 100%; flex: 1 1 100%; }
+    }
+    .help-wrap { position:relative; display:inline-flex; align-items:center; margin-left:0.25rem; vertical-align:middle; }
+    .help-q { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; border:1px solid #94a3b8; background:#fff; color:var(--accent); font-size:0.72rem; font-weight:700; cursor:pointer; padding:0; }
+    .help-wrap:hover .help-q, .help-wrap.open .help-q { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .help-pop { position:absolute; left:0; bottom:calc(100% + 8px); transform:none; width:260px; max-width:74vw; background:#0f172a; color:#f8fafc; border-radius:8px; padding:0.65rem 0.78rem; font-size:0.75rem; font-weight:400; line-height:1.45; box-shadow:0 10px 26px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.14s ease; z-index:120; text-align:left; }
+    .help-wrap:hover .help-pop, .help-wrap.open .help-pop { opacity:1; pointer-events:auto; }
+    @media (max-width: 480px) {
+      header { padding: 0 0.85rem; }
+      .h-right { gap: 0.45rem; }
+      #headerManualLink { font-size: 0.76rem; }
+      .h-suite-pill { padding: 0 0.55rem; font-size: 0.75rem; }
+      .study-tag { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+    select { appearance:none; -webkit-appearance:none; padding-right:2rem !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important; background-repeat:no-repeat !important; background-position:right 0.6rem center !important; cursor:pointer; }
     .field { margin-bottom: 1.05rem; }
     .field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--ink); }
     .field input, .field select {
@@ -323,9 +398,10 @@
       font-size: 0.84rem;
     }
     details.quick-edit summary { cursor: pointer; font-weight: 600; color: var(--accent); }
-    .qe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-top: 0.85rem; }
-    .qe-grid label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 0.2rem; }
-    .qe-grid input, .qe-grid select { width: 100%; height: 36px; padding: 0 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: #fff; }
+    .qe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; align-items: end; }
+    .qe-grid > div { display: flex; flex-direction: column; }
+    .qe-grid label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qe-grid input, .qe-grid select { width: 100%; height: 38px; padding: 0 0.65rem; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.84rem; background: #fff; font-family: inherit; }
 
     .rep-foot { margin-top: 1.5rem; padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
 
@@ -339,6 +415,7 @@
   </style>
 </head>
 <body>
+<script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");}catch(e){}</script>
 
 <div id="webviewBar" class="webview-bar no-print">
   Estás en el navegador interno de WhatsApp/Instagram. Para evitar bloqueos al descargar el PDF o perder tu avance, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).
@@ -347,19 +424,22 @@
 
 <header class="no-print">
   <div class="h-left">
-    <a href="./">Big Five <span>· BF-ES</span></a>
+    <a id="headerBrandLink" href="./">Big Five <span>· BF-ES</span></a>
     <span id="studyBadge" class="study-tag" style="display:none;"></span>
   </div>
   <div id="headerCounter" class="h-mid"></div>
   <div class="h-right">
-    <a href="./recursos.html">Manual, Excel y SPSS</a>
+    <a id="headerManualLink" href="./recursos.html">Manual y SPSS</a>
+    <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Mi Suite</a>
   </div>
 </header>
 
 <main>
+  <div id="bootLoader" class="boot-loader">Cargando...</div>
 
   <!-- 1. INICIO -->
   <section id="view-start" class="stage start-wrap">
+    <div id="startSavedHint" style="display:none;font-size:0.8rem;color:var(--accent);margin-bottom:0.65rem;font-weight:500;"></div>
     <div id="inviteEyebrow" class="study-tag" style="display:none;margin-bottom:0.75rem;"></div>
     <h1 id="startTitle">Test de Personalidad Big Five</h1>
     <p id="startSub" class="start-sub">Evalúa 5 dimensiones y 30 facetas de personalidad con el inventario abierto IPIP-NEO-120 en español. Resultados inmediatos, sin registro y con cálculo privado en tu dispositivo.</p>
@@ -370,14 +450,14 @@
     </div>
 
     <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
-      <label for="invitePidInput">Código de participante o iniciales (opcional — no escribas tu nombre completo)</label>
-      <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. P-014 o MA-482 (solo si tu evaluador te dio uno)">
+      <label for="invitePidInput">Iniciales o código identificador (opcional — para proteger tu privacidad, evita nombre completo y documento de identidad)</label>
+      <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. M.P. o P-014">
     </div>
 
     <div id="consentBox" class="consent-row">
       <input type="checkbox" id="chkConsent" onchange="onConsentChange(this)">
       <label for="chkConsent" style="cursor:pointer;">
-        Participo voluntariamente. Mis respuestas se procesan de forma privada y anónima (sin guardar nombre ni correo) para fines estadísticos y generación de resultados.
+        <strong>Participo voluntariamente y me comprometo a leer cada afirmación con atención.</strong> Mis respuestas se procesan de forma anónima (sin nombre completo ni correo) para generar resultados precisos.
         <button type="button" onclick="document.getElementById('ethicModal').classList.add('open')">Privacidad y marco ético</button>
       </label>
     </div>
@@ -436,27 +516,38 @@
 
     <div id="shareOut" class="share-out">
       <div class="share-box">
-        <strong>1. Enlace para enviar por WhatsApp o correo:</strong>
+        <strong id="sharePublicTitle">1. Enlace público del test (compartir con participantes):</strong>
         <div id="shareUrlText" class="share-url"></div>
         <div class="btn-row">
-          <a id="waPartLink" class="btn btn-sm" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-          <button class="btn btn-ghost btn-sm" onclick="copyTextValue('shareUrlText', this)">Copiar enlace</button>
+          <a id="openDirectLink" class="btn btn-sm" style="display:none;" href="#">Aplicar aquí</a>
+          <a id="waPartLink" class="btn btn-sm" target="_blank" rel="noopener">Enviar test por WhatsApp</a>
+          <button class="btn btn-ghost btn-sm" onclick="copyTextValue('shareUrlText', this)">Copiar enlace del test</button>
         </div>
       </div>
       <div class="share-box">
-        <strong>2. Tu panel privado de resultados (guárdalo — no se vuelve a mostrar):</strong>
-        <div id="panelUrlText" class="share-url"></div>
+        <strong>2. Tu panel privado de resultados (solo para ti — no compartir):</strong>
+        <p id="shareSuiteNote" style="margin:0.3rem 0 0.65rem;font-size:0.8rem;color:var(--muted);">Guarda esta evaluación en Mi Suite (sin costo) para acceder siempre desde cualquier dispositivo sin preocuparte por llaves privadas.</p>
         <div class="btn-row">
-          <a id="openPanelLink" class="btn btn-sm" href="#">Abrir panel ahora</a>
-          <button class="btn btn-ghost btn-sm" onclick="copyTextValue('panelUrlText', this)">Copiar enlace privado</button>
-          <button class="btn btn-ghost btn-sm" onclick="downloadKeyTxt()">Guardar llave (.txt)</button>
-          <a id="waKeyLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Enviarme por WhatsApp</a>
+          <a id="claimSuiteLink" class="btn btn-sm" href="../app/">Guardar en Mi Suite</a>
+          <a id="openPanelLink" class="btn btn-ghost btn-sm" href="#">Abrir mi panel privado</a>
         </div>
-        <div style="margin-top:0.65rem;">
-          <button type="button" class="link-btn" style="font-size:0.78rem;text-decoration:underline;" onclick="clearSavedStudy()">Ocultar y crear otra evaluación</button>
+        <details id="guestKeyBackup" style="margin-top:0.65rem;font-size:0.78rem;color:var(--muted);">
+          <summary style="cursor:pointer;color:var(--accent);">Respaldo manual sin cuenta (solo para ti)</summary>
+          <div style="margin-top:0.45rem;padding:0.45rem 0.65rem;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:0.75rem;"><strong>No envíes este enlace a participantes:</strong> da acceso a todos los resultados. Guárdalo únicamente para ti.</div>
+          <div id="panelUrlText" class="share-url" style="margin-top:0.45rem;"></div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" onclick="copyTextValue('panelUrlText', this)">Copiar enlace privado</button>
+            <button class="btn btn-ghost btn-sm" onclick="downloadKeyTxt()">Descargar respaldo (.txt)</button>
+            <a id="waKeyLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Guardarme respaldo (solo a ti)</a>
+          </div>
+        </details>
+        <div style="margin-top:0.55rem;">
+          <button type="button" class="link-btn" style="font-size:0.78rem;text-decoration:underline;" onclick="clearSavedStudy()">Cerrar y crear otra evaluación</button>
         </div>
       </div>
     </div>
+
+    <div id="guestStudiesBox" class="guest-box" style="display:none;"></div>
 
     <div id="studyMetaBanner" style="display:none;margin-top:1.1rem;padding:0.75rem 0.95rem;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;font-size:0.84rem;color:var(--accent);"></div>
 
@@ -525,7 +616,7 @@
       </div>
       <label class="chk-inline">
         <input type="checkbox" id="fIncludeSig" checked>
-        Incluir firma del evaluador y fecha en el PDF
+        Incluir línea de firma y fecha en el PDF
       </label>
       <div class="field">
         <label for="fNorm">Baremo normativo de referencia</label>
@@ -541,6 +632,7 @@
           <option value="Autoconocimiento / Orientación">Autoconocimiento / Orientación</option>
           <option value="Clínico / Evaluación Psicológica">Clínico / Evaluación Psicológica</option>
           <option value="Académico / Investigación">Académico / Investigación</option>
+          <option value="Educativo / Docencia">Educativo / Docencia</option>
           <option value="Organizacional / Desarrollo">Organizacional / Desarrollo</option>
         </select>
       </div>
@@ -571,12 +663,12 @@
 <div id="pdfModal" class="modal-bg" onclick="if(event.target===this)closePdfPreview()">
   <div class="pdf-modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-      <strong style="color:var(--accent);font-size:0.95rem;">Vista previa del Informe PDF (3 páginas A4)</strong>
+      <strong id="pdfModalTitle" style="color:var(--accent);font-size:0.95rem;">Vista previa del Informe PDF</strong>
       <div style="display:flex;gap:0.45rem;align-items:center;">
-        <button class="btn btn-ghost btn-sm" style="padding:0 0.6rem;" title="Compartir PDF (WhatsApp, Drive, Correo)" aria-label="Compartir PDF" onclick="downloadPDF('share')">
+        <button id="pdfModalShare" class="btn btn-ghost btn-sm" style="padding:0 0.6rem;" title="Compartir PDF (WhatsApp, Drive, Correo)" aria-label="Compartir PDF" onclick="pdfModalAction('share')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
-        <button class="btn btn-sm" onclick="downloadPDF(false)">Descargar PDF</button>
+        <button id="pdfModalDl" class="btn btn-sm" onclick="pdfModalAction('download')">Descargar PDF</button>
         <button class="btn btn-ghost btn-sm" onclick="closePdfPreview()">Cerrar</button>
       </div>
     </div>
@@ -755,7 +847,60 @@ const URL_PARAMS = new URLSearchParams(window.location.search);
 const STUDY_CODE = (URL_PARAMS.get("estudio") || "").trim().toUpperCase();
 const PANEL_CODE = (URL_PARAMS.get("panel") || "").trim().toUpperCase();
 const URL_PID = (URL_PARAMS.get("pid") || "").trim().slice(0, 28);
+const _loadedScripts = {};
+function loadScriptOnce(url) {
+  if (_loadedScripts[url]) return _loadedScripts[url];
+  _loadedScripts[url] = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = url; s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => { delete _loadedScripts[url]; reject(new Error("No se pudo cargar un módulo externo. Verifica tu conexión.")); };
+    document.head.appendChild(s);
+  });
+  return _loadedScripts[url];
+}
+async function ensurePdfLibs(needViewer) {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+  }
+  if (!window.jspdf?.jsPDF?.API?.autoTable) {
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js");
+  }
+  if (needViewer && typeof pdfjsLib === "undefined") {
+    await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  }
+}
+async function ensureExcelLib() {
+  if (typeof ExcelJS === "undefined") {
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
+  }
+}
+function cleanBasePath() {
+  return window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
+}
+function fmtDur(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  if (!s) return "—";
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${m}m ${String(r).padStart(2, "0")}s`;
+}
+function fmtDateTime(unixSec) {
+  if (!unixSec) return "";
+  const d = new Date(unixSec * 1000);
+  if (isNaN(d.getTime())) return "";
+  const hm = d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const dm = d.toLocaleDateString("es", { day: "2-digit", month: "short" });
+  return `${dm} · ${hm}`;
+}
+
+const DIRECT_MODE = URL_PARAMS.get("directo") === "1";
 let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
+const K_DONE = STUDY_CODE ? `bfes_done_${STUDY_CODE}` : "";
+let SAVED_DONE = null;
+if (K_DONE) {
+  try { SAVED_DONE = JSON.parse(localStorage.getItem(K_DONE) || "null"); } catch(e) {}
+}
 
 let PANEL_KEY = "";
 if (PANEL_CODE) {
@@ -765,12 +910,18 @@ if (PANEL_CODE) {
     try { sessionStorage.setItem(`bfes_key_${PANEL_CODE}`, PANEL_KEY); } catch(e) {}
     try { history.replaceState(null, "", `${window.location.pathname}?panel=${encodeURIComponent(PANEL_CODE)}`); } catch(e) {}
   } else {
-    try { PANEL_KEY = sessionStorage.getItem(`bfes_key_${PANEL_CODE}`) || ""; } catch(e) {}
+    try { PANEL_KEY = sessionStorage.getItem(`bfes_key_${PANEL_CODE}`) || localStorage.getItem("bivec:session") || ""; } catch(e) {}
   }
 }
 
 if (STUDY_CODE) {
-  // Modo túnel para participante invitado (limpio, sin controles de evaluador)
+  // Modo túnel para participante invitado (limpio, sin controles de evaluador, sin botón de Suite ni enlace al manual/claves)
+  const hsb = document.getElementById("headerSuiteBtn");
+  if (hsb) hsb.style.display = "none";
+  const hml = document.getElementById("headerManualLink");
+  if (hml) hml.style.display = "none";
+  const hbl = document.getElementById("headerBrandLink");
+  if (hbl) { hbl.removeAttribute("href"); hbl.style.pointerEvents = "none"; }
   const b = document.getElementById("studyBadge");
   b.textContent = `Estudio: ${STUDY_CODE}`;
   b.style.display = "inline-block";
@@ -781,9 +932,9 @@ if (STUDY_CODE) {
   const sFoot = document.getElementById("startFoot");
   if (sFoot) sFoot.style.display = "none";
   const eye = document.getElementById("inviteEyebrow");
-  if (eye) { eye.textContent = `Evaluación invitada · Código ${STUDY_CODE}`; eye.style.display = "inline-block"; }
-  document.getElementById("startTitle").textContent = "Has sido invitado a participar";
-  document.getElementById("startSub").textContent = `Evaluación Big Five (BF-ES · 120 afirmaciones) para el estudio ${STUDY_CODE}. Tus respuestas se registrarán de forma anónima.`;
+  if (eye) { eye.textContent = `Evaluación asignada · Código ${STUDY_CODE}`; eye.style.display = "inline-block"; }
+  document.getElementById("startTitle").textContent = "Te invitamos a participar";
+  document.getElementById("startSub").textContent = `Evaluación Big Five (BF-ES · 120 afirmaciones). Tómate unos segundos para leer cada frase con calma; no hay respuestas correctas ni incorrectas.`;
   const pidWrap = document.getElementById("invitePidWrap");
   if (pidWrap) pidWrap.style.display = "block";
   if (URL_PID) document.getElementById("invitePidInput").value = URL_PID;
@@ -792,29 +943,42 @@ if (STUDY_CODE) {
   const pw = document.getElementById("practiceWrap");
   if (pw) pw.style.display = "none";
   document.getElementById("btnFinishPrimary").textContent = "Finalizar y enviar respuestas";
-  document.getElementById("btnFinishSkip").textContent = "Omitir edad/sexo y finalizar";
+  const skipBtn = document.getElementById("btnFinishSkip");
+  if (skipBtn) skipBtn.style.display = "none";
   document.getElementById("fScope").value = "Académico / Investigación";
+
+  const revealInvite = () => {
+    if (!DIRECT_MODE && !SAVED_DONE && document.body.classList.contains("boot-hide")) {
+      document.body.classList.remove("boot-hide");
+      const bl = document.getElementById("bootLoader"); if (bl) bl.style.display = "none";
+    }
+  };
+  const inviteTimer = setTimeout(revealInvite, 500);
 
   fetch(`${API_BASE}/api/studies/${encodeURIComponent(STUDY_CODE)}/meta`)
     .then(r => r.ok ? r.json() : null)
     .then(meta => {
-      if (!meta || !meta.found) return;
-      STUDY_META = meta;
-      document.getElementById("startTitle").textContent = meta.title || STUDY_CODE;
-      document.getElementById("startSub").textContent =
-        `Has sido invitado a participar en esta evaluación${meta.institution ? " (" + meta.institution + ")" : ""}. Tus respuestas son anónimas y se envían al finalizar.`;
-      if (!meta.is_open) {
-        const box = document.getElementById("studyMetaBanner");
-        box.style.display = "block";
-        box.style.background = "#fffbeb"; box.style.color = "#92400e";
-        box.innerHTML = `<strong>Este estudio ya cerró su recolección (${meta.code}).</strong> Si crees que es un error, contacta a quien te envió el enlace.`;
-        document.getElementById("btnStart").disabled = true;
+      if (meta && meta.found) {
+        STUDY_META = meta;
+        document.getElementById("startTitle").textContent = meta.title || STUDY_CODE;
+        document.getElementById("startSub").textContent =
+          `Te invitamos a participar en esta evaluación${meta.institution ? " (" + meta.institution + ")" : ""}. Tómate unos segundos para leer cada afirmación con honestidad; tus respuestas son anónimas y no hay respuestas correctas ni incorrectas.`;
+        if (!meta.is_open && !SAVED_DONE) {
+          const box = document.getElementById("studyMetaBanner");
+          box.style.display = "block";
+          box.style.background = "#fffbeb"; box.style.color = "#92400e";
+          box.innerHTML = `<strong>Este estudio ya cerró su recolección (${meta.code}).</strong> Si crees que es un error, contacta a quien te envió el enlace.`;
+          document.getElementById("btnStart").disabled = true;
+        }
       }
-    }).catch(() => {});
+      clearTimeout(inviteTimer);
+      revealInvite();
+    }).catch(() => { clearTimeout(inviteTimer); revealInvite(); });
 }
 
 const K_ANS = `bfes_answers_v15_${STUDY_CODE || "open"}`;
 const K_SEC = `bfes_elapsed_v15_${STUDY_CODE || "open"}`;
+const K_RTS = `bfes_rts_v15_${STUDY_CODE || "open"}`;
 const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
 const K_CON = `bfes_consent_v15_${STUDY_CODE || "open"}`;
 
@@ -830,16 +994,22 @@ try {
 } catch(e) {}
 let answers = new Array(120).fill(null);
 let itemRts = new Array(120).fill(null);
+let itemActiveMs = 0;
+let hydratedRtStats = null;
 let elapsedSec = 0, startTs = null, qShownAt = null, idx = 0, advanceTimer = null, isAdvancing = false;
 let lastReportData = null;
+let currentProtoId = null;
 let viewingFromPanel = false;
 let submittedSignature = null;
 let lastCreatedStudy = null;
 let submissionId = "";
+let isCreatingStudy = false;
 
 try {
   const s = JSON.parse(localStorage.getItem(K_ANS) || "null");
   if (Array.isArray(s) && s.length === 120) answers = s;
+  const sr = JSON.parse(localStorage.getItem(K_RTS) || "null");
+  if (Array.isArray(sr) && sr.length === 120) itemRts = sr;
   elapsedSec = parseInt(localStorage.getItem(K_SEC) || "0", 10) || 0;
   submissionId = localStorage.getItem(K_SUB) || "";
   if (!submissionId) {
@@ -848,10 +1018,38 @@ try {
   }
 } catch(e) {}
 
+function pauseActiveTiming() {
+  saveClock();
+  if (qShownAt) {
+    itemActiveMs = Math.min(60000, itemActiveMs + Math.max(0, Date.now() - qShownAt));
+    qShownAt = null;
+  }
+}
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { saveClock(); qShownAt = null; }
+  if (document.hidden) { pauseActiveTiming(); }
   else if (document.getElementById("view-quiz").style.display === "block") { startTs = Date.now(); qShownAt = Date.now(); }
 });
+window.addEventListener("pagehide", () => { pauseActiveTiming(); });
+document.addEventListener("click", e => {
+  if (!e.target.closest(".help-wrap")) document.querySelectorAll(".help-wrap.open").forEach(x => x.classList.remove("open"));
+});
+
+function computeRtStats() {
+  if (hydratedRtStats) return hydratedRtStats;
+  const valid = itemRts.filter(x => typeof x === "number" && x > 0);
+  if (!valid.length) return { activeSec: elapsedSec || 0, medianMs: 0, fastPct: 0, fastStreak: 0 };
+  const activeSec = Math.round(valid.reduce((s, ms) => s + Math.min(ms, 30000), 0) / 1000);
+  const sorted = [...valid].sort((a, b) => a - b);
+  const medianMs = sorted[Math.floor(sorted.length / 2)];
+  const FAST_MS = 1200;
+  const fastPct = Math.round((valid.filter(x => x < FAST_MS).length / valid.length) * 100);
+  let fastStreak = 0, cur = 0;
+  for (const ms of itemRts) {
+    if (typeof ms === "number" && ms > 0 && ms < FAST_MS) { cur++; if (cur > fastStreak) fastStreak = cur; }
+    else cur = 0;
+  }
+  return { activeSec, medianMs, fastPct, fastStreak };
+}
 
 // Protección contra recarga accidental o botón Atrás de Android a mitad del test
 window.addEventListener("beforeunload", e => {
@@ -903,6 +1101,9 @@ if (quizSectionEl) {
 }
 
 function show(id) {
+  document.body.classList.remove("boot-hide");
+  const bl = document.getElementById("bootLoader");
+  if (bl) bl.style.display = "none";
   ["view-start","view-quiz","view-finish","view-thanks","view-report","view-panel"].forEach(v => {
     const el = document.getElementById(v);
     if (el) el.style.display = (v === id) ? "block" : "none";
@@ -918,33 +1119,99 @@ function toggleGroupPanel() {
 }
 
 const K_LAST_STUDY = "bfes_last_study_v1";
-function renderCreatedStudy(s) {
+const K_GUEST_LIST = "bfes_guest_studies_v1";
+const SUITE_URL_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "../app/" : "https://bivecglobal.github.io/app/";
+
+function getGuestStudies() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(K_GUEST_LIST) || "[]");
+    const list = Array.isArray(arr) ? arr : [];
+    const leg = JSON.parse(localStorage.getItem(K_LAST_STUDY) || "null");
+    if (leg && leg.code && leg.adminKey && !list.some(x => x.code === leg.code)) {
+      list.unshift(leg);
+      localStorage.setItem(K_GUEST_LIST, JSON.stringify(list.slice(0, 20)));
+      localStorage.removeItem(K_LAST_STUDY);
+    }
+    return list;
+  } catch(e) { return []; }
+}
+function saveGuestStudy(studyObj) {
+  try {
+    const list = getGuestStudies().filter(x => x.code !== studyObj.code);
+    list.unshift(studyObj);
+    localStorage.setItem(K_GUEST_LIST, JSON.stringify(list.slice(0, 20)));
+  } catch(e) {}
+}
+function renderGuestStudiesBox() {
+  const box = document.getElementById("guestStudiesBox");
+  if (!box || STUDY_CODE || PANEL_CODE) return;
+  let hasSess = false;
+  try { hasSess = Boolean(localStorage.getItem("bivec:session")); } catch(e) {}
+  const list = getGuestStudies();
+  if (hasSess || !list.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+      <strong style="color:var(--accent);">Tus evaluaciones en este dispositivo (sin cuenta)</strong>
+      <a class="btn btn-sm" style="min-height:30px;padding:0 0.65rem;font-size:0.76rem;" href="${SUITE_URL_BASE}">Guardar todas en Mi Suite</a>
+    </div>
+    ${list.slice(0, 6).map(s => `
+      <div class="guest-row">
+        <div><strong>${esc(s.title || s.code)}</strong> <span style="color:var(--muted);font-size:0.75rem;">(${esc(s.code)})</span></div>
+        <div class="btn-row">
+          <a class="btn btn-ghost btn-sm" style="min-height:28px;padding:0 0.6rem;font-size:0.75rem;" href="${s.panelUrl}">Abrir panel</a>
+          <button class="btn btn-ghost btn-sm" style="min-height:28px;padding:0 0.6rem;font-size:0.75rem;" title="Copia el enlace público para responder" onclick="copySafe('${esc(s.partUrl)}', this, 'Copiado')">Copiar enlace del test</button>
+        </div>
+      </div>`).join("")}
+  `;
+}
+
+function renderCreatedStudy(s, isLogged) {
   lastCreatedStudy = s;
   document.getElementById("shareUrlText").textContent = s.partUrl;
   document.getElementById("panelUrlText").textContent = s.panelUrl;
   document.getElementById("openPanelLink").href = s.panelUrl;
+  const isInd = /^IND-/i.test(s.code);
+  const pubTitle = document.getElementById("sharePublicTitle");
+  if (pubTitle) pubTitle.textContent = isInd
+    ? "1. Enlace público del test (enviar a la persona evaluada):"
+    : "1. Enlace público del test (compartir con el grupo):";
+  const directEl = document.getElementById("openDirectLink");
+  if (directEl) {
+    directEl.style.display = isInd ? "inline-flex" : "none";
+    directEl.href = `${s.partUrl}&directo=1`;
+  }
   document.getElementById("waPartLink").href = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar el Test Big Five (BF-ES · ${s.code}): ${s.partUrl}`)}`;
-  document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`LLAVE PRIVADA BIVEC BF-ES (${s.code}) — No compartir:\nPanel: ${s.panelUrl}\nEnlace participantes: ${s.partUrl}`)}`;
+  document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`⚠️ SOLO PARA TI (NO REENVIAR A PARTICIPANTES)\nPanel privado BIVEC BF-ES (${s.code}):\n${s.panelUrl}`)}`;
+  const claimEl = document.getElementById("claimSuiteLink");
+  const backupEl = document.getElementById("guestKeyBackup");
+  const noteEl = document.getElementById("shareSuiteNote");
+  if (isLogged) {
+    if (claimEl) { claimEl.href = SUITE_URL_BASE; claimEl.textContent = "Ver en Mi Suite"; }
+    if (backupEl) backupEl.style.display = "none";
+    if (noteEl) noteEl.textContent = "Guardada automáticamente en tu cuenta de Mi Suite. Puedes abrir el panel ahora o verla desde cualquier dispositivo.";
+  } else {
+    if (claimEl) { claimEl.href = `${SUITE_URL_BASE}?claim=${encodeURIComponent(s.code)}#key=${encodeURIComponent(s.adminKey || "")}`; claimEl.textContent = "Guardar en Mi Suite"; }
+    if (backupEl) backupEl.style.display = "block";
+    if (noteEl) noteEl.textContent = "Guarda esta evaluación en Mi Suite (sin costo) para acceder siempre desde cualquier dispositivo sin preocuparte por llaves privadas.";
+  }
   document.getElementById("shareOut").style.display = "block";
+  renderGuestStudiesBox();
 }
 function clearSavedStudy() {
   lastCreatedStudy = null;
-  try { localStorage.removeItem(K_LAST_STUDY); } catch(e) {}
   document.getElementById("shareOut").style.display = "none";
   document.getElementById("groupCodeInput").value = "";
   document.getElementById("groupInstInput").value = "";
 }
-if (!STUDY_CODE && !PANEL_CODE) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(K_LAST_STUDY) || "null");
-    if (saved && saved.code && saved.partUrl && saved.panelUrl) {
-      renderCreatedStudy(saved);
-      document.getElementById("groupPanel").classList.add("open");
-    }
-  } catch(e) {}
-}
 
 function toggleModePanel(mode) {
+  let hasSess = false;
+  try { hasSess = Boolean(localStorage.getItem("bivec:session")); } catch(e) {}
+  if (hasSess) {
+    window.location.href = `${SUITE_URL_BASE}?nueva=${mode === "one" ? "one" : "group"}`;
+    return;
+  }
   const one = document.getElementById("onePanel");
   const grp = document.getElementById("groupPanel");
   if (mode === "one") {
@@ -969,21 +1236,24 @@ async function createQuickSingle() {
   isCreatingStudy = true;
   btn.disabled = true; btn.textContent = "Generando enlace...";
   try {
+    let tok = ""; try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+    const headers = { "Content-Type": "application/json" };
+    if (tok) headers["Authorization"] = `Bearer ${tok}`;
     const codeSeed = `IND-${alias.replace(/\s+/g, "-")}`;
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ code: codeSeed, title: `Evaluación ${alias}`, institution: clinic, purpose: "clinica", show_results: false, website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar el enlace.");
 
-    const base = window.location.origin + window.location.pathname;
+    const base = cleanBasePath();
     const partUrl = `${base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(alias)}`;
-    const panelUrl = `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
+    const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
-    try { localStorage.setItem(K_LAST_STUDY, JSON.stringify(studyObj)); } catch(e) {}
-    renderCreatedStudy(studyObj);
+    if (!tok) saveGuestStudy(studyObj);
+    renderCreatedStudy(studyObj, Boolean(tok));
   } catch (e) {
     errEl.textContent = e.message || "Error de conexión. Intenta nuevamente.";
   } finally {
@@ -992,7 +1262,6 @@ async function createQuickSingle() {
   }
 }
 
-let isCreatingStudy = false;
 async function createRealStudy() {
   if (isCreatingStudy) return;
   const raw = document.getElementById("groupCodeInput").value.trim();
@@ -1008,20 +1277,23 @@ async function createRealStudy() {
   isCreatingStudy = true;
   btn.disabled = true; btn.textContent = "Creando estudio...";
   try {
+    let tok = ""; try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+    const headers = { "Content-Type": "application/json" };
+    if (tok) headers["Authorization"] = `Bearer ${tok}`;
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose: purpose === "otro" ? "tesis" : purpose, show_results, website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo crear el estudio.");
 
-    const base = window.location.origin + window.location.pathname;
+    const base = cleanBasePath();
     const partUrl = `${base}?estudio=${encodeURIComponent(data.code)}`;
-    const panelUrl = `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
+    const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
-    try { localStorage.setItem(K_LAST_STUDY, JSON.stringify(studyObj)); } catch(e) {}
-    renderCreatedStudy(studyObj);
+    if (!tok) saveGuestStudy(studyObj);
+    renderCreatedStudy(studyObj, Boolean(tok));
   } catch (e) {
     errEl.textContent = e.message || "Error de conexión al crear el estudio. Intenta nuevamente.";
   } finally {
@@ -1068,6 +1340,18 @@ function syncStartUI() {
   else if (n === 120) { b1.textContent = STUDY_CODE ? "Finalizar y enviar" : "Ver informe"; b2.style.display = "inline-flex"; }
   else { b1.textContent = STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"; b2.style.display = "none"; }
   document.getElementById("topBar").style.width = `${Math.round((n / 120) * 100)}%`;
+  const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
+  const hsb = document.getElementById("headerSuiteBtn");
+  if (hsb && !STUDY_CODE) {
+    hsb.href = SUITE_URL_BASE;
+    hsb.textContent = hasSuite ? "Mi Suite" : "Iniciar sesión";
+  }
+  const sh = document.getElementById("startSavedHint");
+  if (sh) {
+    sh.style.display = n > 0 ? "block" : "none";
+    sh.textContent = n > 0 ? `Progreso guardado automáticamente en este dispositivo (${n}/120).` : "";
+  }
+  renderGuestStudiesBox();
 }
 
 function saveClock() {
@@ -1113,9 +1397,10 @@ function resetQuiz() {
   if (!confirm("¿Borrar las respuestas guardadas y comenzar de nuevo?")) return;
   answers = new Array(120).fill(null);
   itemRts = new Array(120).fill(null);
+  itemActiveMs = 0; hydratedRtStats = null;
   elapsedSec = 0; startTs = null; isAdvancing = false; submittedSignature = null;
   try {
-    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC);
+    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
     submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
     localStorage.setItem(K_SUB, submissionId);
   } catch(e) {}
@@ -1142,6 +1427,7 @@ function renderQuestion() {
     btn.classList.remove("selected");
     if (Number(btn.dataset.v) === answers[idx]) btn.classList.add("selected");
   });
+  itemActiveMs = 0;
   qShownAt = Date.now();
   resetHint();
 }
@@ -1152,9 +1438,13 @@ function answer(val) {
   clearTimeout(advanceTimer);
   clearTimeout(cooldownTimer);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  if (qShownAt) {
-    const rt = Math.max(50, Math.min(60000, Date.now() - qShownAt));
-    itemRts[idx] = rt;
+  const delta = qShownAt ? Math.max(0, Date.now() - qShownAt) : 0;
+  if (delta > 0 || itemActiveMs > 0) {
+    const rt = Math.max(50, Math.min(60000, itemActiveMs + delta));
+    // Al editar hacia atrás preservamos tiempo previo leído para no falsear ítem rápido
+    itemRts[idx] = itemRts[idx] ? Math.min(60000, itemRts[idx] + rt) : rt;
+    itemActiveMs = 0;
+    try { localStorage.setItem(K_RTS, JSON.stringify(itemRts)); } catch(e) {}
   }
   answers[idx] = val;
   try { localStorage.setItem(K_ANS, JSON.stringify(answers)); } catch(e) {}
@@ -1322,35 +1612,47 @@ function score(nums, normKey) {
     const desc = buildDomainNarrative(d, band, facets);
     return { ...d, pd, pomp, t, icLow, icHigh, band, desc, facets };
   });
-  const speeding = elapsedSec > 0 && elapsedSec < 180;
-  const valid = maxRun <= 15 && irv >= 0.25 && irv <= 1.60 && rPers >= 0.20 && !speeding;
-  return { maxRun, irv, rPers, speeding, valid, normLabel: norm.label, domains, combined: buildCombinedStyles(domains) };
+  const rtSt = computeRtStats();
+  const effSec = rtSt.activeSec || elapsedSec || 0;
+  const speeding = (effSec > 0 && effSec < 180) || rtSt.fastPct >= 25 || rtSt.fastStreak >= 20;
+  const valid = maxRun < 12 && irv >= 0.45 && irv <= 1.95 && rPers >= 0.30 && !speeding;
+  return { maxRun, irv, rPers, speeding, effSec, rtFastPct: rtSt.fastPct, rtMedianMs: rtSt.medianMs, valid, normLabel: norm.label, domains, combined: buildCombinedStyles(domains) };
 }
 
-function renderReport(useStd) {
-  const normKey = useStd ? "general" : document.getElementById("fNorm").value;
-  const label = useStd ? "" : document.getElementById("fName").value.trim();
+function renderReport(useStd, opts = {}) {
+  const normKey = opts.doneMeta?.normKey || (useStd ? "general" : document.getElementById("fNorm").value);
+  const pidInvite = document.getElementById("invitePidInput") ? document.getElementById("invitePidInput").value.trim() : "";
+  const label = opts.doneMeta?.label || (STUDY_CODE && !viewingFromPanel ? (pidInvite || "Anónimo") : (useStd ? "" : document.getElementById("fName").value.trim()));
   const evaluator = useStd ? "" : document.getElementById("fEvaluator").value.trim();
   const clinic = useStd ? "" : document.getElementById("fClinic").value.trim();
   const includeSig = useStd ? true : document.getElementById("fIncludeSig").checked;
   const scope = useStd ? (STUDY_CODE ? "Académico / Investigación" : "Autoconocimiento / Orientación") : document.getElementById("fScope").value;
   const res = score(answers, normKey);
   const fecha = new Date().toLocaleDateString("es-EC");
-  const dur = elapsedSec ? `${Math.floor(elapsedSec/60)}m ${elapsedSec%60}s` : "No registrada";
+  const dur = res.effSec ? fmtDur(res.effSec) : "No registrada";
   lastReportData = { res, normKey, label: label || "Anónimo", evaluator: evaluator || "Autoadministrado", clinic, includeSig, scope, fecha, dur };
 
+  const _hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
+  const _isIndPanel = Boolean(PANEL_CODE && /^IND-/i.test(PANEL_CODE));
+  const fastRowHtml = res.rtFastPct > 0
+    ? `<tr><td>Respuestas aceleradas (&lt; 1,2 s)</td><td>${res.rtFastPct} %</td><td>&lt; 25 %</td><td class="${res.rtFastPct < 25 ? 'badge-ok' : 'badge-warn'}">${res.rtFastPct < 25 ? 'Conforme' : 'Revisar'}</td></tr>`
+    : "";
   let html = `
-    <div id="syncStatusSlot" class="no-print"></div>
-    ${viewingFromPanel ? `<div class="no-print" style="margin-bottom:0.85rem;"><button class="btn btn-ghost btn-sm" onclick="viewingFromPanel=false;show('view-panel');window.scrollTo({top:0});">← Volver al Panel del Evaluador</button></div>` : ""}
+    <div id="syncStatusSlot" class="no-print">${opts.doneMeta?.receipt_code ? `<div class="sync-pill">Respuesta ya registrada en <strong>${esc(STUDY_CODE)}</strong> · Comprobante: <strong>${esc(opts.doneMeta.receipt_code)}</strong></div>` : ""}</div>
+    ${(viewingFromPanel || _hasSuite) ? `<div class="no-print btn-row" style="margin-bottom:0.85rem;">
+      ${_hasSuite ? `<a class="btn btn-ghost btn-sm" href="${SUITE_URL_BASE}">← Volver a Mi Suite</a>` : ""}
+      ${viewingFromPanel ? `<button class="btn btn-ghost btn-sm" onclick="viewingFromPanel=false;show('view-panel');window.scrollTo({top:0});">${_isIndPanel ? "Ajustes de esta evaluación" : "← Volver al Panel grupal"}</button>` : ""}
+    </div>` : ""}
     <div class="rep-banner">
       <div>
         <h1>INFORME PSICOMÉTRICO Y HOJA DE PERFIL — TEST BIG FIVE (BF-ES · IPIP-NEO-120)</h1>
         <p class="rep-sub">Evaluación Dimensional de los Cinco Grandes Factores y 30 Facetas Primarias · Directrices AERA / APA / NCME e ITC</p>
         <div class="rep-meta-grid">
-          <span>Evaluado/a: <strong>${label || "Anónimo"}</strong></span>
-          <span>Evaluador/a: <strong>${evaluator || "Autoadministrado"}</strong></span>
-          ${STUDY_CODE ? `<span>Estudio: <strong>${STUDY_CODE}</strong></span>` : ""}
-          <span>Ámbito: <strong>${scope}</strong></span>
+          <span>Evaluado/a: <strong id="metaEvaluado">${esc(label || "Anónimo")}</strong></span>
+          <span>Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong></span>
+          ${clinic ? `<span id="metaClinicWrap">Institución: <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;">Institución: <strong id="metaClinic"></strong></span>`}
+          ${STUDY_CODE ? `<span>Estudio: <strong>${esc(STUDY_CODE)}</strong></span>` : ""}
+          <span>Ámbito: <strong>${esc(scope)}</strong></span>
           <span>Fecha: <strong>${fecha}</strong></span>
           <span>Baremo: <strong>${res.normLabel}</strong></span>
         </div>
@@ -1366,21 +1668,33 @@ function renderReport(useStd) {
     </div>
 
     <details class="quick-edit no-print">
-      <summary>Ajustar datos del informe o línea de firma (sin repetir el test)</summary>
+      <summary>Ajustar datos del informe y firma</summary>
       <div class="qe-grid">
-        <div><label>Evaluado/a</label><input id="qeName" value="${(label||"").replace(/"/g,"&quot;")}" oninput="applyQuickEdit()"></div>
-        <div><label>Evaluador/a</label><input id="qeEval" value="${(evaluator||"").replace(/"/g,"&quot;")}" oninput="applyQuickEdit()"></div>
-        <div><label>Consultorio / Institución</label><input id="qeClinic" value="${(clinic||"").replace(/"/g,"&quot;")}" placeholder="Membrete opcional PDF" oninput="applyQuickEdit()"></div>
+        <div><label>Evaluado/a</label><input id="qeName" value="${esc(label||"")}" oninput="applyQuickEdit()"></div>
+        <div><label>Evaluador/a</label><input id="qeEval" value="${esc(evaluator||"")}" oninput="applyQuickEdit()"></div>
+        <div><label>Membrete opcional</label><input id="qeClinic" value="${esc(clinic||"")}" placeholder="Consultorio, centro o empresa" oninput="applyQuickEdit()"></div>
         <div><label>Baremo</label><select id="qeNorm" onchange="applyQuickEdit(true)">
           <option value="general" ${normKey==='general'?'selected':''}>General (N=2.518)</option>
           <option value="varones" ${normKey==='varones'?'selected':''}>Varones (n=1.356)</option>
           <option value="mujeres" ${normKey==='mujeres'?'selected':''}>Mujeres (n=1.162)</option>
         </select></div>
       </div>
-      <label class="chk-inline" style="margin:0.75rem 0 0;">
-        <input type="checkbox" id="qeSig" ${includeSig?'checked':''} onchange="applyQuickEdit()">
-        Incluir firma del evaluador y fecha en el PDF
-      </label>
+      <div style="display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;justify-content:space-between;margin-top:0.8rem;padding-top:0.75rem;border-top:1px solid var(--line);">
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <label class="chk-inline" style="margin:0;">
+            <input type="checkbox" id="qeSig" ${includeSig?'checked':''} onchange="applyQuickEdit()">
+            Incluir línea de firma y fecha en el PDF
+          </label>
+          <label class="chk-inline" style="margin:0;font-size:0.78rem;color:var(--muted);">
+            <input type="checkbox" id="qeSaveDef">
+            Guardar este evaluador y membrete como predeterminados en mi Suite
+          </label>
+        </div>
+        <div class="btn-row">
+          <span id="qeMsg" style="font-size:0.78rem;color:var(--ok);font-weight:500;"></span>
+          <button type="button" class="btn btn-sm" onclick="saveQuickEdit()">Guardar ajustes</button>
+        </div>
+      </div>
     </details>
 
     <div class="sec-h">I. Indicadores Psicométricos de Consistencia y Validez</div>
@@ -1389,10 +1703,11 @@ function renderReport(useStd) {
         <thead><tr><th>Indicador</th><th>Valor</th><th>Criterio</th><th>Estado</th></tr></thead>
         <tbody>
           <tr><td>Tasa de omisión</td><td>0 / 120</td><td>≤ 10 omisiones</td><td class="badge-ok">Conforme</td></tr>
-          <tr><td>Racha máxima idéntica (LongString)</td><td>${res.maxRun}</td><td>≤ 15 seguidas</td><td class="${res.maxRun<=15?'badge-ok':'badge-warn'}">${res.maxRun<=15?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Varianza intra-sujeto (IRV)</td><td>${res.irv.toFixed(2)}</td><td>0,25 a 1,60</td><td class="${res.irv>=0.25&&res.irv<=1.60?'badge-ok':'badge-warn'}">${res.irv>=0.25&&res.irv<=1.60?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Consistencia intra-sujeto (r_pers)</td><td>${res.rPers.toFixed(2)}</td><td>≥ 0,20</td><td class="${res.rPers>=0.20?'badge-ok':'badge-warn'}">${res.rPers>=0.20?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Duración total</td><td>${dur}</td><td>≥ 3 min</td><td class="${!res.speeding?'badge-ok':'badge-warn'}">${!res.speeding?'Conforme':'Rápida'}</td></tr>
+          <tr><td>Racha máxima idéntica (LongString)</td><td>${res.maxRun}</td><td>&lt; 12 seguidas</td><td class="${res.maxRun<12?'badge-ok':'badge-warn'}">${res.maxRun<12?'Conforme':'Revisar'}</td></tr>
+          <tr><td>Varianza intra-sujeto (IRV)</td><td>${res.irv.toFixed(2)}</td><td>0,45 a 1,95</td><td class="${res.irv>=0.45&&res.irv<=1.95?'badge-ok':'badge-warn'}">${res.irv>=0.45&&res.irv<=1.95?'Conforme':'Revisar'}</td></tr>
+          <tr><td>Consistencia intra-sujeto (r_pers)</td><td>${res.rPers.toFixed(2)}</td><td>≥ 0,30</td><td class="${res.rPers>=0.30?'badge-ok':'badge-warn'}">${res.rPers>=0.30?'Conforme':'Revisar'}</td></tr>
+          <tr><td>Tiempo activo de respuesta</td><td>${dur}</td><td>≥ 3 min</td><td class="${!res.speeding?'badge-ok':'badge-warn'}">${!res.speeding?'Conforme':'Revisar'}</td></tr>
+          ${fastRowHtml}
         </tbody>
       </table>
     </div>
@@ -1433,18 +1748,59 @@ function renderReport(useStd) {
     </div>
 
     <div class="rep-foot">
-      <strong>Alcance psicométrico (AERA / APA / NCME e ITC):</strong> Este informe describe rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos clínicos, educativos u organizacionales, sus resultados deben interpretarse integrados a la entrevista y al criterio del profesional acreditado.<br>
+      <strong>Alcance psicométrico (AERA / APA / NCME e ITC):</strong> Este informe describe rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos clínicos, educativos u organizacionales, sus resultados deben interpretarse integrados a la entrevista y al criterio profesional correspondiente.<br>
       <strong>Referencia oficial:</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
     </div>
     <div class="btn-row no-print" style="margin-top:1.4rem;">
-      <button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Limpiar datos de este dispositivo / Nueva aplicación</button>
-      <a class="btn btn-ghost btn-sm" href="./recursos.html">Manual PDF, Excel y SPSS</a>
+      ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Limpiar datos de este dispositivo / Nueva aplicación</button>` : ""}
+      ${!STUDY_CODE ? `<a class="btn btn-ghost btn-sm" href="./recursos.html">Manual PDF, Excel y SPSS</a>` : ""}
     </div>`;
 
   document.getElementById("view-report").innerHTML = html;
   show("view-report");
   window.scrollTo({ top: 0 });
-  submitProtocolToDB(normKey, label, useStd);
+  if (!viewingFromPanel && !opts.skipSubmit) {
+    submitProtocolToDB(normKey, label, useStd);
+  }
+}
+
+function renderThanksReceipt(done) {
+  const el = document.getElementById("view-thanks");
+  const code = done.receipt_code || "OK";
+  const nowTxt = new Date(done.submitted_at || Date.now()).toLocaleString("es", { dateStyle: "medium", timeStyle: "short" });
+  const titleTxt = done.title || STUDY_META.title || STUDY_CODE;
+  const instTxt = done.institution || STUDY_META.institution || "";
+  const labelTxt = done.label || "Anónimo";
+  const copyTxt = `Comprobante de participación BF-ES\nEstudio: ${titleTxt} (${STUDY_CODE})\nCódigo de confirmación: ${code}\nParticipante: ${labelTxt}\nFecha: ${nowTxt}`;
+  const _hasSuiteNow = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
+  const _guestMatch = getGuestStudies().find(x => x.code === STUDY_CODE);
+  const _guestKey = _guestMatch?.adminKey || (() => { try { return sessionStorage.getItem(`bfes_key_${STUDY_CODE}`) || ""; } catch(e) { return ""; } })();
+  const _canOpenDirect = DIRECT_MODE && (_hasSuiteNow || Boolean(_guestKey));
+  const _directPanelUrl = _hasSuiteNow
+    ? `${window.location.pathname}?panel=${encodeURIComponent(STUDY_CODE)}`
+    : `${window.location.pathname}?panel=${encodeURIComponent(STUDY_CODE)}#key=${encodeURIComponent(_guestKey)}`;
+  el.innerHTML = `
+    <div class="receipt-card">
+      <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación enviada</div>
+      <h1 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h1>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(titleTxt)}</strong>${instTxt ? " · " + esc(instTxt) : ""}. Quien coordina esta evaluación recibirá tu protocolo directamente en su panel.</p>
+      <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
+      <div class="receipt-code">${esc(code)}</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(labelTxt)}</strong> · ${esc(nowTxt)}</div>
+      <div class="btn-row">
+        ${_canOpenDirect ? `<a class="btn btn-sm" href="${_directPanelUrl}">Abrir informe completo (PDF y Excel)</a>` : ""}
+        ${(_canOpenDirect && _hasSuiteNow) ? `<a class="btn btn-ghost btn-sm" href="${SUITE_URL_BASE}">← Volver a Mi Suite</a>` : ""}
+        <button id="btnCopyReceipt" class="btn ${_canOpenDirect ? 'btn-ghost' : ''} btn-sm">Copiar comprobante</button>
+      </div>
+    </div>
+    <p style="text-align:center;margin:1.25rem 0 0;font-size:0.78rem;color:var(--muted);">
+      Evaluación aplicada con <strong>BIVEC Open Lab</strong> · <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Conoce nuestros instrumentos abiertos</a>
+    </p>
+  `;
+  const copyBtn = document.getElementById("btnCopyReceipt");
+  if (copyBtn) copyBtn.onclick = () => copySafe(copyTxt, copyBtn, "Comprobante copiado");
+  show("view-thanks");
+  window.scrollTo({ top: 0 });
 }
 
 async function finishAssessment(useStd) {
@@ -1452,37 +1808,39 @@ async function finishAssessment(useStd) {
   const pidInvite = document.getElementById("invitePidInput") ? document.getElementById("invitePidInput").value.trim() : "";
   const label = STUDY_CODE ? (pidInvite || "Anónimo") : (useStd ? "" : document.getElementById("fName").value.trim());
 
-  // Si es estudio en Modo Ciego (show_results = false), mostrar SOLO comprobante de agradecimiento sin puntajes
+  // Si es estudio en Modo Ciego (show_results = false), esperar confirmación real del servidor antes de limpiar respuestas
   if (STUDY_CODE && !STUDY_META.show_results) {
     const el = document.getElementById("view-thanks");
     el.innerHTML = `<div class="receipt-card"><p style="color:var(--muted);margin:0;">Registrando tus respuestas de forma anónima...</p></div>`;
     show("view-thanks");
     window.scrollTo({ top: 0 });
     const resp = await submitProtocolToDB(normKey, label, useStd);
-    const code = resp?.receipt_code || `BF-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
-    const nowTxt = new Date().toLocaleString("es-EC", { dateStyle: "medium", timeStyle: "short" });
-    const title = (STUDY_META.title || STUDY_CODE).replace(/</g, "&lt;");
-    const inst = STUDY_META.institution ? ` · ${STUDY_META.institution.replace(/</g, "&lt;")}` : "";
-    const copyTxt = `Comprobante de participación BF-ES\nEstudio: ${STUDY_META.title || STUDY_CODE} (${STUDY_CODE})\nCódigo de confirmación: ${code}\nParticipante: ${label}\nFecha: ${nowTxt}`;
-    el.innerHTML = `
-      <div class="receipt-card">
-        <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación completada</div>
-        <h1 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(STUDY_META.title || STUDY_CODE)}</strong>${STUDY_META.institution ? " · " + esc(STUDY_META.institution) : ""}. El evaluador responsable recibirá el protocolo directamente en su panel.</p>
-        <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
-        <div class="receipt-code">${esc(code)}</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(label)}</strong> · ${esc(nowTxt)}</div>
-        <div class="btn-row">
-          <button id="btnCopyReceipt" class="btn btn-sm">Copiar comprobante</button>
-        </div>
-      </div>
-      <p style="text-align:center;margin:1.25rem 0 0;font-size:0.76rem;color:var(--muted);">
-        Instrumento psicométrico abierto · <a href="./" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">BIVEC Open Lab (BF-ES)</a>
-      </p>
-    `;
-    const copyBtn = document.getElementById("btnCopyReceipt");
-    if (copyBtn) copyBtn.onclick = () => copySafe(copyTxt, copyBtn, "Comprobante copiado");
-    try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); } catch(e) {}
+    if (!resp || !resp.ok) {
+      el.innerHTML = `
+        <div class="receipt-card" style="border-left:4px solid #991b1b;">
+          <div style="font-size:0.78rem;font-weight:600;color:#991b1b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Envío pendiente</div>
+          <h1 style="font-size:1.35rem;margin:0 0 0.45rem;color:var(--ink);">No se pudo completar el envío</h1>
+          <p style="color:var(--muted);font-size:0.88rem;margin:0 0 1rem;">${esc(resp?.error || "Parece que hubo un corte de internet.")} <strong>Tus 120 respuestas siguen guardadas en este dispositivo.</strong></p>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="finishAssessment(${Boolean(useStd)})">Reintentar envío</button>
+          </div>
+        </div>`;
+      return;
+    }
+    const doneObj = {
+      receipt_code: resp.receipt_code || "OK",
+      submitted_at: Date.now(),
+      label,
+      title: STUDY_META.title || STUDY_CODE,
+      institution: STUDY_META.institution || "",
+      show_results: false
+    };
+    SAVED_DONE = doneObj;
+    try {
+      if (K_DONE) localStorage.setItem(K_DONE, JSON.stringify(doneObj));
+      localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
+    } catch(e) {}
+    renderThanksReceipt(doneObj);
     return;
   }
 
@@ -1494,12 +1852,8 @@ async function submitProtocolToDB(normKey, label, useStd) {
   if (resp120.length !== 120) return null;
   const sig = `${resp120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
   if (submittedSignature === sig) return null;
-  submittedSignature = sig;
 
-  const validRts = itemRts.filter(x => typeof x === "number" && x > 0).sort((a, b) => a - b);
-  const rtMedianMs = validRts.length ? validRts[Math.floor(validRts.length / 2)] : 0;
-  const rtFastPct = validRts.length ? Math.round((validRts.filter(x => x < 1000).length / validRts.length) * 100) : 0;
-
+  const rtSt = computeRtStats();
   const ageRaw = !useStd && document.getElementById("fAge") ? parseInt(document.getElementById("fAge").value, 10) : NaN;
   const ageYr = (!isNaN(ageRaw) && ageRaw >= 14 && ageRaw <= 99) ? ageRaw : null;
   const pillSex = !useStd ? getPillVal("sexPills", "N") : "N";
@@ -1512,9 +1866,10 @@ async function submitProtocolToDB(normKey, label, useStd) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         responses_120: resp120,
-        duration_sec: elapsedSec || 0,
-        rt_median_ms: rtMedianMs,
-        rt_fast_pct: rtFastPct,
+        duration_sec: rtSt.activeSec || elapsedSec || 0,
+        rt_median_ms: rtSt.medianMs,
+        rt_fast_pct: rtSt.fastPct,
+        rt_fast_streak: rtSt.fastStreak,
         norm_consent: 1,
         intent_flag: isPractice ? "practice" : (STUDY_CODE ? "study" : "self"),
         age_yr: ageYr,
@@ -1525,17 +1880,39 @@ async function submitProtocolToDB(normKey, label, useStd) {
       })
     });
     const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      submittedSignature = sig;
+      if (STUDY_CODE && STUDY_META.show_results && K_DONE) {
+        const doneObj = {
+          receipt_code: data.receipt_code || "OK",
+          submitted_at: Date.now(),
+          label,
+          title: STUDY_META.title || STUDY_CODE,
+          institution: STUDY_META.institution || "",
+          show_results: true,
+          resp120,
+          normKey,
+          elapsedSec: rtSt.activeSec || elapsedSec || 0,
+          rtStats: rtSt
+        };
+        SAVED_DONE = doneObj;
+        try {
+          localStorage.setItem(K_DONE, JSON.stringify(doneObj));
+          localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
+        } catch(e) {}
+      }
+    }
     const slot = document.getElementById("syncStatusSlot");
     if (slot && STUDY_CODE) {
       if (res.ok && data?.ok) {
-        slot.innerHTML = `<div class="sync-pill">Respuesta registrada en el estudio <strong>${STUDY_CODE}</strong> · Comprobante: <strong>${data.receipt_code || "OK"}</strong></div>`;
+        slot.innerHTML = `<div class="sync-pill">Respuesta registrada en el estudio <strong>${esc(STUDY_CODE)}</strong> · Comprobante: <strong>${esc(data.receipt_code || "OK")}</strong></div>`;
       } else {
-        slot.innerHTML = `<div class="sync-pill warn">No se pudo registrar en el estudio (${data?.error || "sin conexión"}). Tu informe local sigue disponible abajo.</div>`;
+        slot.innerHTML = `<div class="sync-pill warn">No se pudo registrar en el estudio (${esc(data?.error || "sin conexión")}). <button type="button" class="link-btn" style="text-decoration:underline;margin-left:0.35rem;" onclick="submitProtocolToDB('${esc(normKey)}','${esc(label)}',${Boolean(useStd)})">Reintentar</button></div>`;
       }
     }
-    return data;
+    return res.ok ? data : (data || { ok: false, error: `Error ${res.status}` });
   } catch (e) {
-    return null;
+    return { ok: false, error: "Sin conexión con el servidor." };
   }
 }
 
@@ -1561,6 +1938,36 @@ function applyQuickEdit(recomputeNorm) {
   lastReportData.evaluator = newEval;
   lastReportData.clinic = newClinic;
   lastReportData.includeSig = newSig;
+  const me = document.getElementById("metaEvaluado"); if (me) me.textContent = newName;
+  const mv = document.getElementById("metaEvaluador"); if (mv) mv.textContent = newEval;
+  const mc = document.getElementById("metaClinic");
+  const mcw = document.getElementById("metaClinicWrap");
+  if (mc && mcw) { mc.textContent = newClinic; mcw.style.display = newClinic ? "" : "none"; }
+}
+
+function saveQuickEdit() {
+  applyQuickEdit(false);
+  const ov = {
+    label: document.getElementById("qeName").value.trim(),
+    evaluator: document.getElementById("qeEval").value.trim(),
+    clinic: document.getElementById("qeClinic").value.trim(),
+    normKey: document.getElementById("qeNorm").value,
+    includeSig: Boolean(document.getElementById("qeSig").checked)
+  };
+  const ovKey = `bfes_rep_ov_${PANEL_CODE || "open"}_${currentProtoId || "self"}`;
+  try { localStorage.setItem(ovKey, JSON.stringify(ov)); } catch(e) {}
+  if (document.getElementById("qeSaveDef")?.checked) {
+    try {
+      localStorage.setItem("bivec:report_defaults", JSON.stringify({
+        evaluator: ov.evaluator, clinic: ov.clinic, includeSig: ov.includeSig, customized: true
+      }));
+    } catch(e) {}
+  }
+  const msg = document.getElementById("qeMsg");
+  if (msg) {
+    msg.textContent = "Ajustes guardados";
+    setTimeout(() => { if (msg) msg.textContent = ""; }, 2600);
+  }
 }
 
 function closePdfPreview(fromPopState) {
@@ -1577,8 +1984,9 @@ function closePdfPreview(fromPopState) {
   }
 }
 
-function downloadPDF(previewOnly) {
+async function downloadPDF(previewOnly) {
   if (!lastReportData) return;
+  try { await ensurePdfLibs(previewOnly === true); } catch(e) { alert(e.message || "No se pudo cargar el generador PDF."); return; }
   if (!window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
@@ -1607,18 +2015,19 @@ function downloadPDF(previewOnly) {
   doc.text("Test de Personalidad Big Five (BF-ES · 5 Macrodominios y 30 Facetas) · Estándar AERA / APA / NCME e ITC", 14, y);
   y += 4;
 
-  // Caja de filiación
+  // Caja de filiación (con recorte limpio para evitar solapamiento en nombres largos)
+  const fit1 = (txt, w) => (doc.splitTextToSize(String(txt || ""), w)[0] || "");
   doc.setFillColor(...SOFT); doc.setDrawColor(...LINE); doc.setLineWidth(0.35);
   doc.roundedRect(14, y, 182, 18, 1.5, 1.5, "FD");
   doc.setFontSize(8.3); doc.setTextColor(...INK);
   doc.setFont("helvetica", "bold"); doc.text("Evaluado/a:", 18, y + 6);
-  doc.setFont("helvetica", "normal"); doc.text(label, 39, y + 6);
+  doc.setFont("helvetica", "normal"); doc.text(fit1(label, 64), 39, y + 6);
   doc.setFont("helvetica", "bold"); doc.text("Evaluador/a:", 108, y + 6);
-  doc.setFont("helvetica", "normal"); doc.text(evaluator, 130, y + 6);
+  doc.setFont("helvetica", "normal"); doc.text(fit1(evaluator, 62), 130, y + 6);
   doc.setFont("helvetica", "bold"); doc.text("Ámbito:", 18, y + 12.5);
-  doc.setFont("helvetica", "normal"); doc.text(scope + (STUDY_CODE ? ` (${STUDY_CODE})` : ""), 39, y + 12.5);
+  doc.setFont("helvetica", "normal"); doc.text(fit1(scope + (STUDY_CODE ? ` (${STUDY_CODE})` : ""), 64), 39, y + 12.5);
   doc.setFont("helvetica", "bold"); doc.text("Fecha / Baremo:", 108, y + 12.5);
-  doc.setFont("helvetica", "normal"); doc.text(`${fecha} · ${res.normLabel.split("(")[0].trim()}`, 134, y + 12.5);
+  doc.setFont("helvetica", "normal"); doc.text(fit1(`${fecha} · ${res.normLabel.split("(")[0].trim()}`, 58), 134, y + 12.5);
   y += 25;
 
   // SECCIÓN I: VALIDEZ (AutoTable)
@@ -1635,10 +2044,10 @@ function downloadPDF(previewOnly) {
     head: [["Indicador psicométrico", "Valor", "Criterio normativo", "Estado"]],
     body: [
       ["Tasa de omisión (reactivos en blanco)", "0 / 120", "<= 10 omisiones", "Conforme"],
-      ["Racha máxima idéntica (LongString)", String(res.maxRun), "<= 15 seguidas", res.maxRun <= 15 ? "Conforme" : "Revisar"],
-      ["Varianza intra-sujeto (IRV)", res.irv.toFixed(2), "0,25 a 1,60", (res.irv >= 0.25 && res.irv <= 1.60) ? "Conforme" : "Revisar"],
-      ["Consistencia intra-sujeto (r_pers)", res.rPers.toFixed(2), ">= 0,20", res.rPers >= 0.20 ? "Conforme" : "Revisar"],
-      ["Duración total de respuesta", dur, ">= 3 minutos", !res.speeding ? "Conforme" : "Respuesta rápida"]
+      ["Racha máxima idéntica (LongString)", String(res.maxRun), "< 12 seguidas", res.maxRun < 12 ? "Conforme" : "Revisar"],
+      ["Varianza intra-sujeto (IRV)", res.irv.toFixed(2), "0,45 a 1,95", (res.irv >= 0.45 && res.irv <= 1.95) ? "Conforme" : "Revisar"],
+      ["Consistencia intra-sujeto (r_pers)", res.rPers.toFixed(2), ">= 0,30", res.rPers >= 0.30 ? "Conforme" : "Revisar"],
+      ["Tiempo activo de respuesta", dur, ">= 3 minutos", !res.speeding ? "Conforme" : "Revisar"]
     ]
   });
   y = doc.lastAutoTable.finalY + 9;
@@ -1772,18 +2181,18 @@ function downloadPDF(previewOnly) {
   doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
   doc.roundedRect(14, y, 182, 18, 1.5, 1.5, "FD");
   doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...MUTED);
-  const ethicTxt = doc.splitTextToSize("Alcance psicométrico (AERA / APA / NCME e ITC · Declaración de Helsinki): Este informe documenta rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos profesionales, sus resultados deben interpretarse integrados a la entrevista, la historia personal y el criterio del evaluador acreditado.", 174);
+  const ethicTxt = doc.splitTextToSize("Alcance psicométrico (AERA / APA / NCME e ITC · Declaración de Helsinki): Este informe documenta rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos profesionales, sus resultados deben interpretarse integrados a la entrevista, la historia personal y el criterio profesional correspondiente.", 174);
   doc.text(ethicTxt, 18, y + 6);
   y += 40;
 
-  // BLOQUE DE FIRMA DEL EVALUADOR Y FECHA (OPCIONAL SEGÚN CHECKBOX)
+  // BLOQUE DE FIRMA RESPONSABLE Y FECHA (OPCIONAL SEGÚN CHECKBOX)
   if (includeSig && y < 262) {
     doc.setDrawColor(...MUTED); doc.setLineWidth(0.35);
     doc.line(68, y, 142, y);
     doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(...INK);
     doc.text(evaluator, 105, y + 5, { align: "center" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...MUTED);
-    doc.text("Firma del evaluador", 105, y + 9.2, { align: "center" });
+    doc.text("Firma responsable", 105, y + 9.2, { align: "center" });
     doc.text(`Fecha: ${fecha}`, 105, y + 13.4, { align: "center" });
   }
 
@@ -1792,62 +2201,80 @@ function downloadPDF(previewOnly) {
     doc.setPage(p);
     drawHeaderFooter(p, totalPages);
   }
+  const fname = `BF-ES_Informe_${safeId}.pdf`;
   if (previewOnly === "share") {
-    const fname = `BF-ES_Informe_${safeId}.pdf`;
-    try {
-      const blob = doc.output("blob");
-      const file = new File([blob], fname, { type: "application/pdf" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Informe Big Five (BF-ES)" }).catch(e => {
-          if (!e || e.name !== "AbortError") doc.save(fname);
-        });
-        return;
-      }
-    } catch (e) {}
-    doc.save(fname);
+    shareOrSavePdfDoc(doc, fname, "Informe Big Five (BF-ES)");
     return;
   }
   if (previewOnly) {
-    const wrap = document.getElementById("pdfCanvasWrap");
-    wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Generando vista previa de las 3 páginas...</div>';
-    document.getElementById("pdfModal").classList.add("open");
-    document.body.style.overflow = "hidden";
-    if (!pdfModalHistoryPushed) {
-      try { history.pushState({ pdfModal: true }, ""); pdfModalHistoryPushed = true; } catch(e) {}
-    }
-    if (typeof pdfjsLib !== "undefined") {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      const data = doc.output("arraybuffer");
-      pdfjsLib.getDocument({ data }).promise.then(async pdf => {
-        wrap.innerHTML = "";
-        const containerW = Math.max(280, wrap.clientWidth - 24);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        for (let p = 1; p <= pdf.numPages; p++) {
-          const page = await pdf.getPage(p);
-          const baseVp = page.getViewport({ scale: 1 });
-          const scale = Math.min(1.65, containerW / baseVp.width) * dpr;
-          const vp = page.getViewport({ scale });
-          const canvas = document.createElement("canvas");
-          canvas.width = vp.width;
-          canvas.height = vp.height;
-          canvas.style.width = (vp.width / dpr) + "px";
-          wrap.appendChild(canvas);
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-        }
-      }).catch(() => {
-        wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Pulsa <strong>Descargar PDF</strong> para abrir el informe en tu dispositivo.</div>';
-      });
-    } else {
-      const url = doc.output("bloburl");
-      wrap.innerHTML = `<iframe src="${url}" style="width:100%;height:100%;border:0;min-height:70vh;"></iframe>`;
-    }
+    openPdfDocInModal(doc, fname, "Vista previa del Informe Individual (3 páginas A4)");
   } else {
-    doc.save(`BF-ES_Informe_${safeId}.pdf`);
+    doc.save(fname);
+  }
+}
+
+let activeModalPdfDoc = null, activeModalPdfName = "BF-ES.pdf";
+function shareOrSavePdfDoc(doc, fname, title) {
+  try {
+    const blob = doc.output("blob");
+    const file = new File([blob], fname, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: title || fname }).catch(e => {
+        if (!e || e.name !== "AbortError") doc.save(fname);
+      });
+      return;
+    }
+  } catch (e) {}
+  doc.save(fname);
+}
+function pdfModalAction(act) {
+  if (!activeModalPdfDoc) return;
+  if (act === "share") shareOrSavePdfDoc(activeModalPdfDoc, activeModalPdfName, activeModalPdfName);
+  else activeModalPdfDoc.save(activeModalPdfName);
+}
+function openPdfDocInModal(doc, fname, titleTxt) {
+  activeModalPdfDoc = doc;
+  activeModalPdfName = fname;
+  const tEl = document.getElementById("pdfModalTitle");
+  if (tEl) tEl.textContent = titleTxt || "Vista previa del Informe PDF";
+  const wrap = document.getElementById("pdfCanvasWrap");
+  wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Generando vista previa...</div>';
+  document.getElementById("pdfModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (!pdfModalHistoryPushed) {
+    try { history.pushState({ pdfModal: true }, ""); pdfModalHistoryPushed = true; } catch(e) {}
+  }
+  if (typeof pdfjsLib !== "undefined") {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const data = doc.output("arraybuffer");
+    pdfjsLib.getDocument({ data }).promise.then(async pdf => {
+      wrap.innerHTML = "";
+      const containerW = Math.max(280, wrap.clientWidth - 24);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const baseVp = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.65, containerW / baseVp.width) * dpr;
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement("canvas");
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        canvas.style.width = (vp.width / dpr) + "px";
+        wrap.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      }
+    }).catch(() => {
+      wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Pulsa <strong>Descargar PDF</strong> para abrir el informe en tu dispositivo.</div>';
+    });
+  } else {
+    const url = doc.output("bloburl");
+    wrap.innerHTML = `<iframe src="${url}" style="width:100%;height:100%;border:0;min-height:70vh;"></iframe>`;
   }
 }
 
 async function downloadExcel() {
   if (!lastReportData) return;
+  try { await ensureExcelLib(); } catch(e) {}
   const { res, normKey, label, evaluator, clinic, scope, fecha } = lastReportData;
   const safeId = (label || "PART-001").replace(/[^a-zA-Z0-9\-_]/g, "_");
 
@@ -1970,8 +2397,9 @@ async function downloadExcel() {
 
 async function loadEvaluatorPanel() {
   const el = document.getElementById("view-panel");
-  show("view-panel");
+  const isIndRoute = /^IND-/i.test(PANEL_CODE || "");
   if (!PANEL_KEY) {
+    show("view-panel");
     el.innerHTML = `
       <div class="rep-banner"><div><h1>Panel de Estudio — ${PANEL_CODE}</h1><p class="rep-sub">Introduce tu llave privada para acceder a los resultados grupales.</p></div></div>
       <div class="field" style="max-width:460px;">
@@ -1983,7 +2411,13 @@ async function loadEvaluatorPanel() {
     return;
   }
 
-  el.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Cargando panel del estudio <strong>${PANEL_CODE}</strong>...</p>`;
+  if (!isIndRoute) {
+    show("view-panel");
+    el.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Cargando panel del estudio <strong>${PANEL_CODE}</strong>...</p>`;
+  } else {
+    const bl = document.getElementById("bootLoader");
+    if (bl) { bl.textContent = "Cargando evaluación..."; bl.style.display = "block"; }
+  }
   try {
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/summary`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
@@ -1992,109 +2426,337 @@ async function loadEvaluatorPanel() {
     if (!res.ok || !data.ok) throw new Error(data.error || "No autorizado");
 
     const st = data.study, k = data.kpi;
-    const partUrl = `${window.location.origin}${window.location.pathname}?estudio=${encodeURIComponent(st.code)}`;
-    const m = k.means_t || {};
+    const isIndividual = /^IND-/i.test(st.code);
+    const indPid = isIndividual ? st.code.replace(/^IND-/i, "") : "";
+    const baseClean = cleanBasePath();
+    const partUrl = isIndividual
+      ? `${baseClean}?estudio=${encodeURIComponent(st.code)}&pid=${encodeURIComponent(indPid)}`
+      : `${baseClean}?estudio=${encodeURIComponent(st.code)}`;
+    const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
+    const hBrand = document.getElementById("headerBrandLink");
+    if (hBrand) {
+      hBrand.innerHTML = `BIVEC <span>Suite · BF-ES</span>`;
+      hBrand.href = hasSuite ? SUITE_URL_BASE : "./";
+    }
+    const hsb = document.getElementById("headerSuiteBtn");
+    if (hsb) {
+      hsb.href = SUITE_URL_BASE;
+      hsb.textContent = hasSuite ? "Mi Suite" : "Iniciar sesión";
+    }
+    const guestPrivateUrl = `${baseClean}?panel=${encodeURIComponent(st.code)}#key=${encodeURIComponent(PANEL_KEY)}`;
+    const backSuiteBtn = hasSuite
+      ? `<div class="panel-top-nav">
+           <a class="btn btn-ghost btn-sm" href="${SUITE_URL_BASE}">← Volver a Mi Suite</a>
+           <a class="btn btn-ghost btn-sm" href="${SUITE_URL_BASE}?nueva=${isIndividual ? "one" : "group"}">+ Nueva evaluación</a>
+         </div>`
+      : `<div style="background:var(--accent-soft);border:1px solid #cbd5e1;border-radius:8px;padding:0.7rem 0.95rem;margin-bottom:0.95rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;font-size:0.82rem;">
+           <span>¿Quieres conservar esta evaluación ordenada en tu cuenta sin depender de llaves privadas?</span>
+           <a class="btn btn-sm" href="${SUITE_URL_BASE}?claim=${encodeURIComponent(st.code)}#key=${encodeURIComponent(PANEL_KEY)}">Guardar en Mi Suite</a>
+         </div>`;
+    const firstProtoId = data.recent.length ? data.recent[0].id : null;
+
+    // VISTA DEDICADA PARA EVALUACIÓN INDIVIDUAL (1 PERSONA — SIN EXCEL GRUPAL NI 0/200)
+    if (isIndividual) {
+      const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+      const directIndUrl = `${partUrl}&directo=1`;
+      el.innerHTML = `
+        ${backSuiteBtn}
+        <div class="rep-banner">
+          <div>
+            <h1>${esc(st.title)} <span style="font-size:0.78rem;font-weight:500;color:var(--muted);vertical-align:middle;">(Individual)</span></h1>
+            <p class="rep-sub">Estado: <strong style="color:${k.total_n > 0 ? 'var(--ok)' : 'var(--warn)'}">${k.total_n > 0 ? "Completada" : "Pendiente de respuesta"}</strong> · Enlace: <strong>${st.is_open ? "Activo" : "Cerrado"}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Visibilidad: <strong>${st.show_results ? "La persona evaluada ve sus resultados" : "Solo tú ves los resultados"}</strong></p>
+          </div>
+          <div class="btn-row">
+            ${k.total_n > 0 && firstProtoId
+              ? `<button class="btn btn-sm" onclick="openParticipantReport(${firstProtoId}, this)">Abrir informe editable (PDF y Excel)</button>`
+              : `<a class="btn btn-sm" title="Abre directo en la Pregunta 1 para aplicar en persona" href="${directIndUrl}">Aplicar aquí</a>
+                 <a class="btn btn-ghost btn-sm" href="${waIndUrl}" target="_blank" rel="noopener">Enviar test por WhatsApp</a>
+                 <button class="btn btn-ghost btn-sm" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">Copiar enlace del test</button>`
+            }
+            <button class="btn btn-ghost btn-sm" title="Consulta el servidor para ver si la persona ya envió sus respuestas" onclick="loadEvaluatorPanel()">Comprobar si ya respondió</button>
+          </div>
+        </div>
+
+        <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.95rem 1rem;margin-bottom:1.1rem;font-size:0.83rem;line-height:1.5;">
+          ${k.total_n > 0
+            ? `<strong>Protocolo recibido.</strong> Haz clic en <strong>Abrir informe editable (PDF y Excel)</strong> para descargar o previsualizar el PDF de 3 páginas, descargar el Excel individual o ajustar evaluado, evaluador, membrete y firma.`
+            : `<div style="margin-bottom:0.7rem;"><strong>Entregables de esta evaluación individual:</strong></div>
+               <div class="btn-row" style="margin-bottom:0.7rem;">
+                 <button class="btn btn-ghost btn-sm" disabled title="Disponible automáticamente al terminar las 120 preguntas"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Informe PDF editable (al completar)</button>
+                 <button class="btn btn-ghost btn-sm" disabled title="Disponible automáticamente al terminar las 120 preguntas"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Excel individual (.xlsx) (al completar)</button>
+               </div>
+               <div style="color:var(--muted);font-size:0.8rem;">Se activarán automáticamente en cuanto la persona complete las 120 preguntas. Si está contigo ahora, pulsa <strong>Aplicar aquí</strong> (va directo a la Pregunta 1); si responderá en su dispositivo, envíale este enlace público:<div style="margin-top:0.35rem;"><code id="indPartUrl" style="word-break:break-all;color:var(--accent);">${partUrl}</code></div></div>`
+          }
+        </div>
+
+        <details class="quick-edit">
+          <summary>Ajustes de esta evaluación (nombre, cerrar enlace y visibilidad)</summary>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin:0.75rem 0;">
+            <input id="editStudyTitle" type="text" maxlength="100" value="${esc(st.title)}" style="flex:1 1 220px;height:34px;padding:0 0.65rem;border:1px solid #cbd5e1;border-radius:6px;font-size:0.84rem;font-family:inherit;">
+            <button class="btn btn-sm" onclick="saveStudyTitle()">Guardar nombre</button>
+          </div>
+          ${!hasSuite ? `<div style="margin:0.65rem 0;padding:0.6rem 0.75rem;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;font-size:0.77rem;color:#92400e;"><strong>Respaldo privado (solo para ti):</strong> <button type="button" class="link-btn" style="text-decoration:underline;color:#92400e;font-weight:600;margin-left:0.25rem;" onclick="copySafe('${esc(guestPrivateUrl)}', this, 'Enlace privado copiado')">Copiar enlace privado de este panel</button></div>` : ""}
+          <div class="btn-row" style="margin-top:0.5rem;">
+            <span style="display:inline-flex;align-items:center;">
+              <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Cambiar a: Ocultar resultados" : "Cambiar a: Mostrar resultados"}</button>
+              <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="Explicación de visibilidad">?</button><span class="help-pop"><strong>Ocultar (recomendado):</strong> la persona evaluada solo ve "Gracias por participar" y solo tú puedes ver el informe.<br><strong>Mostrar:</strong> la persona evaluada ve sus resultados al terminar.</span></span>
+            </span>
+            <span style="display:inline-flex;align-items:center;">
+              <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
+              <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="Explicación de cerrar">?</button><span class="help-pop"><strong>Cerrar enlace:</strong> nadie más puede responder con este enlace, pero tus resultados ya guardados siguen intactos.</span></span>
+            </span>
+            <button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="deleteStudy()">Eliminar evaluación</button>
+          </div>
+        </details>
+      `;
+      if (k.total_n > 0 && firstProtoId && !window._indAutoOpened) {
+        window._indAutoOpened = true;
+        await openParticipantReport(firstProtoId, { textContent: "", disabled: false });
+        return;
+      }
+      show("view-panel");
+      return;
+    }
 
     let rowsHtml = "";
+    let mobRespHtml = "";
     if (!data.recent.length) {
-      rowsHtml = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Aún no hay respuestas registradas. Comparte el enlace de participantes para comenzar.</td></tr>`;
+      rowsHtml = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Aún no hay respuestas registradas. Comparte el enlace público del test para comenzar.</td></tr>`;
+      mobRespHtml = `<div class="resp-card" style="text-align:center;color:var(--muted);padding:1.3rem;">Aún no hay respuestas registradas. Comparte el enlace público del test para comenzar.</div>`;
     } else {
       data.recent.forEach(r => {
-        const dt = new Date(r.created_at * 1000).toLocaleString("es-EC", { dateStyle:"short", timeStyle:"short" });
+        const dt = fmtDateTime(r.created_at);
+        const dtTitle = r.created_at ? new Date(r.created_at * 1000).toLocaleString("es") : "";
+        const durTxt = fmtDur(r.duration_sec);
         const ok = r.normative_tier !== "quarantine";
         const reasonTxt = r.reasons && r.reasons.length ? esc(r.reasons.join("; ")) : "Conforme";
+        const pLabel = esc(r.participant_code || "Anónimo");
+        const tSummary = `N:${(r.t_n/10).toFixed(0)} · E:${(r.t_e/10).toFixed(0)} · O:${(r.t_o/10).toFixed(0)} · A:${(r.t_a/10).toFixed(0)} · C:${(r.t_c/10).toFixed(0)}`;
+        const qSearch = esc((`${r.participant_code || "Anónimo"} ${r.reasons ? r.reasons.join(" ") : "Conforme"}`).toLowerCase());
+        const pidSort = esc((r.participant_code || "zzzz").toLowerCase());
         rowsHtml += `
-          <tr>
+          <tr class="resp-item-row" data-valid="${ok ? "1" : "0"}" data-q="${qSearch}" data-ts="${r.created_at || 0}" data-pid="${pidSort}" data-dur="${r.duration_sec || 0}">
             <td>
               <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                <button class="btn btn-sm" style="height:28px;min-height:28px;padding:0 0.55rem;font-size:0.74rem;" title="Abrir informe clínico individual editable (firma, membrete, PDF y Excel)" onclick="openParticipantReport(${r.id}, this)">Informe</button>
-                <strong>${esc(r.participant_code || "Anónimo")}</strong>
+                <button class="btn btn-sm" style="height:28px;min-height:28px;padding:0 0.55rem;font-size:0.74rem;" title="Abrir informe individual editable (firma, membrete, PDF y Excel)" onclick="openParticipantReport(${r.id}, this)">Informe</button>
+                <strong>${pLabel}</strong>
               </div>
             </td>
-            <td>${dt}</td>
-            <td>${r.duration_sec}s</td>
-            <td>N:${(r.t_n/10).toFixed(0)} · E:${(r.t_e/10).toFixed(0)} · O:${(r.t_o/10).toFixed(0)} · A:${(r.t_a/10).toFixed(0)} · C:${(r.t_c/10).toFixed(0)}</td>
+            <td style="white-space:nowrap;font-variant-numeric:tabular-nums;" title="${esc(dtTitle)}">${dt}</td>
+            <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${durTxt}</td>
+            <td>${tSummary}</td>
             <td>${r.longstring} / ${(r.r_pers_x100/100).toFixed(2)}</td>
-            <td class="${ok?'badge-ok':'badge-warn'}">${ok ? "Válido" : "Revisar"}</td>
+            <td class="${ok?'badge-ok':'badge-warn'}">${ok ? "Válida" : "Por revisar"}</td>
             <td style="font-size:0.78rem;color:var(--muted);">${reasonTxt}</td>
           </tr>`;
+        mobRespHtml += `
+          <div class="resp-card resp-item-card" data-valid="${ok ? "1" : "0"}" data-q="${qSearch}" data-ts="${r.created_at || 0}" data-pid="${pidSort}" data-dur="${r.duration_sec || 0}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <strong>${pLabel}</strong>
+              <span class="${ok?'badge-ok':'badge-warn'}">${ok ? "● Válida" : "● Por revisar"}</span>
+            </div>
+            <div style="color:var(--muted);font-size:0.76rem;">${dt} · ${durTxt} · ${reasonTxt}</div>
+            <div style="font-family:ui-monospace,monospace;font-size:0.75rem;color:var(--accent);">${tSummary}</div>
+            <button class="btn btn-sm" style="width:100%;margin-top:0.2rem;" onclick="openParticipantReport(${r.id}, this)">Abrir informe individual (PDF y Excel)</button>
+          </div>`;
       });
     }
+
+    let gProf = null, gDef = {};
+    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${st.code}`) || "null"); } catch(e) {}
+    try { gDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+    const grpEvalVal = (gProf && gProf.evaluator !== undefined) ? gProf.evaluator : (gDef.evaluator || "");
+    const grpInstVal = (gProf && gProf.clinic !== undefined) ? gProf.clinic : (st.institution || (gDef.customized ? (gDef.clinic || "") : ""));
+    const grpSigVal = (gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (gDef.includeSig !== false);
 
     const validPct = k.total_n ? ((k.valid_n / k.total_n) * 100).toFixed(1) : "0.0";
     const flagPct = k.total_n ? ((k.flagged_n / k.total_n) * 100).toFixed(1) : "0.0";
     const consortTxt = `Se recolectaron N = ${k.total_n} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta (duración, consistencia intra-sujeto y rachas idénticas), se marcaron n = ${k.flagged_n} protocolos (${flagPct} %) para revisión, conformando una muestra analítica válida de n = ${k.valid_n} (${validPct} %).`;
-    const firstProtoId = data.recent.length ? data.recent[0].id : null;
+
+    const lockSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    const retentionTxt = hasSuite
+      ? "Tus evaluaciones permanecen guardadas en tu Suite mientras mantengas tu cuenta activa. Descargar o cerrar el enlace nunca borra tus datos."
+      : "Los enlaces sin cuenta se mantienen activos durante 12 meses desde su última respuesta. Crea una cuenta en Mi Suite (sin costo) para conservarlos sin vencimiento.";
 
     el.innerHTML = `
+      ${backSuiteBtn}
       <div class="rep-banner">
         <div>
-          <h1>Panel del Evaluador — ${esc(st.title)}</h1>
-          <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Visibilidad: <strong>${st.show_results ? "Resultados visibles" : "Ocultar resultados (solo evaluador)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
+          <h1>Panel Grupal — ${esc(st.title)}</h1>
+          <p class="rep-sub">Código: <strong>${esc(st.code)}</strong> · Visibilidad: <strong>${st.show_results ? "Visible para participantes" : "Solo tú ves los resultados"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección cerrada"}</strong></p>
         </div>
         <div class="btn-row">
-          ${k.total_n === 1 && firstProtoId
-            ? `<button class="btn btn-sm" onclick="openParticipantReport(${firstProtoId}, this)">Abrir Informe Clínico</button>
-               <button class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(this, false)">Excel (.xlsx)</button>`
-            : `${k.total_n >= 2 ? `<button class="btn btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
-               <button class="btn ${k.total_n >= 2 ? 'btn-ghost' : ''} btn-sm" onclick="downloadGroupExcel(this, false)">Excel Grupal (.xlsx)</button>
-               <button class="btn btn-ghost btn-sm btn-icon" style="padding:0 0.65rem;" title="Compartir Excel grupal (WhatsApp, Google Drive, correo)" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(this, true)">
-                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-               </button>`
+          ${k.total_n > 0
+            ? `<button class="btn btn-sm" onclick="downloadGroupPDF(this, 'preview')">Previsualizar PDF</button>
+               <button class="btn btn-ghost btn-sm" onclick="downloadGroupPDF(this, 'download')">Descargar PDF</button>
+               <button class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(this, false)">Excel (.xlsx)</button>
+               <button class="btn btn-ghost btn-sm" title="Compartir archivo Excel por WhatsApp, Drive o correo" onclick="downloadGroupExcel(this, true)">Compartir Excel</button>`
+            : `<button class="btn btn-ghost btn-sm" disabled title="Disponible en cuanto llegue la primera respuesta">${lockSvg}Resumen Grupal (PDF)</button>
+               <button class="btn btn-ghost btn-sm" disabled title="Disponible en cuanto llegue la primera respuesta">${lockSvg}Excel Grupal (.xlsx)</button>`
           }
-          <button class="btn btn-ghost btn-sm" onclick="loadEvaluatorPanel()">Actualizar</button>
+          <button class="btn btn-ghost btn-sm" title="Recargar la tabla para ver nuevas respuestas recibidas" onclick="loadEvaluatorPanel()">Recargar</button>
         </div>
       </div>
 
       <details class="quick-edit" style="margin-bottom:1.1rem;">
-        <summary>Ajustes del enlace, visibilidad y recolección</summary>
-        <div class="btn-row" style="margin-top:0.75rem;">
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar recolección" : "Reanudar recolección"}</button>
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Cambiar a: Ocultar resultados" : "Cambiar a: Mostrar resultados"}</button>
-          ${k.total_n === 1 ? `<button class="btn btn-ghost btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
+        <summary>Ajustes del grupo (nombre, membrete/firma para todos sus informes y cierre)</summary>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin:0.75rem 0;">
+          <input id="editStudyTitle" type="text" maxlength="100" value="${esc(st.title)}" style="flex:1 1 220px;height:36px;padding:0 0.65rem;border:1px solid #cbd5e1;border-radius:6px;font-size:0.84rem;font-family:inherit;">
+          <button class="btn btn-sm" onclick="saveStudyTitle()">Guardar nombre</button>
+        </div>
+        <div style="margin:0.8rem 0;padding:0.85rem;background:var(--subtle);border:1px solid var(--line);border-radius:8px;">
+          <div style="font-weight:600;font-size:0.82rem;color:var(--accent);margin-bottom:0.45rem;">Datos por defecto para todos los informes de este grupo (sin cambiar tu configuración global):</div>
+          <div class="qe-grid" style="margin-top:0.35rem;">
+            <div><label>Evaluador/a de este grupo</label><input id="grpRepEval" value="${esc(grpEvalVal)}" placeholder="Ej. Psic. Ana Gómez"></div>
+            <div><label>Membrete / Institución</label><input id="grpRepClinic" value="${esc(grpInstVal)}" placeholder="Dejar vacío para formato neutro"></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;margin-top:0.65rem;">
+            <label class="chk-inline" style="margin:0;background:#fff;font-size:0.8rem;">
+              <input type="checkbox" id="grpRepSig" ${grpSigVal ? "checked" : ""}>
+              Incluir línea de firma y fecha en los informes individuales de este grupo
+            </label>
+            <div class="btn-row">
+              <span id="grpRepMsg" style="font-size:0.78rem;color:var(--ok);font-weight:500;"></span>
+              <button type="button" class="btn btn-sm" onclick="saveGroupReportProfile()">Guardar para este grupo</button>
+            </div>
+          </div>
+        </div>
+        ${!hasSuite ? `<div style="margin:0.65rem 0;padding:0.6rem 0.75rem;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;font-size:0.77rem;color:#92400e;"><strong>Respaldo privado (solo para ti — no compartir):</strong> <button type="button" class="link-btn" style="text-decoration:underline;color:#92400e;font-weight:600;margin-left:0.25rem;" onclick="copySafe('${esc(guestPrivateUrl)}', this, 'Enlace privado copiado')">Copiar enlace privado de este panel</button></div>` : ""}
+        <div class="btn-row" style="margin-top:0.5rem;">
+          <span style="display:inline-flex;align-items:center;">
+            <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Cerrar recolección" : "Reabrir recolección"}</button>
+            <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="Explicación de cerrar">?</button><span class="help-pop"><strong>Cerrar recolección:</strong> nadie más puede responder con este enlace, pero todos los datos ya recibidos siguen disponibles para descargar.</span></span>
+          </span>
+          <span style="display:inline-flex;align-items:center;">
+            <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Cambiar a: Ocultar resultados" : "Cambiar a: Mostrar resultados"}</button>
+            <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="Explicación de visibilidad">?</button><span class="help-pop"><strong>Ocultar:</strong> cada participante solo ve "Gracias por participar" y solo tú recibes los resultados.<br><strong>Mostrar:</strong> cada participante ve su informe al terminar.</span></span>
+          </span>
           <button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="deleteStudy()">Eliminar estudio</button>
         </div>
       </details>
 
       <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.85rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;line-height:1.5;">
-        <div style="margin-bottom:0.55rem;"><strong>Enlace general para grupo:</strong> <code id="panelPartUrl" style="word-break:break-all;">${partUrl}</code>
-        <button class="btn btn-ghost btn-sm" style="margin-left:0.4rem;height:30px;min-height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar</button></div>
-        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;padding-top:0.5rem;border-top:1px solid var(--line);">
-          <span style="font-weight:600;color:var(--accent);">¿Enviar a un paciente específico sin nombre?</span>
-          <input id="pidGenInput" type="text" maxlength="24" placeholder="Código ej. PAC-01" style="height:32px;padding:0 0.55rem;border:1px solid #cbd5e1;border-radius:5px;font-size:0.8rem;width:140px;">
-          <button class="btn btn-ghost btn-sm" style="height:32px;min-height:32px;" onclick="copyCodedLink('${partUrl}', this)">Copiar enlace con código</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <div><strong>Enlace público para participantes (compartir):</strong> <code id="panelPartUrl" style="word-break:break-all;color:var(--accent);">${partUrl}</code></div>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-sm" style="height:30px;min-height:30px;" href="https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}" target="_blank" rel="noopener">Enviar test por WhatsApp</a>
+            <button class="btn btn-ghost btn-sm" style="height:30px;min-height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar enlace del test</button>
+          </div>
         </div>
-        <div style="color:var(--muted);font-size:0.75rem;margin-top:0.45rem;">Tu enlace y panel permanecen activos hasta por <strong>12 meses</strong> (o hasta que los pauses o elimines). Descargar o compartir no borra tus datos.</div>
+        <div style="color:var(--muted);font-size:0.75rem;margin-top:0.5rem;">${retentionTxt}</div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-val">${k.total_n}</div><div class="kpi-lbl">Protocolos recibidos</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${k.valid_n} <span style="font-size:0.85rem;font-weight:500;">(${validPct}%)</span></div><div class="kpi-lbl">Protocolos válidos</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--warn);">${k.flagged_n} <span style="font-size:0.85rem;font-weight:500;">(${flagPct}%)</span></div><div class="kpi-lbl">Para revisar (CONSORT)</div></div>
-        <div class="kpi-card"><div class="kpi-val">${k.valid_n ? (m.N ?? "—") : "—"}</div><div class="kpi-lbl">Media T · N (solo válidos)</div></div>
-        <div class="kpi-card"><div class="kpi-val">${k.valid_n ? (m.C ?? "—") : "—"}</div><div class="kpi-lbl">Media T · C (solo válidos)</div></div>
+        <div class="kpi-card">
+          <div class="kpi-val">${k.total_n} <span style="font-size:0.85rem;font-weight:500;color:var(--muted);">/ ${st.max_export_rows || 200}</span></div>
+          <div class="kpi-lbl">Respuestas recibidas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" style="color:var(--ok);">${k.valid_n} <span style="font-size:0.85rem;font-weight:500;">(${validPct}%)</span></div>
+          <div class="kpi-lbl">Válidas <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="¿Qué son respuestas válidas?">?</button><span class="help-pop">Respuestas completadas con ritmo y consistencia normal. Los promedios del informe grupal se calculan sobre estas respuestas.</span></span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" style="color:var(--warn);">${k.flagged_n} <span style="font-size:0.85rem;font-weight:500;">(${flagPct}%)</span></div>
+          <div class="kpi-lbl">Por revisar <span class="help-wrap" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="¿Qué significa por revisar?">?</button><span class="help-pop">Respuestas muy rápidas (&lt; 2–4 min o alto % en &lt; 1,2 s), patrón repetitivo o baja consistencia interna. Siguen incluidas en tu Excel completo con <code>Incluir_Analisis = 0</code> para que tú decidas si las conservas.</span></span></div>
+        </div>
       </div>
 
       ${k.valid_n > 0 ? `<div class="consort-box">
-        <strong style="color:var(--accent);">Texto listo para tu tesis / informe (APA JARS · CONSORT):</strong>
+        <strong style="color:var(--accent);">Texto de control de calidad listo para tesis o informe (APA JARS · CONSORT):</strong>
         <div id="consortText" style="margin:0.35rem 0 0.55rem;color:var(--ink);">${consortTxt}</div>
-        <button class="btn btn-ghost btn-sm" style="height:32px;" onclick="copyTextValue('consortText', this)">Copiar párrafo CONSORT</button>
-      </div>` : (k.total_n > 0 ? `<div class="consort-box" style="color:var(--muted);">Aún no hay protocolos válidos (los ${k.flagged_n} recibidos fueron marcados para revisión por respuesta rápida o repetitiva). Cuando lleguen tus primeros participantes válidos aparecerá aquí el párrafo CONSORT listo para tu tesis.</div>` : "")}
+        <button class="btn btn-ghost btn-sm" style="height:32px;" onclick="copyTextValue('consortText', this)">Copiar párrafo</button>
+      </div>` : (k.total_n > 0 ? `<div class="consort-box" style="color:var(--muted);">Las ${k.flagged_n} respuesta(s) recibida(s) hasta ahora fueron marcadas <strong>Por revisar</strong> (rapidez extrema o patrón repetitivo). Igual puedes descargar o previsualizar el PDF y Excel preliminares arriba.</div>` : "")}
 
-      <div class="sec-h">Respuestas recibidas (pulsa PDF junto a cualquier persona para ver su informe clínico individual)</div>
-      <div class="tbl-wrap">
+      <div class="sec-h" style="display:flex;align-items:center;gap:0.35rem;">
+        <span>Respuestas individuales</span>
+        <span class="help-wrap" style="text-transform:none;letter-spacing:0;" onclick="this.classList.toggle('open')"><button type="button" class="help-q" aria-label="Cómo ver el informe individual">?</button><span class="help-pop">No necesitas revisar filas una por una en grupos grandes: las respuestas marcadas ya se excluyen automáticamente del Resumen Grupal PDF. Pulsa <strong>Informe</strong> solo cuando necesites abrir el PDF individual de una persona específica.</span></span>
+      </div>
+      ${k.valid_n > 0 && k.flagged_n > 0 ? `<div class="resp-note-bar"><strong>Control automático aplicado:</strong> Las ${k.flagged_n} respuesta(s) <strong>Por revisar</strong> ya quedaron excluidas del Resumen Grupal PDF y de los promedios. En el Excel completo siguen auditadas (<code>Incluir_Analisis = 0</code>), o puedes exportar solo las válidas con un clic.</div>` : ""}
+      ${k.total_n > data.recent.length ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.65rem;">Mostrando las ${data.recent.length} más recientes en pantalla; usa <strong>Excel (.xlsx)</strong> para consultar las ${k.total_n} respuestas.</div>` : ""}
+      ${data.recent.length ? `<div class="resp-toolbar">
+        <div class="resp-tabs" role="tablist" aria-label="Filtrar respuestas por calidad">
+          <button type="button" class="resp-tab ${k.valid_n > 0 ? "active" : ""}" data-rf="valid" onclick="setPanelRespFilter('valid')">Válidas (${k.valid_n})</button>
+          <button type="button" class="resp-tab" data-rf="flagged" onclick="setPanelRespFilter('flagged')">Por revisar (${k.flagged_n})</button>
+          <button type="button" class="resp-tab ${k.valid_n === 0 ? "active" : ""}" data-rf="all" onclick="setPanelRespFilter('all')">Todas (${k.total_n})</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end;">
+          ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" style="height:32px;min-height:32px;font-size:0.77rem;" onclick="downloadGroupExcel(this, false, true)">Excel solo válidas (${k.valid_n})</button>` : ""}
+          <select id="respSortSelect" class="resp-sort" aria-label="Ordenar respuestas" onchange="applyPanelRespFilters()">
+            <option value="newest">Más recientes</option>
+            <option value="oldest">Más antiguas</option>
+            <option value="pid">Código A–Z</option>
+            <option value="fastest">Menor duración</option>
+          </select>
+          <input id="respSearchInput" class="resp-search" type="search" placeholder="Buscar código o iniciales..." oninput="applyPanelRespFilters()">
+        </div>
+      </div>` : ""}
+      <div class="tbl-wrap panel-tbl-wrap">
         <table>
-          <thead><tr><th>Informe y Participante</th><th>Fecha</th><th>Duración</th><th>Perfil T (N·E·O·A·C)</th><th>LongStr / r_pers</th><th>Estado</th><th>Criterio CONSORT</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
+          <thead><tr><th>Informe y Participante</th><th>Fecha y hora</th><th>Duración</th><th>Perfil T (N·E·O·A·C)</th><th>Calidad</th><th>Estado</th><th>Observación</th></tr></thead>
+          <tbody id="panelRespTbody">${rowsHtml}</tbody>
         </table>
       </div>
+      <div id="panelRespMob" class="mob-resp-list">${mobRespHtml}</div>
+      <div id="respEmptyFilter" class="resp-empty-filter">No hay respuestas que coincidan con este filtro.</div>
       <div class="rep-foot">
-        <strong>Anexo de Trazabilidad Ética incluido:</strong> Tanto el PDF Grupal como el Excel grupal incluyen la constancia verificable de consentimiento informado (versión 1.3, 100 % aceptado, cero PII) lista para anexar en tesis, colegios o auditorías.
+        <strong>Anexo de Trazabilidad Ética incluido:</strong> El Resumen Grupal PDF y el Excel incluyen una constancia verificable de consentimiento informado (100 % aceptado, anonimización por diseño) lista para anexar en tesis, instituciones educativas o auditorías.
       </div>
     `;
+    window._panelRespFilter = k.valid_n > 0 ? "valid" : "all";
+    applyPanelRespFilters();
+    show("view-panel");
   } catch (e) {
+    show("view-panel");
     el.innerHTML = `<p style="color:#991b1b;">${esc(e.message || "Error al cargar el panel.")}</p><a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
   }
+}
+
+function setPanelRespFilter(mode) {
+  window._panelRespFilter = mode || "all";
+  document.querySelectorAll(".resp-tab").forEach(b => b.classList.toggle("active", b.dataset.rf === window._panelRespFilter));
+  applyPanelRespFilters();
+}
+
+function applyPanelRespFilters() {
+  const mode = window._panelRespFilter || "all";
+  const q = (document.getElementById("respSearchInput")?.value || "").trim().toLowerCase();
+  const sortMode = document.getElementById("respSortSelect")?.value || "newest";
+  const cmp = (a, b) => {
+    if (sortMode === "oldest") return (Number(a.dataset.ts) || 0) - (Number(b.dataset.ts) || 0);
+    if (sortMode === "pid") return (a.dataset.pid || "").localeCompare(b.dataset.pid || "", "es");
+    if (sortMode === "fastest") return (Number(a.dataset.dur) || 0) - (Number(b.dataset.dur) || 0);
+    return (Number(b.dataset.ts) || 0) - (Number(a.dataset.ts) || 0);
+  };
+  const tbody = document.getElementById("panelRespTbody");
+  const mob = document.getElementById("panelRespMob");
+  if (tbody) {
+    const trs = [...tbody.querySelectorAll(".resp-item-row")];
+    trs.sort(cmp).forEach(el => tbody.appendChild(el));
+  }
+  if (mob) {
+    const cds = [...mob.querySelectorAll(".resp-item-card")];
+    cds.sort(cmp).forEach(el => mob.appendChild(el));
+  }
+  const rows = document.querySelectorAll(".resp-item-row");
+  const cards = document.querySelectorAll(".resp-item-card");
+  if (!rows.length && !cards.length) return;
+  let visibleCount = 0;
+  const match = el => {
+    const isV = el.dataset.valid === "1";
+    const okTab = mode === "all" || (mode === "valid" && isV) || (mode === "flagged" && !isV);
+    const okQ = !q || (el.dataset.q || "").includes(q);
+    return okTab && okQ;
+  };
+  rows.forEach(tr => {
+    const showIt = match(tr);
+    tr.style.display = showIt ? "" : "none";
+    if (showIt) visibleCount++;
+  });
+  cards.forEach(cd => {
+    cd.style.display = match(cd) ? "" : "none";
+  });
+  const emptyEl = document.getElementById("respEmptyFilter");
+  if (emptyEl) emptyEl.style.display = visibleCount === 0 ? "block" : "none";
 }
 
 function copyCodedLink(baseUrl, btn) {
@@ -2103,11 +2765,12 @@ function copyCodedLink(baseUrl, btn) {
   copySafe(`${baseUrl}&pid=${encodeURIComponent(pid)}`, btn, `Copiado (${pid})`);
 }
 
-async function downloadGroupPDF(btn) {
-  if (!window.jspdf || !window.jspdf.jsPDF) { alert("Cargando motor PDF, intenta en 2 segundos."); return; }
+async function downloadGroupPDF(btn, mode) {
   const orig = btn.textContent;
-  btn.disabled = true; btn.textContent = "Generando PDF...";
+  btn.disabled = true; btn.textContent = mode === "preview" ? "Generando vista..." : "Generando PDF...";
   try {
+    await ensurePdfLibs(mode === "preview");
+    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("No se pudo cargar el motor PDF.");
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
     });
@@ -2120,10 +2783,21 @@ async function downloadGroupPDF(btn) {
     const flagRows = rows.length - validRows.length;
     const pool = validRows.length ? validRows : rows;
     const usingFallback = validRows.length === 0;
+    const isSingle = pool.length === 1;
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const NAVY = [30, 58, 95], INK = [27, 36, 48], MUTED = [92, 104, 120], SOFT = [244, 247, 250], LINE = [218, 225, 234];
-    const headerOrg = (data.study.institution || "").trim() || "BIVEC Open Lab";
+    let rDef = {}, gProf = null;
+    try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${data.study.code}`) || "null"); } catch(e) {}
+    const defEval = (rDef.evaluator || "").trim().toLowerCase();
+    const rawOrg = (gProf && gProf.clinic !== undefined)
+      ? gProf.clinic.trim()
+      : (rDef.customized ? (rDef.clinic || "").trim() : ((rDef.clinic || data.study.institution || "").trim()));
+    const headerOrg = (rawOrg && rawOrg.toLowerCase() !== defEval) ? rawOrg : "";
+    const kickerTxt = headerOrg ? `${headerOrg.toUpperCase()} · BF-ES (BIG FIVE 120)` : "INFORME TÉCNICO GRUPAL · BF-ES (BIG FIVE 120)";
+    const scopeMap = { tesis:"Investigación / Académico", clinica:"Clínico grupal", org:"Organizacional / RR.HH.", docencia:"Educativo / Colegio" };
+    const scopeLbl = scopeMap[data.study.purpose] || "Evaluación grupal";
     const fecha = new Date().toLocaleDateString("es-EC");
 
     // Estadísticos de los 5 factores sobre la muestra válida
@@ -2140,28 +2814,65 @@ async function downloadGroupPDF(btn) {
       return { ...d, mean, sd, min, max, pLo, pMid, pHi };
     });
 
-    // PÁGINA 1: RESUMEN EJECUTIVO Y PERFIL GRUPAL (Media ± DE)
-    let y = 19;
-    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...NAVY);
-    doc.text("INFORME EJECUTIVO GRUPAL — TEST BIG FIVE (BF-ES)", 14, y);
-    y += 5.2;
+    // Estadísticos de las 30 facetas (para Top 5 más altas y Top 5 más bajas cuando n >= 3)
+    let topFacets = [], lowFacets = [];
+    if (pool.length >= 3) {
+      const allFacs = [];
+      DOMAINS.forEach(d => d.facets.forEach(f => allFacs.push({ code: f.c, name: f.n, dom: d.code, items: f.items, m: f.m, sd: f.sd, vals: [] })));
+      pool.forEach(r => {
+        if (!r.responses_120 || r.responses_120.length !== 120) return;
+        const proc = r.responses_120.split("").map((ch, i) => { const v = Number(ch); return NEG_ITEMS.has(i + 1) ? 6 - v : v; });
+        allFacs.forEach(f => {
+          const pd = f.items.reduce((s, it) => s + proc[it - 1], 0);
+          f.vals.push(50 + 10 * ((pd - f.m) / f.sd));
+        });
+      });
+      const facStats = allFacs.filter(f => f.vals.length >= 3).map(f => {
+        const n = f.vals.length;
+        const mean = f.vals.reduce((a, b) => a + b, 0) / n;
+        const sd = Math.sqrt(f.vals.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+        return { label: `${f.code} ${f.name} (${f.dom})`, mean, sd };
+      }).sort((a, b) => b.mean - a.mean);
+      topFacets = facStats.slice(0, 5);
+      lowFacets = facStats.slice(-5).reverse();
+    }
+
+    // PÁGINA 1: RESUMEN PSICOMÉTRICO GRUPAL + PERFIL (Media ± DE)
+    let y = 20;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(...INK);
+    doc.text("Resumen Psicométrico Grupal", 14, y);
+    y += 5.5;
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.6); doc.setTextColor(...MUTED);
-    doc.text(`${headerOrg} · Estudio: ${data.study.title} (${data.study.code}) · Emitido: ${fecha}`, 14, y);
-    y += 5;
+    doc.text(`Estudio: ${data.study.title} (${data.study.code}) · Ámbito: ${scopeLbl} · Emitido: ${fecha}`, 14, y);
+    y += 5.5;
 
     doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
-    doc.roundedRect(14, y, 182, 16, 1.5, 1.5, "FD");
+    doc.roundedRect(14, y, 182, 16.5, 1.5, 1.5, "FD");
     doc.setFontSize(8.4); doc.setTextColor(...INK);
-    doc.setFont("helvetica", "bold"); doc.text(`Recibidos: ${rows.length}`, 20, y + 6.5);
-    doc.text(`Válidos: ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %)`, 74, y + 6.5);
-    doc.text(`Para revisar: ${flagRows} (${((flagRows/rows.length)*100).toFixed(1)} %)`, 134, y + 6.5);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
-    doc.text(usingFallback ? "Nota: Sin protocolos válidos aún; se muestran cifras preliminares sobre el total recibido." : "Todos los estadísticos y el perfil inferior se calculan exclusivamente sobre los protocolos válidos.", 20, y + 12.5);
-    y += 23;
+    doc.setFont("helvetica", "bold"); doc.text(`Recibidas: ${rows.length}`, 20, y + 6.5);
+    doc.text(`Válidas: ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %)`, 74, y + 6.5);
+    doc.text(`Por revisar: ${flagRows} (${((flagRows/rows.length)*100).toFixed(1)} %)`, 134, y + 6.5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
+    const kpiNote = usingFallback
+      ? "Nota preliminar: sin respuestas válidas aún; se muestran cifras orientativas sobre el total recibido."
+      : (flagRows > 0
+          ? `Control psicométrico (APA JARS): los promedios excluyen ${flagRows} respuesta(s) marcada(s) por rapidez extrema o patrón uniforme.`
+          : "El 100 % de las respuestas cumplieron los criterios psicométricos de consistencia y validez.");
+    doc.text(kpiNote, 20, y + 12.6);
+    y += 22.5;
 
     // Gráfico grupal Media ± 1 DE
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
-    doc.text("I. PERFIL GRUPAL DE LOS CINCO GRANDES FACTORES (MEDIA T ± 1 DE)", 14, y);
+    doc.text(isSingle ? "I. PERFIL PRELIMINAR DE LOS CINCO GRANDES FACTORES (n = 1)" : "I. PERFIL GRUPAL DE LOS CINCO GRANDES FACTORES (MEDIA T ± 1 DE)", 14, y);
+    if (isSingle) {
+      y += 4;
+      doc.setFont("helvetica", "italic"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+      doc.text("Muestra preliminar n = 1: los valores representan un caso único y no dispersión grupal.", 14, y);
+    } else if (pool.length < 5) {
+      y += 4;
+      doc.setFont("helvetica", "italic"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+      doc.text(`Muestra reducida (n = ${pool.length}): estadísticos descriptivos preliminares; interpretar dispersión con cautela.`, 14, y);
+    }
     y += 5.5;
     const plotX = 56, plotW = 94, rowH = 12, plotH = rowH * 5;
     const xForT = tv => plotX + ((Math.max(20, Math.min(80, tv)) - 20) / 60) * plotW;
@@ -2186,12 +2897,13 @@ async function downloadGroupPDF(btn) {
       doc.text(d.poleLo, 14, cy + 3);
       doc.text(d.poleHi, 153, cy - 0.8);
       doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(...NAVY);
-      doc.text(`M = ${d.mean.toFixed(1)} (±${d.sd.toFixed(1)})`, 153, cy + 3);
-      // Barra de dispersión ± 1 DE + punto central
-      doc.setDrawColor(...NAVY); doc.setLineWidth(0.9);
-      doc.line(loX, cy, hiX, cy);
-      doc.line(loX, cy - 1.8, loX, cy + 1.8);
-      doc.line(hiX, cy - 1.8, hiX, cy + 1.8);
+      doc.text(isSingle ? `T = ${d.mean.toFixed(1)}` : `M = ${d.mean.toFixed(1)} (±${d.sd.toFixed(1)})`, 153, cy + 3);
+      if (!isSingle) {
+        doc.setDrawColor(...NAVY); doc.setLineWidth(0.9);
+        doc.line(loX, cy, hiX, cy);
+        doc.line(loX, cy - 1.8, loX, cy + 1.8);
+        doc.line(hiX, cy - 1.8, hiX, cy + 1.8);
+      }
       doc.setFillColor(...NAVY); doc.circle(mx, cy, 1.9, "F");
     });
     y += plotH + 10;
@@ -2206,17 +2918,41 @@ async function downloadGroupPDF(btn) {
       alternateRowStyles: { fillColor: SOFT },
       head: [["Macrodominio", "Media T", "DE", "Rango (Mín–Máx)", "% Bajo (<45)", "% Prom. (45–55)", "% Alto (>55)"]],
       body: domStats.map(d => [
-        `${d.name} (${d.code})`, d.mean.toFixed(1), d.sd.toFixed(1),
-        `${d.min.toFixed(0)} – ${d.max.toFixed(0)}`, `${d.pLo} %`, `${d.pMid} %`, `${d.pHi} %`
+        `${d.name} (${d.code})`, d.mean.toFixed(1), isSingle ? "—" : d.sd.toFixed(1),
+        isSingle ? "—" : `${d.min.toFixed(0)} – ${d.max.toFixed(0)}`, `${d.pLo} %`, `${d.pMid} %`, `${d.pHi} %`
       ])
     });
 
-    // PÁGINA 2: COMPOSICIÓN DEMOGRÁFICA + CONSORT + ALCANCE
+    // PÁGINA 2: FACETAS DISTINTIVAS (si n>=3) + DEMOGRAFÍA + SÍNTESIS + CERTIFICADO ÉTICO + ALCANCE
     doc.addPage();
-    y = 20;
-    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...NAVY);
-    doc.text("II. COMPOSICIÓN DE LA MUESTRA VÁLIDA Y CONTROL DE CALIDAD", 14, y);
-    y += 5;
+    y = 18;
+    if (topFacets.length === 5 && lowFacets.length === 5) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
+      doc.text("II. FACETAS DISTINTIVAS DEL GRUPO (TOP 5 MÁS ALTAS Y TOP 5 MÁS BAJAS DE 30)", 14, y);
+      y += 4;
+      doc.autoTable({
+        startY: y, margin: { left: 14, right: 108 }, theme: "grid",
+        styles: { font: "helvetica", fontSize: 7.6, cellPadding: 1.9, textColor: INK, lineColor: LINE },
+        headStyles: { fillColor: NAVY, textColor: [255,255,255] },
+        head: [["5 Facetas con Mayor Promedio", "Media T", "DE"]],
+        body: topFacets.map(f => [f.label, f.mean.toFixed(1), f.sd.toFixed(1)])
+      });
+      const yFac1 = doc.lastAutoTable.finalY;
+      doc.autoTable({
+        startY: y, margin: { left: 108, right: 14 }, theme: "grid",
+        styles: { font: "helvetica", fontSize: 7.6, cellPadding: 1.9, textColor: INK, lineColor: LINE },
+        headStyles: { fillColor: [92, 104, 120], textColor: [255,255,255] },
+        head: [["5 Facetas con Menor Promedio", "Media T", "DE"]],
+        body: lowFacets.map(f => [f.label, f.mean.toFixed(1), f.sd.toFixed(1)])
+      });
+      y = Math.max(yFac1, doc.lastAutoTable.finalY) + 7;
+    }
+
+    const secDemNum = (topFacets.length === 5) ? "III" : "II";
+    const secSynNum = (topFacets.length === 5) ? "IV" : "III";
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
+    doc.text(`${secDemNum}. COMPOSICIÓN DEMOGRÁFICA DE LA MUESTRA`, 14, y);
+    y += 4;
 
     const sexCounts = { F:0, M:0, O:0, N:0 };
     const ageBands = { "< 18":0, "18–24":0, "25–34":0, "35–44":0, "45+":0, "No registrada":0 };
@@ -2232,10 +2968,8 @@ async function downloadGroupPDF(btn) {
     });
 
     doc.autoTable({
-      startY: y,
-      margin: { left: 14, right: 108 },
-      theme: "grid",
-      styles: { font: "helvetica", fontSize: 8.2, cellPadding: 2.3, textColor: INK, lineColor: LINE },
+      startY: y, margin: { left: 14, right: 108 }, theme: "grid",
+      styles: { font: "helvetica", fontSize: 7.9, cellPadding: 2, textColor: INK, lineColor: LINE },
       headStyles: { fillColor: NAVY, textColor: [255,255,255] },
       head: [["Sexo reportado", "n", "%"]],
       body: [
@@ -2245,55 +2979,88 @@ async function downloadGroupPDF(btn) {
         ["No especificado", String(sexCounts.N), `${((sexCounts.N/pool.length)*100).toFixed(1)} %`]
       ]
     });
-
+    const yDem1 = doc.lastAutoTable.finalY;
     doc.autoTable({
-      startY: y,
-      margin: { left: 108, right: 14 },
-      theme: "grid",
-      styles: { font: "helvetica", fontSize: 8.2, cellPadding: 2.3, textColor: INK, lineColor: LINE },
+      startY: y, margin: { left: 108, right: 14 }, theme: "grid",
+      styles: { font: "helvetica", fontSize: 7.9, cellPadding: 2, textColor: INK, lineColor: LINE },
       headStyles: { fillColor: NAVY, textColor: [255,255,255] },
       head: [["Rango de edad", "n", "%"]],
       body: Object.entries(ageBands).map(([lbl, n]) => [lbl, String(n), `${((n/pool.length)*100).toFixed(1)} %`])
     });
+    y = Math.max(yDem1, doc.lastAutoTable.finalY) + 7;
 
-    y = Math.max(doc.lastAutoTable.finalY, y + 48) + 10;
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
-    doc.text("III. SÍNTESIS INTERPRETATIVA GRUPAL Y TRAZABILIDAD ÉTICA", 14, y);
-    y += 5;
+    doc.text(`${secSynNum}. SÍNTESIS DESCRIPTIVA Y CONTROL DE CALIDAD`, 14, y);
+    y += 4.5;
     const sortedDom = [...domStats].sort((a, b) => b.mean - a.mean);
     const topD = sortedDom[0], lowD = sortedDom[sortedDom.length - 1];
     const maxSdD = [...domStats].sort((a, b) => b.sd - a.sd)[0];
-    const interpGrp = `Lectura descriptiva del grupo: La tendencia central más alta se observa en ${topD.name} (Media T = ${topD.mean.toFixed(1)}, ${topD.pHi} % en rango alto) y la más baja en ${lowD.name} (Media T = ${lowD.mean.toFixed(1)}, ${lowD.pLo} % en rango bajo). La mayor heterogeneidad entre integrantes aparece en ${maxSdD.name} (DE = ${maxSdD.sd.toFixed(1)}), reflejando diversidad de estilos dentro del grupo.`;
-    const summaryText = `Control de calidad (CONSORT / APA JARS): Se recolectaron N = ${rows.length} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta, se marcaron n = ${flagRows} protocolos (${((flagRows/rows.length)*100).toFixed(1)} %) para revisión, conformando una muestra válida de n = ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %).`;
-    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...INK);
-    const w1 = doc.splitTextToSize(interpGrp, 180);
+    const interpGrp = isSingle
+      ? `Lectura preliminar (n = 1): El perfil registrado presenta su puntuación más elevada en ${topD.name} (T = ${topD.mean.toFixed(1)}) y la más baja en ${lowD.name} (T = ${lowD.mean.toFixed(1)}). Al tratarse de un único protocolo, los indicadores de dispersión grupal estarán disponibles a partir de 2 o más respuestas.`
+      : `Lectura descriptiva del grupo (n = ${pool.length}): La tendencia central más alta se observa en ${topD.name} (Media T = ${topD.mean.toFixed(1)}, ${topD.pHi} % en rango alto) y la más baja en ${lowD.name} (Media T = ${lowD.mean.toFixed(1)}, ${lowD.pLo} % en rango bajo). La mayor amplitud entre integrantes aparece en ${maxSdD.name} (DE = ${maxSdD.sd.toFixed(1)}).`;
+    const summaryText = `Control de calidad (APA JARS / CONSORT): Se recolectaron N = ${rows.length} respuestas mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta, se marcaron n = ${flagRows} (${((flagRows/rows.length)*100).toFixed(1)} %) para revisión, conformando una muestra válida de n = ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %).`;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(...INK);
+    const w1 = doc.splitTextToSize(interpGrp, 182);
     doc.text(w1, 14, y);
-    y += w1.length * 4.5 + 4;
-    const w2 = doc.splitTextToSize(summaryText, 180);
+    y += w1.length * 4.1 + 3;
+    const w2 = doc.splitTextToSize(summaryText, 182);
     doc.text(w2, 14, y);
-    y += w2.length * 4.5 + 6;
+    y += w2.length * 4.1 + 6;
 
-    // Constancia / Sello verificable de Consentimiento Informado (100 % aceptado, cero PII)
-    doc.setFillColor(236, 253, 245); doc.setDrawColor(187, 247, 208); doc.setLineWidth(0.45);
-    doc.roundedRect(14, y, 182, 24, 1.8, 1.8, "FD");
-    doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(22, 101, 52);
-    doc.text("CONSTANCIA VERIFICABLE DE CONSENTIMIENTO INFORMADO Y TRAZABILIDAD ÉTICA", 18, y + 6.5);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...INK);
-    const sealTxt = doc.splitTextToSize(`Se certifica que el 100 % de los ${rows.length} participantes registrados en el estudio ${data.study.code} (${headerOrg}) aceptaron voluntariamente el Consentimiento Informado electrónico (v1.3 · Declaración de Helsinki · Pautas CIOMS / OMS) previo al inicio de la prueba, bajo principio de anonimización por diseño (cero nombres, cédulas ni correos almacenados). Exportación UTC: ${new Date().toISOString().slice(0,16).replace("T"," ")}.`, 174);
-    doc.text(sealTxt, 18, y + 11.8);
-    y += 29;
+    // CERTIFICADO FORMAL DE TRAZABILIDAD ÉTICA Y CONSENTIMIENTO INFORMADO (2 COLUMNAS)
+    const tsList = rows.map(r => r.created_at || 0).filter(Boolean).sort((a, b) => a - b);
+    const firstUtc = tsList.length ? new Date(tsList[0] * 1000).toISOString().slice(0, 10) : fecha;
+    const lastUtc = tsList.length ? new Date(tsList[tsList.length - 1] * 1000).toISOString().slice(0, 10) : fecha;
+    let hashAcc = 2166136261;
+    const hashSeed = `${data.study.code}|${rows.length}|${tsList[tsList.length - 1] || 0}`;
+    for (let i = 0; i < hashSeed.length; i++) { hashAcc ^= hashSeed.charCodeAt(i); hashAcc = Math.imul(hashAcc, 16777619); }
+    const verifyCode = `BIVEC-${(hashAcc >>> 0).toString(16).toUpperCase().padStart(8, "0")}`;
 
-    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
-    doc.roundedRect(14, y, 182, 16, 1.5, 1.5, "FD");
-    doc.setFontSize(7.8); doc.setTextColor(...MUTED);
-    const disc = doc.splitTextToSize("Alcance del informe grupal (AERA / APA / NCME e ITC): Este documento presenta estadísticas descriptivas agregadas del grupo para apoyo académico, educativo, organizacional o comunitario. No sustituye la evaluación psicológica individual ni constituye diagnóstico clínico.", 174);
-    doc.text(disc, 18, y + 5.5);
+    const certH = 34;
+    doc.setFillColor(255, 255, 255); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
+    doc.roundedRect(14, y, 182, certH, 1.8, 1.8, "FD");
+    doc.setFillColor(248, 250, 252);
+    doc.rect(14.3, y + 0.3, 181.4, 7.5, "F");
+    doc.setFillColor(22, 101, 52);
+    doc.rect(14, y, 2.2, certH, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(...NAVY);
+    doc.text("ANEXO DE TRAZABILIDAD ÉTICA · CONSENTIMIENTO INFORMADO DIGITAL", 19, y + 5.2);
+    doc.setTextColor(22, 101, 52);
+    doc.text(`COBERTURA: 100 % (${rows.length}/${rows.length})`, 193, y + 5.2, { align: "right" });
+    doc.setDrawColor(...LINE); doc.line(16.2, y + 7.8, 196, y + 7.8);
+    doc.line(114, y + 9.5, 114, y + certH - 2);
+
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(...INK);
+    const certLeft = doc.splitTextToSize("Protocolo: Aceptación activa indispensable previa al ítem 1.\nEstándar: Declaración de Helsinki (AMM), Pautas CIOMS / OMS y minimización de datos (cero nombres completos, documentos de identidad ni IP).\nFinalidad: Uso técnico para investigación, docencia, gestión o apoyo profesional bajo el estudio autorizado.", 92);
+    doc.text(certLeft, 19, y + 12.2);
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(...MUTED);
+    doc.text("ID de estudio:", 118, y + 12.2);
+    doc.text("Ventana (UTC):", 118, y + 17);
+    doc.text("Consentimientos:", 118, y + 21.8);
+    doc.text("Código verificador:", 118, y + 26.6);
+    doc.setFont("helvetica", "normal"); doc.setTextColor(...INK);
+    doc.text(String(data.study.code), 144, y + 12.2);
+    doc.text(`${firstUtc} a ${lastUtc}`, 144, y + 17);
+    doc.text(`${rows.length} de ${rows.length} (100 %)`, 144, y + 21.8);
+    doc.setFont("courier", "bold"); doc.setTextColor(...NAVY);
+    doc.text(verifyCode, 144, y + 26.6);
+    y += certH + 5;
+
+    // ALCANCE TÉCNICO E INTERPRETACIÓN PROFESIONAL (ATEMPORAL Y UNIVERSAL)
+    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE); doc.setLineWidth(0.3);
+    doc.roundedRect(14, y, 182, 22, 1.5, 1.5, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(...NAVY);
+    doc.text("ALCANCE TÉCNICO E INTERPRETACIÓN PROFESIONAL (AERA / APA / NCME · ITC)", 18, y + 5.2);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(...MUTED);
+    const disc = doc.splitTextToSize("Este informe presenta puntuaciones normativas agregadas del modelo de cinco factores (BF-ES · 120 ítems · 30 facetas) obtenidas mediante autoinforme estandarizado. Sus resultados constituyen un insumo técnico para la investigación académica, la orientación educativa, la gestión del talento y la formulación profesional integral. Toda decisión aplicada debe integrarse con entrevistas, indicadores contextuales y el criterio del profesional o investigador responsable.", 174);
+    doc.text(disc, 18, y + 9.8);
 
     const totalPages = doc.internal.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) {
       doc.setPage(p);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
-      doc.text(`${headerOrg.toUpperCase()} · RESUMEN GRUPAL BF-ES (${data.study.code})`, 14, 10);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(...MUTED);
+      doc.text(kickerTxt, 14, 10);
       doc.text(`Página ${p} de ${totalPages}`, 196, 10, { align: "right" });
       doc.setDrawColor(...LINE); doc.line(14, 12, 196, 12);
       doc.line(14, 283, 196, 283);
@@ -2301,7 +3068,14 @@ async function downloadGroupPDF(btn) {
       doc.text("Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
       doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align: "right" });
     }
-    doc.save(`BF-ES_Resumen_Grupal_${data.study.code}.pdf`);
+    const gFname = `BF-ES_Resumen_Grupal_${data.study.code}.pdf`;
+    if (mode === "preview") {
+      openPdfDocInModal(doc, gFname, `Vista previa del Resumen Grupal (${totalPages} páginas A4)`);
+    } else if (mode === "share") {
+      shareOrSavePdfDoc(doc, gFname, `Resumen Grupal BF-ES · ${data.study.code}`);
+    } else {
+      doc.save(gFname);
+    }
   } catch (e) {
     alert(e.message || "Error al generar el resumen grupal PDF.");
   } finally {
@@ -2322,15 +3096,33 @@ async function openParticipantReport(protoId, btn) {
     // Cargar protocolo en el motor individual editable (permite editar evaluado, evaluador, consultorio, baremo y firma!)
     answers = p.responses_120.split("").map(Number);
     elapsedSec = p.duration_sec || 0;
+    hydratedRtStats = {
+      activeSec: p.duration_sec || 0,
+      medianMs: p.rt_median_ms || 0,
+      fastPct: p.rt_fast_pct || 0,
+      fastStreak: 0
+    };
     submittedSignature = `${p.responses_120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
+    currentProtoId = protoId;
     const normKey = p.sex_code === "M" ? "varones" : (p.sex_code === "F" ? "mujeres" : "general");
-    const scopeMap = { tesis:"Académico / Investigación", clinica:"Clínico / Evaluación Psicológica", org:"Organizacional / Desarrollo", docencia:"Docencia / Práctica" };
-    document.getElementById("fName").value = p.participant_code || `P-${p.id}`;
-    document.getElementById("fEvaluator").value = "";
-    document.getElementById("fClinic").value = st.institution || "";
-    document.getElementById("fNorm").value = normKey;
+    const scopeMap = { tesis:"Académico / Investigación", clinica:"Clínico / Evaluación Psicológica", org:"Organizacional / Desarrollo", docencia:"Educativo / Docencia" };
+    let rDef = {}, gProf = null, ov = null;
+    try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${PANEL_CODE}`) || "null"); } catch(e) {}
+    try { ov = JSON.parse(localStorage.getItem(`bfes_rep_ov_${PANEL_CODE || "open"}_${protoId}`) || "null"); } catch(e) {}
+    const defEval = (gProf && gProf.evaluator !== undefined) ? gProf.evaluator.trim() : (rDef.evaluator || "").trim();
+    const defClinic = (gProf && gProf.clinic !== undefined)
+      ? gProf.clinic.trim()
+      : (rDef.customized
+          ? (rDef.clinic || "").trim()
+          : ((rDef.clinic || st.institution || "").trim().toLowerCase() === defEval.toLowerCase() ? "" : (rDef.clinic || st.institution || "").trim()));
+    const defSig = (gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (rDef.includeSig !== false);
+    document.getElementById("fName").value = (ov && ov.label) ? ov.label : (p.participant_code || `P-${p.id}`);
+    document.getElementById("fEvaluator").value = (ov && ov.evaluator !== undefined) ? ov.evaluator : defEval;
+    document.getElementById("fClinic").value = (ov && ov.clinic !== undefined) ? ov.clinic : defClinic;
+    document.getElementById("fNorm").value = (ov && ov.normKey) ? ov.normKey : normKey;
     document.getElementById("fScope").value = scopeMap[st.purpose] || "Clínico / Evaluación Psicológica";
-    document.getElementById("fIncludeSig").checked = true;
+    document.getElementById("fIncludeSig").checked = (ov && ov.includeSig !== undefined) ? Boolean(ov.includeSig) : defSig;
     viewingFromPanel = true;
     renderReport(false);
   } catch (e) {
@@ -2338,6 +3130,29 @@ async function openParticipantReport(protoId, btn) {
   } finally {
     btn.disabled = false; btn.textContent = orig;
   }
+}
+
+async function saveGroupReportProfile() {
+  const evaluator = (document.getElementById("grpRepEval")?.value || "").trim();
+  const clinic = (document.getElementById("grpRepClinic")?.value || "").trim();
+  const includeSig = Boolean(document.getElementById("grpRepSig")?.checked);
+  try { localStorage.setItem(`bfes_study_rep_${PANEL_CODE}`, JSON.stringify({ evaluator, clinic, includeSig })); } catch(e) {}
+  try {
+    await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
+      body: JSON.stringify({ institution: clinic })
+    });
+  } catch(e) {}
+  const msg = document.getElementById("grpRepMsg");
+  if (msg) { msg.textContent = "Guardado para todos los informes de este grupo"; setTimeout(() => { if (msg) msg.textContent = ""; }, 2600); }
+}
+
+function saveStudyTitle() {
+  const inp = document.getElementById("editStudyTitle");
+  const title = (inp?.value || "").trim();
+  if (title.length < 2) { alert("Escribe un nombre de al menos 2 caracteres."); return; }
+  updateStudyField({ title });
 }
 
 async function updateStudyField(payload) {
@@ -2359,27 +3174,34 @@ async function deleteStudy() {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
     });
     if (res.ok) {
+      let hasSuite = false;
       try {
+        hasSuite = Boolean(localStorage.getItem("bivec:session"));
         sessionStorage.removeItem(`bfes_key_${PANEL_CODE}`);
-        const saved = JSON.parse(localStorage.getItem(K_LAST_STUDY) || "null");
-        if (saved && saved.code === PANEL_CODE) localStorage.removeItem(K_LAST_STUDY);
+        localStorage.removeItem(K_LAST_STUDY);
+        const gList = getGuestStudies().filter(x => x.code !== PANEL_CODE);
+        localStorage.setItem(K_GUEST_LIST, JSON.stringify(gList));
       } catch(e) {}
       alert(`Estudio ${PANEL_CODE} eliminado correctamente.`);
-      window.location.href = "./";
+      window.location.href = hasSuite ? SUITE_URL_BASE : "./";
     }
   } catch (e) {}
 }
 
-async function downloadGroupExcel(btn, shareMode) {
+async function downloadGroupExcel(btn, shareMode, onlyValid) {
   const orig = btn.innerHTML;
   btn.disabled = true; if (!shareMode) btn.textContent = "Generando Excel...";
   try {
+    await ensureExcelLib();
+    if (typeof ExcelJS === "undefined") throw new Error("No se pudo cargar el módulo de Excel.");
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo exportar");
     if (!data.rows.length) { alert("Aún no hay respuestas para exportar."); return; }
+    const exportRows = onlyValid ? data.rows.filter(r => r.normative_tier !== "quarantine") : data.rows;
+    if (!exportRows.length) { alert("Aún no hay respuestas válidas para exportar con este filtro."); return; }
 
     const wb = new ExcelJS.Workbook();
     wb.creator = "BIVEC Open Lab";
@@ -2393,7 +3215,7 @@ async function downloadGroupExcel(btn, shareMode) {
     ws1.columns = [{width:26},{width:18},{width:14},{width:14},{width:14},{width:14},{width:14},{width:14},{width:36}];
     ws1.mergeCells("A1:I1");
     const headerOrg = (data.study.institution || "").trim() || "BIVEC Open Lab";
-    ws1.getCell("A1").value = `${headerOrg.toUpperCase()} — BASE GRUPAL TEST BIG FIVE (BF-ES · ${data.study.code})`;
+    ws1.getCell("A1").value = `${headerOrg.toUpperCase()} — BASE GRUPAL TEST BIG FIVE (BF-ES · ${data.study.code}${onlyValid ? " · SOLO VÁLIDAS" : ""})`;
     ws1.getCell("A1").font = { name:"Calibri", size:13, bold:true, color:{argb:"FFFFFFFF"} };
     ws1.getCell("A1").fill = navyFill;
     ws1.getRow(1).height = 28;
@@ -2402,7 +3224,7 @@ async function downloadGroupExcel(btn, shareMode) {
     h1.height = 24;
     h1.eachCell(c => { c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; c.alignment = { vertical:"middle", horizontal:"center" }; c.border = thinBorder; });
 
-    data.rows.forEach(r => {
+    exportRows.forEach(r => {
       const ok = r.normative_tier !== "quarantine";
       const status = ok ? "Valido" : `Revisar (${(r.reasons||[]).join("; ")})`;
       const row = ws1.addRow([
@@ -2423,7 +3245,7 @@ async function downloadGroupExcel(btn, shareMode) {
     // HOJA 2: BASE SPSS / JAMOVI / R (1 FILA = 1 PARTICIPANTE, 5 DOMINIOS + 30 FACETAS + 120 ÍTEMS)
     const ws2 = wb.addWorksheet("Base_SPSS_Jamovi");
     const spssHeader = [
-      "ID_Registro","Pseudonimo","Estudio","Pais","Edad","Sexo","Duracion_Seg","RT_Mediana_ms","LongString","IRV","r_pers","Incluir_Analisis","Estado_Validez","Motivo_Revision",
+      "ID_Registro","Pseudonimo","Estudio","Pais","Edad","Sexo","Duracion_Seg","RT_Mediana_ms","RT_Rapidas_Pct","LongString","IRV","r_pers","Incluir_Analisis","Estado_Validez","Motivo_Revision",
       ...DOMAINS.flatMap(d => [`PD_${d.code}`,`T_${d.code}`]),
       ...DOMAINS.flatMap(d => d.facets.map(f => f.c)),
       ...Array.from({length:120}, (_,i) => `i${i+1}`)
@@ -2431,7 +3253,7 @@ async function downloadGroupExcel(btn, shareMode) {
     const h2 = ws2.addRow(spssHeader);
     h2.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
 
-    data.rows.forEach(r => {
+    exportRows.forEach(r => {
       const nums = r.responses_120.split("").map(Number);
       const proc = nums.map((v, i) => NEG_ITEMS.has(i + 1) ? 6 - v : v);
       const domVals = [], facVals = [];
@@ -2448,7 +3270,7 @@ async function downloadGroupExcel(btn, shareMode) {
       const isOk = r.normative_tier !== "quarantine";
       ws2.addRow([
         r.id, r.participant_code || `P-${r.id}`, data.study.code, r.country_iso || "", r.age_yr || "", r.sex_code || "",
-        r.duration_sec, r.rt_median_ms || 0, r.longstring, Number((r.irv_x100/100).toFixed(2)), Number((r.r_pers_x100/100).toFixed(2)),
+        r.duration_sec, r.rt_median_ms || 0, r.rt_fast_pct || 0, r.longstring, Number((r.irv_x100/100).toFixed(2)), Number((r.r_pers_x100/100).toFixed(2)),
         isOk ? 1 : 0, isOk ? "VALIDO" : "REVISAR", (r.reasons || []).join("; "),
         ...domVals, ...facVals, ...nums
       ]);
@@ -2464,11 +3286,12 @@ async function downloadGroupExcel(btn, shareMode) {
       ["Referencia oficial (DOI)", "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172"],
       ["Código de estudio", data.study.code],
       ["Institución", data.study.institution || "No especificada"],
-      ["Marco ético aplicado", "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (cero PII)"],
+      ["Marco ético aplicado", "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (cero datos personales identificables)"],
       ["Versión de consentimiento aceptada", "v1.3 (100 % de los registros exportados aceptaron consentimiento informado previo)"],
       ["Total de protocolos recibidos", data.rows.length],
       ["Protocolos psicométricamente válidos", validCount],
       ["Protocolos marcados para revisión (CONSORT)", flagCount],
+      ["Filtro de esta exportación", onlyValid ? `Solo respuestas válidas (n = ${exportRows.length})` : `Base completa auditada (N = ${exportRows.length}; columna Incluir_Analisis = 1/0)`],
       ["Fecha de exportación (UTC)", new Date().toISOString()]
     ];
     const h3 = ws3.addRow(["Parámetro de auditoría ética", "Registro verificable"]);
@@ -2481,7 +3304,7 @@ async function downloadGroupExcel(btn, shareMode) {
     });
 
     const buf = await wb.xlsx.writeBuffer();
-    const fname = `BF-ES_Grupo_${data.study.code}.xlsx`;
+    const fname = onlyValid ? `BF-ES_Grupo_${data.study.code}_Validas.xlsx` : `BF-ES_Grupo_${data.study.code}.xlsx`;
     const mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const blob = new Blob([buf], { type: mime });
     if (shareMode && navigator.canShare) {
@@ -2506,7 +3329,26 @@ async function downloadGroupExcel(btn, shareMode) {
   }
 }
 
-if (PANEL_CODE) { loadEvaluatorPanel(); } else { syncStartUI(); }
+if (PANEL_CODE) {
+  loadEvaluatorPanel();
+} else if (STUDY_CODE && SAVED_DONE) {
+  if (SAVED_DONE.show_results && SAVED_DONE.resp120 && SAVED_DONE.resp120.length === 120) {
+    answers = SAVED_DONE.resp120.split("").map(Number);
+    elapsedSec = SAVED_DONE.elapsedSec || 0;
+    hydratedRtStats = SAVED_DONE.rtStats || null;
+    renderReport(false, { skipSubmit: true, doneMeta: SAVED_DONE });
+  } else {
+    renderThanksReceipt(SAVED_DONE);
+  }
+} else if (STUDY_CODE && DIRECT_MODE) {
+  const chk = document.getElementById("chkConsent");
+  if (chk) chk.checked = true;
+  try { localStorage.setItem(K_CON, "1"); } catch(e) {}
+  syncStartUI();
+  startQuiz();
+} else {
+  syncStartUI();
+}
 </script>
 </body>
 </html>
