@@ -385,7 +385,7 @@
     <div class="btn-row">
       <button id="btnStart" class="btn" onclick="startQuiz()">Aplicar para mí</button>
       <button id="btnOneToggle" class="btn btn-ghost" onclick="toggleModePanel('one')">Evaluar a 1 persona</button>
-      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleModePanel('group')">Aplicar a un grupo / tesis</button>
+      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleModePanel('group')">Aplicar a un grupo</button>
       <button id="btnReset" class="btn btn-ghost" style="display:none;" onclick="resetQuiz()">Empezar de nuevo</button>
     </div>
 
@@ -405,28 +405,27 @@
       <div id="oneErr" style="color:#991b1b;font-size:0.82rem;margin-top:0.5rem;"></div>
     </div>
 
-    <!-- PANEL GRUPO / TESIS -->
+    <!-- PANEL GRUPO -->
     <div id="groupPanel" class="group-panel">
-      <label for="groupCodeInput">1. Nombre o código de tu grupo, curso o tesis:</label>
+      <label for="groupCodeInput">1. Nombre o código de tu grupo:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
-        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Tesis-UCE-2026 o Vacante-Comercial">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Universidad, colegio o empresa (opcional)">
+        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Grupo-2026 o Vacante-Comercial">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución, consultorio o empresa (opcional)">
       </div>
       <div style="margin-bottom:0.75rem;">
         <label>2. Ámbito de aplicación:</label>
         <div id="purposePills" class="pill-group">
-          <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPurpose(this)">Tesis / Investigación</button>
+          <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPurpose(this)">Investigación</button>
           <button type="button" class="pill-btn" data-val="org" onclick="pickPurpose(this)">RR.HH. / Selección</button>
-          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPurpose(this)">Educativo / Colegio</button>
+          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPurpose(this)">Educativo</button>
           <button type="button" class="pill-btn" data-val="clinica" onclick="pickPurpose(this)">Clínica grupal</button>
           <button type="button" class="pill-btn" data-val="otro" onclick="pickPurpose(this)">Otro</button>
         </div>
         <input id="purposeOtherInput" type="text" maxlength="80" placeholder="Especifica el ámbito (ej. Coaching, taller, peritaje)" style="display:none;margin-top:0.5rem;width:100%;height:38px;padding:0 0.75rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.86rem;font-family:inherit;">
-        <div style="font-size:0.75rem;color:#166534;margin-top:0.32rem;">✓ Apto para tesis y repositorios DSpace · Incluye PDF Resumen Grupal, Excel SPSS y constancia ética.</div>
       </div>
       <label class="chk-inline" style="margin:0 0 0.85rem;font-size:0.82rem;font-weight:400;">
         <input type="checkbox" id="chkGroupShowRes">
-        Permitir que cada participante vea sus resultados al terminar (opcional, útil en tesis con voluntarios)
+        Permitir que cada participante vea sus resultados al terminar
       </label>
       <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
