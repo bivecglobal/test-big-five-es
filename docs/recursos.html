@@ -57,16 +57,17 @@
     .modal-title { font-size:0.93rem; font-weight:600; color:var(--accent); margin:0; }
     .modal-body { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; background:#f8fafc; border:1px solid var(--line); border-radius:6px; position:relative; }
 
-    /* Controles PDF.js */
-    .pdf-bar { display:none; align-items:center; justify-content:center; gap:0.5rem; flex-wrap:wrap; padding:0.45rem; background:var(--subtle); border-bottom:1px solid var(--line); font-size:0.82rem; position:sticky; top:0; z-index:5; }
+    /* Controles inferiores (zona del pulgar en celular) para PDF y Excel */
+    .pdf-bar { display:none; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.55rem 0.7rem; background:var(--subtle); border-top:1px solid var(--line); border-radius:0 0 6px 6px; font-size:0.84rem; flex-shrink:0; }
     .pdf-bar.show { display:flex; }
+    .pdf-bar .btn { min-height:42px; padding:0 1rem; font-size:0.85rem; }
     .pdf-pages { display:flex; flex-direction:column; align-items:center; gap:0.75rem; padding:0.75rem; }
     .pdf-pages canvas { max-width:100%; height:auto !important; background:#fff; box-shadow:0 1px 6px rgba(15,23,42,0.12); border-radius:3px; }
 
-    /* Controles Excel */
-    .xls-tabs { display:none; gap:0.35rem; overflow-x:auto; padding:0.45rem 0.6rem; background:var(--subtle); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+    /* Pestañas Excel en barra inferior (zona del pulgar) */
+    .xls-tabs { display:none; gap:0.4rem; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0.55rem 0.65rem; background:var(--subtle); border-top:1px solid var(--line); border-radius:0 0 6px 6px; flex-shrink:0; }
     .xls-tabs.show { display:flex; }
-    .xls-tab { padding:0.32rem 0.7rem; border:1px solid #cbd5e1; border-radius:5px; background:#fff; color:var(--ink); font-size:0.78rem; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .xls-tab { min-height:38px; padding:0.35rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:var(--ink); font-size:0.8rem; cursor:pointer; white-space:nowrap; font-family:inherit; }
     .xls-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     .xls-wrap { padding:0.5rem; overflow:auto; }
     .xls-table { width:max-content; min-width:100%; border-collapse:collapse; font-size:0.78rem; background:#fff; }
@@ -193,6 +194,23 @@
         <input id="contribRef" type="text" maxlength="100" placeholder="Ej. Tesis Psicología 2026">
       </div>
     </div>
+    <details style="margin:0.2rem 0 0.75rem;font-size:0.82rem;color:var(--accent);">
+      <summary style="cursor:pointer;font-weight:600;">¿Deseas aparecer en los créditos / agradecimientos del Manual v2.0? (opcional)</summary>
+      <div class="contrib-grid" style="margin-top:0.65rem;">
+        <div>
+          <label for="contribCreditName">Tu nombre como autor/a colaborador</label>
+          <input id="contribCreditName" type="text" maxlength="100" placeholder="Ej. Lic. Carlos Méndez">
+        </div>
+        <div>
+          <label for="contribCreditOrcid">ORCID o enlace a tu tesis (si ya existe)</label>
+          <input id="contribCreditOrcid" type="text" maxlength="140" placeholder="Ej. 0009-0000-0000-0000 o En curso">
+        </div>
+        <div>
+          <label for="contribCreditEmail">Correo para avisarte al publicar v2.0</label>
+          <input id="contribCreditEmail" type="email" maxlength="120" placeholder="Opcional (nunca se mezcla con datos)">
+        </div>
+      </div>
+    </details>
     <input id="contribHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
     <label class="contrib-chk">
       <input type="checkbox" id="contribConsent">
@@ -242,14 +260,14 @@
       </div>
     </div>
     <div id="pvBody" class="modal-body">
-      <div id="pdfBar" class="pdf-bar">
-        <button class="btn btn-ghost btn-sm" id="pdfPrev" onclick="stepPdf(-1)">← Anterior</button>
-        <span id="pdfPageInfo">Página 1 / 1</span>
-        <button class="btn btn-ghost btn-sm" id="pdfNext" onclick="stepPdf(1)">Siguiente →</button>
-      </div>
-      <div id="xlsTabs" class="xls-tabs"></div>
       <div id="pvContent"></div>
     </div>
+    <div id="pdfBar" class="pdf-bar">
+      <button class="btn btn-ghost btn-sm" id="pdfPrev" onclick="stepPdf(-1)">← Anterior</button>
+      <span id="pdfPageInfo" style="font-weight:600;color:var(--accent);">Página 1 / 1</span>
+      <button class="btn btn-ghost btn-sm" id="pdfNext" onclick="stepPdf(1)">Siguiente →</button>
+    </div>
+    <div id="xlsTabs" class="xls-tabs"></div>
   </div>
 </div>
 
@@ -512,6 +530,9 @@ async function submitContribution(btn) {
     const country_iso = document.getElementById("contribCountry").value;
     const institution = document.getElementById("contribInst").value.trim();
     const study_ref = document.getElementById("contribRef").value.trim();
+    const credit_name = document.getElementById("contribCreditName").value.trim();
+    const credit_orcid = document.getElementById("contribCreditOrcid").value.trim();
+    const credit_email = document.getElementById("contribCreditEmail").value.trim();
     const website_url = document.getElementById("contribHp").value;
 
     let totalSub = 0, totalGold = 0, totalSilver = 0, totalRej = 0, totalDup = 0;
@@ -522,7 +543,13 @@ async function submitContribution(btn) {
       const res = await fetch(`${API_BASE}/api/contribute`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ country_iso, institution, study_ref, consent_confirmed: true, website_url, rows: chunk })
+        body: JSON.stringify({
+          country_iso, institution, study_ref,
+          credit_name: i === 0 ? credit_name : "",
+          credit_orcid: i === 0 ? credit_orcid : "",
+          credit_email: i === 0 ? credit_email : "",
+          consent_confirmed: true, website_url, rows: chunk
+        })
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Error al registrar el aporte.");

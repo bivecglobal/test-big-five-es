@@ -191,9 +191,11 @@
       margin-bottom: 0.75rem;
     }
     .scale-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.75rem; max-width: 470px; margin: 0 auto 0.75rem;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 0.5rem; max-width: 480px; margin: 0 auto 2.1rem;
     }
+    .scale-opt { display:flex; flex-direction:column; align-items:center; gap:0.42rem; flex:1; }
+    .scale-lbl { font-size:0.72rem; color:var(--muted); text-align:center; line-height:1.15; user-select:none; }
     .circle-btn {
       border-radius: 50%;
       border: 2px solid #c3cddb;
@@ -360,7 +362,7 @@
     </div>
 
     <div id="consentBox" class="consent-row">
-      <input type="checkbox" id="chkConsent" onchange="document.getElementById('consentBox').classList.remove('need')">
+      <input type="checkbox" id="chkConsent" onchange="onConsentChange(this)">
       <label for="chkConsent" style="cursor:pointer;">
         Participo voluntariamente. Mis respuestas se procesan de forma privada y anónima (sin guardar nombre ni correo) para fines estadísticos y generación de resultados.
         <button type="button" onclick="document.getElementById('ethicModal').classList.add('open')">Privacidad y marco ético</button>
@@ -439,16 +441,11 @@
 
     <div id="scaleHint" class="scale-hint">Selecciona del 1 al 5</div>
     <div class="scale-row" role="radiogroup" aria-label="Nivel de coincidencia del 1 al 5" onmouseleave="resetHint()">
-      <button class="circle-btn sz-lg" data-v="1" onmouseenter="showHint(1)" onclick="answer(1)" aria-label="1 - No me describe nada">1</button>
-      <button class="circle-btn sz-md" data-v="2" onmouseenter="showHint(2)" onclick="answer(2)" aria-label="2 - Me describe poco">2</button>
-      <button class="circle-btn sz-sm" data-v="3" onmouseenter="showHint(3)" onclick="answer(3)" aria-label="3 - Neutral">3</button>
-      <button class="circle-btn sz-md" data-v="4" onmouseenter="showHint(4)" onclick="answer(4)" aria-label="4 - Me describe bastante">4</button>
-      <button class="circle-btn sz-lg" data-v="5" onmouseenter="showHint(5)" onclick="answer(5)" aria-label="5 - Me describe totalmente">5</button>
-    </div>
-    <div class="scale-poles">
-      <span>No me describe</span>
-      <span>Neutral</span>
-      <span>Me describe totalmente</span>
+      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="1" onmouseenter="showHint(1)" onclick="answer(1)" aria-label="1 - No me describe nada">1</button><span class="scale-lbl">Nada</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-md" data-v="2" onmouseenter="showHint(2)" onclick="answer(2)" aria-label="2 - Me describe poco">2</button><span class="scale-lbl">Poco</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-sm" data-v="3" onmouseenter="showHint(3)" onclick="answer(3)" aria-label="3 - Neutral">3</button><span class="scale-lbl">Neutral</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-md" data-v="4" onmouseenter="showHint(4)" onclick="answer(4)" aria-label="4 - Me describe bastante">4</button><span class="scale-lbl">Bastante</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="5" onmouseenter="showHint(5)" onclick="answer(5)" aria-label="5 - Me describe totalmente">5</button><span class="scale-lbl">Total</span></div>
     </div>
 
     <div class="q-nav">
@@ -736,6 +733,18 @@ if (STUDY_CODE) {
 const K_ANS = `bfes_answers_v15_${STUDY_CODE || "open"}`;
 const K_SEC = `bfes_elapsed_v15_${STUDY_CODE || "open"}`;
 const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
+const K_CON = `bfes_consent_v15_${STUDY_CODE || "open"}`;
+
+function onConsentChange(el) {
+  document.getElementById("consentBox").classList.remove("need");
+  try { localStorage.setItem(K_CON, el.checked ? "1" : "0"); } catch(e) {}
+}
+try {
+  if (localStorage.getItem(K_CON) === "1") {
+    const chk = document.getElementById("chkConsent");
+    if (chk) chk.checked = true;
+  }
+} catch(e) {}
 let answers = new Array(120).fill(null);
 let itemRts = new Array(120).fill(null);
 let elapsedSec = 0, startTs = null, qShownAt = null, idx = 0, advanceTimer = null, isAdvancing = false;
