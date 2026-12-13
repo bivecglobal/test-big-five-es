@@ -36,6 +36,13 @@
 
     input[type="file"] { width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; margin-bottom:0.75rem; background:#fff; }
     .cite { background:var(--subtle); border:1px solid var(--line); border-radius:6px; padding:1rem; font-size:0.85rem; margin-bottom:0.75rem; word-break:break-word; }
+    .contrib-card { background:var(--subtle); border:1px solid var(--line); border-radius:8px; padding:1.15rem; margin-bottom:1rem; }
+    .contrib-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.65rem; margin-bottom:0.75rem; }
+    .contrib-grid label { display:block; font-size:0.78rem; font-weight:600; color:var(--accent); margin-bottom:0.25rem; }
+    .contrib-grid input, .contrib-grid select { width:100%; height:38px; padding:0 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; background:#fff; color:var(--ink); font-family:inherit; }
+    .contrib-chk { display:flex; align-items:flex-start; gap:0.55rem; font-size:0.83rem; color:var(--ink); margin:0.6rem 0 0.9rem; cursor:pointer; }
+    .contrib-chk input { margin-top:3px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0; }
+    .receipt-box { display:none; margin-top:0.9rem; padding:0.95rem; background:#fff; border:1px solid #bbf7d0; border-left:4px solid #166534; border-radius:6px; font-size:0.84rem; }
 
     .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:6px; }
     table { width:100%; border-collapse:collapse; font-size:0.85rem; min-width:480px; }
@@ -148,6 +155,57 @@
       </div>
     </li>
   </ul>
+
+  <h2>Aportar datos anónimos para el Manual v2.0 (CSV o Excel)</h2>
+  <p class="sub">Si aplicaste el BF-ES en papel, Excel offline o SPSS en tu tesis o investigación, puedes enviar tu base aquí en 1 clic. El navegador extrae <strong>únicamente las 120 respuestas numéricas (1–5)</strong> y elimina automáticamente nombres, correos o códigos antes de enviar.</p>
+  <div class="contrib-card">
+    <div style="margin-bottom:0.75rem;">
+      <label for="contribFile" style="display:block;font-size:0.8rem;font-weight:600;color:var(--accent);margin-bottom:0.3rem;">Archivo de respuestas (.csv o .xlsx)</label>
+      <input type="file" id="contribFile" accept=".csv,.xlsx,.xls,text/csv" style="margin-bottom:0;">
+    </div>
+    <div class="contrib-grid">
+      <div>
+        <label for="contribCountry">País de la muestra</label>
+        <select id="contribCountry">
+          <option value="EC">Ecuador</option>
+          <option value="CO">Colombia</option>
+          <option value="MX">México</option>
+          <option value="PE">Perú</option>
+          <option value="AR">Argentina</option>
+          <option value="CL">Chile</option>
+          <option value="ES">España</option>
+          <option value="BO">Bolivia</option>
+          <option value="VE">Venezuela</option>
+          <option value="UY">Uruguay</option>
+          <option value="PY">Paraguay</option>
+          <option value="CR">Costa Rica</option>
+          <option value="GT">Guatemala</option>
+          <option value="DO">Rep. Dominicana</option>
+          <option value="NA">Otro / Multipais</option>
+        </select>
+      </div>
+      <div>
+        <label for="contribInst">Universidad o institución (opcional)</label>
+        <input id="contribInst" type="text" maxlength="100" placeholder="Ej. Universidad Central del Ecuador">
+      </div>
+      <div>
+        <label for="contribRef">Referencia de tesis o año (opcional)</label>
+        <input id="contribRef" type="text" maxlength="100" placeholder="Ej. Tesis Psicología 2026">
+      </div>
+    </div>
+    <input id="contribHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+    <label class="contrib-chk">
+      <input type="checkbox" id="contribConsent">
+      Confirmo que los datos son anónimos, no contienen nombres ni cédulas, y cuentan con consentimiento informado para uso estadístico abierto (CC BY-SA 4.0).
+    </label>
+    <button id="btnContrib" class="btn" onclick="submitContribution(this)">Enviar aporte al Manual v2.0</button>
+    <p id="contribMsg" class="sub" style="margin:0.6rem 0 0;"></p>
+    <div id="receiptBox" class="receipt-box">
+      <strong style="color:#166534;">Comprobante de Aporte Científico — BIVEC Open Lab</strong>
+      <div id="receiptText" style="margin:0.45rem 0 0.65rem;line-height:1.55;"></div>
+      <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('receiptText').innerText);this.textContent='Copiado';setTimeout(()=>this.textContent='Copiar comprobante',1500);">Copiar comprobante</button>
+    </div>
+  </div>
 
   <h2>Calificador por lotes (CSV → CSV calificado)</h2>
   <p class="sub">Sube un archivo <code>.csv</code> con una fila por participante y 120 columnas con valores del 1 al 5 (si la primera columna es un ID, se conserva). Procesamiento 100 % local en tu dispositivo.</p>
@@ -379,6 +437,120 @@ const DOM = [
   { c:"A", m:87.25, sd:11.65, f:[[4,34,64,94],[9,39,69,99],[14,44,74,104],[19,49,79,109],[24,54,84,114],[29,59,89,119]] },
   { c:"C", m:88.23, sd:13.73, f:[[5,35,65,95],[10,40,70,100],[15,45,75,105],[20,50,80,110],[25,55,85,115],[30,60,90,120]] }
 ];
+const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
+
+function extract120FromRow(cols) {
+  const vals = cols.map(v => String(v ?? "").trim().replace(/^"|"$/g, ""));
+  // Find a contiguous run of 120 integers in 1..5 (handles ID/metadata columns before or after items automatically!)
+  for (let start = 0; start <= vals.length - 120; start++) {
+    let ok = true;
+    let str = "";
+    for (let k = 0; k < 120; k++) {
+      const s = vals[start + k];
+      if (!/^[1-5]$/.test(s)) { ok = false; break; }
+      str += s;
+    }
+    if (ok) return str;
+  }
+  return null;
+}
+
+async function parseUploadFile(file) {
+  const name = file.name.toLowerCase();
+  const vectors = [];
+  if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
+    if (typeof XLSX === "undefined") throw new Error("El lector de Excel aún está cargando. Espera 2 segundos e intenta de nuevo.");
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: "array" });
+    // Prefer Base_SPSS_Jamovi if present, else scan all sheets
+    const sheets = wb.SheetNames.includes("Base_SPSS_Jamovi")
+      ? ["Base_SPSS_Jamovi"]
+      : wb.SheetNames;
+    for (const sh of sheets) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+      for (const r of rows) {
+        if (!Array.isArray(r) || r.length < 120) continue;
+        const vec = extract120FromRow(r);
+        if (vec) vectors.push(vec);
+      }
+      if (vectors.length) break;
+    }
+  } else {
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    for (const line of lines) {
+      const cols = line.split(/[;,\t]/);
+      if (cols.length < 120) continue;
+      const vec = extract120FromRow(cols);
+      if (vec) vectors.push(vec);
+    }
+  }
+  return vectors;
+}
+
+async function submitContribution(btn) {
+  const file = document.getElementById("contribFile").files[0];
+  const msg = document.getElementById("contribMsg");
+  const rbox = document.getElementById("receiptBox");
+  rbox.style.display = "none";
+  msg.style.color = "#5c6878";
+
+  if (!file) { msg.textContent = "Selecciona un archivo .csv o .xlsx primero."; return; }
+  if (!document.getElementById("contribConsent").checked) {
+    msg.style.color = "#991b1b";
+    msg.textContent = "Debes marcar la casilla de confirmación ética y anonimato.";
+    return;
+  }
+
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Validando y enviando...";
+  try {
+    const vectors = await parseUploadFile(file);
+    if (!vectors.length) {
+      throw new Error("No se encontraron filas con 120 respuestas numéricas contiguas (1–5). Revisa el formato del archivo.");
+    }
+    const country_iso = document.getElementById("contribCountry").value;
+    const institution = document.getElementById("contribInst").value.trim();
+    const study_ref = document.getElementById("contribRef").value.trim();
+    const website_url = document.getElementById("contribHp").value;
+
+    let totalSub = 0, totalGold = 0, totalSilver = 0, totalRej = 0, totalDup = 0;
+    const receipts = [];
+    // Send in clean chunks of 200 rows so large thesis datasets never time out
+    for (let i = 0; i < vectors.length; i += 200) {
+      const chunk = vectors.slice(i, i + 200);
+      const res = await fetch(`${API_BASE}/api/contribute`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ country_iso, institution, study_ref, consent_confirmed: true, website_url, rows: chunk })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Error al registrar el aporte.");
+      totalSub += data.submitted_n || 0;
+      totalGold += data.accepted_gold || 0;
+      totalSilver += data.accepted_silver || 0;
+      totalRej += data.rejected_n || 0;
+      totalDup += data.duplicate_n || 0;
+      if (data.receipt_code) receipts.push(data.receipt_code);
+    }
+
+    const accepted = totalGold + totalSilver;
+    msg.textContent = "";
+    document.getElementById("receiptText").innerHTML =
+      `Código verificable: <strong>${receipts.join(", ")}</strong><br>` +
+      `Fecha (UTC): ${new Date().toISOString().slice(0, 16).replace("T", " ")}<br>` +
+      `País: ${country_iso}${institution ? " · " + institution.replace(/</g, "&lt;") : ""}<br>` +
+      `Procesados: <strong>${totalSub}</strong> · Aceptados en pool normativo: <strong>${accepted}</strong> (${totalGold} oro, ${totalSilver} plata) · Descartados por validez/duplicado: ${totalRej + totalDup}.`;
+    rbox.style.display = "block";
+    document.getElementById("contribFile").value = "";
+  } catch (e) {
+    msg.style.color = "#991b1b";
+    msg.textContent = e.message || "Error al procesar el archivo.";
+  } finally {
+    btn.disabled = false; btn.textContent = orig;
+  }
+}
+
 function runBatch() {
   const file = document.getElementById("batchFile").files[0];
   const msg = document.getElementById("batchMsg");
