@@ -553,7 +553,10 @@
   <div class="pdf-modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
       <strong style="color:var(--accent);font-size:0.95rem;">Vista previa del Informe PDF (3 páginas A4)</strong>
-      <div style="display:flex;gap:0.5rem;">
+      <div style="display:flex;gap:0.45rem;align-items:center;">
+        <button class="btn btn-ghost btn-sm" style="padding:0 0.6rem;" title="Compartir PDF (WhatsApp, Drive, Correo)" aria-label="Compartir PDF" onclick="downloadPDF('share')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         <button class="btn btn-sm" onclick="downloadPDF(false)">Descargar PDF</button>
         <button class="btn btn-ghost btn-sm" onclick="closePdfPreview()">Cerrar</button>
       </div>
@@ -824,7 +827,16 @@ window.addEventListener("beforeunload", e => {
 });
 
 let quizHistoryPushed = false;
+let pdfModalHistoryPushed = false;
 window.addEventListener("popstate", () => {
+  if (document.getElementById("pdfModal").classList.contains("open")) {
+    closePdfPreview(true);
+    return;
+  }
+  if (document.getElementById("ethicModal").classList.contains("open")) {
+    document.getElementById("ethicModal").classList.remove("open");
+    return;
+  }
   if (document.getElementById("view-quiz").style.display === "block") {
     if (idx > 0) {
       goBack();
@@ -1260,6 +1272,9 @@ function renderReport(useStd) {
       <div class="btn-row no-print">
         <button class="btn btn-sm" title="Ver el PDF de 3 páginas aquí mismo antes de descargarlo" onclick="downloadPDF(true)">Previsualizar PDF</button>
         <button class="btn btn-ghost btn-sm" title="Descarga directa del informe clínico de 3 páginas A4" onclick="downloadPDF(false)">Descargar PDF</button>
+        <button class="btn btn-ghost btn-sm" style="padding:0 0.65rem;" title="Compartir PDF por WhatsApp, Google Drive o correo" aria-label="Compartir PDF" onclick="downloadPDF('share')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         <button class="btn btn-ghost btn-sm" title="Libro Excel con formato profesional (Dominios, 30 Facetas y Base SPSS/Jamovi)" onclick="downloadExcel()">Excel (.xlsx)</button>
       </div>
     </div>
@@ -1462,10 +1477,18 @@ function applyQuickEdit(recomputeNorm) {
   lastReportData.includeSig = newSig;
 }
 
-function closePdfPreview() {
-  document.getElementById("pdfModal").classList.remove("open");
+function closePdfPreview(fromPopState) {
+  const modal = document.getElementById("pdfModal");
+  if (!modal.classList.contains("open")) return;
+  modal.classList.remove("open");
   document.body.style.overflow = "";
   document.getElementById("pdfCanvasWrap").innerHTML = "";
+  if (!fromPopState && pdfModalHistoryPushed) {
+    pdfModalHistoryPushed = false;
+    try { history.back(); } catch(e) {}
+  } else {
+    pdfModalHistoryPushed = false;
+  }
 }
 
 function downloadPDF(previewOnly) {
@@ -1683,11 +1706,29 @@ function downloadPDF(previewOnly) {
     doc.setPage(p);
     drawHeaderFooter(p, totalPages);
   }
+  if (previewOnly === "share") {
+    const fname = `BF-ES_Informe_${safeId}.pdf`;
+    try {
+      const blob = doc.output("blob");
+      const file = new File([blob], fname, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Informe Big Five (BF-ES)" }).catch(e => {
+          if (!e || e.name !== "AbortError") doc.save(fname);
+        });
+        return;
+      }
+    } catch (e) {}
+    doc.save(fname);
+    return;
+  }
   if (previewOnly) {
     const wrap = document.getElementById("pdfCanvasWrap");
     wrap.innerHTML = '<div style="padding:2rem;color:#5c6878;font-size:0.88rem;">Generando vista previa de las 3 páginas...</div>';
     document.getElementById("pdfModal").classList.add("open");
     document.body.style.overflow = "hidden";
+    if (!pdfModalHistoryPushed) {
+      try { history.pushState({ pdfModal: true }, ""); pdfModalHistoryPushed = true; } catch(e) {}
+    }
     if (typeof pdfjsLib !== "undefined") {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       const data = doc.output("arraybuffer");
@@ -1900,15 +1941,20 @@ async function loadEvaluatorPanel() {
           <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Modo: <strong>${st.show_results ? "Resultados visibles" : "Solo comprobante (sin puntajes)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm" onclick="downloadGroupExcel(this)">Descargar Excel Grupal (.xlsx)</button>
+          <button class="btn btn-sm" onclick="downloadGroupExcel(this, false)">Descargar Excel Grupal (.xlsx)</button>
+          <button class="btn btn-ghost btn-sm" style="padding:0 0.65rem;" title="Compartir Excel grupal (WhatsApp, Google Drive, correo)" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(this, true)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
           <button class="btn btn-ghost btn-sm" onclick="loadEvaluatorPanel()">Actualizar</button>
-          <button class="btn btn-ghost btn-sm" onclick="toggleStudyOpen(${st.is_open ? "false" : "true"})">${st.is_open ? "Pausar recolección" : "Reanudar recolección"}</button>
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar recolección" : "Reanudar recolección"}</button>
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">Cambiar a: ${st.show_results ? "Solo comprobante" : "Resultados visibles"}</button>
         </div>
       </div>
 
-      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.75rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;">
-        <strong>Enlace para participantes:</strong> <code id="panelPartUrl">${partUrl}</code>
-        <button class="btn btn-ghost btn-sm" style="margin-left:0.5rem;height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar</button>
+      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.75rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;line-height:1.5;">
+        <div><strong>Enlace para participantes:</strong> <code id="panelPartUrl">${partUrl}</code>
+        <button class="btn btn-ghost btn-sm" style="margin-left:0.5rem;height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar</button></div>
+        <div style="color:var(--muted);font-size:0.76rem;margin-top:0.35rem;">Tu enlace y panel permanecen activos hasta por <strong>12 meses</strong> (o hasta que los pauses o elimines). Descargar o compartir el Excel no borra ni cierra tus datos.</div>
       </div>
 
       <div class="kpi-grid">
@@ -1932,29 +1978,49 @@ async function loadEvaluatorPanel() {
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
-      <div class="rep-foot">
-        <strong>Anexo de Trazabilidad Ética incluido:</strong> Al descargar el Excel grupal se genera automáticamente una hoja de auditoría ética (versión de consentimiento 1.3, fecha UTC, total recibidos, válidos y excluidos con motivo exacto, cero PII) lista para anexar en tesis o reportes IRB/CEISH.
+      <div class="rep-foot" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+        <span><strong>Anexo de Trazabilidad Ética incluido:</strong> Al descargar el Excel grupal se genera automáticamente una hoja de auditoría ética (versión de consentimiento 1.3, fecha UTC, total recibidos, válidos y excluidos con motivo exacto, cero PII) lista para anexar en tesis o reportes IRB/CEISH.</span>
+        <button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="deleteStudy()">Eliminar estudio</button>
       </div>
     `;
   } catch (e) {
-    el.innerHTML = `<p style="color:#991b1b;">${e.message || "Error al cargar el panel."}</p><a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
+    el.innerHTML = `<p style="color:#991b1b;">${esc(e.message || "Error al cargar el panel.")}</p><a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
   }
 }
 
-async function toggleStudyOpen(nextOpen) {
+async function updateStudyField(payload) {
   try {
     await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
-      body: JSON.stringify({ is_open: nextOpen })
+      body: JSON.stringify(payload)
     });
     loadEvaluatorPanel();
   } catch (e) {}
 }
 
-async function downloadGroupExcel(btn) {
-  const orig = btn.textContent;
-  btn.disabled = true; btn.textContent = "Generando Excel...";
+async function deleteStudy() {
+  if (!confirm(`¿Seguro que deseas eliminar el estudio ${PANEL_CODE} y todas sus respuestas del panel? Esta acción no se puede deshacer.`)) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}`, {
+      method: "DELETE",
+      headers: { "Authorization": `Bearer ${PANEL_KEY}` }
+    });
+    if (res.ok) {
+      try {
+        sessionStorage.removeItem(`bfes_key_${PANEL_CODE}`);
+        const saved = JSON.parse(localStorage.getItem(K_LAST_STUDY) || "null");
+        if (saved && saved.code === PANEL_CODE) localStorage.removeItem(K_LAST_STUDY);
+      } catch(e) {}
+      alert(`Estudio ${PANEL_CODE} eliminado correctamente.`);
+      window.location.href = "./";
+    }
+  } catch (e) {}
+}
+
+async function downloadGroupExcel(btn, shareMode) {
+  const orig = btn.innerHTML;
+  btn.disabled = true; if (!shareMode) btn.textContent = "Generando Excel...";
   try {
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
@@ -2062,15 +2128,28 @@ async function downloadGroupExcel(btn) {
     });
 
     const buf = await wb.xlsx.writeBuffer();
-    const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const fname = `BF-ES_Grupo_${data.study.code}.xlsx`;
+    const mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const blob = new Blob([buf], { type: mime });
+    if (shareMode && navigator.canShare) {
+      try {
+        const file = new File([blob], fname, { type: mime });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: `Base grupal BF-ES · ${data.study.code}` });
+          return;
+        }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `BF-ES_Grupo_${data.study.code}.xlsx`;
+    a.href = url;
+    a.download = fname;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   } catch (e) {
     alert(e.message || "Error al exportar el Excel grupal.");
   } finally {
-    btn.disabled = false; btn.textContent = orig;
+    btn.disabled = false; btn.innerHTML = orig;
   }
 }
 

@@ -254,8 +254,10 @@
   <div class="modal-box">
     <div class="modal-top">
       <p id="pvTitle" class="modal-title">Vista previa</p>
-      <div style="display:flex;gap:0.45rem;">
-        <button id="pvShareBtn" class="btn btn-ghost btn-sm" style="display:none;" onclick="shareCurrentPreview(this)">Compartir / Drive</button>
+      <div style="display:flex;gap:0.45rem;align-items:center;">
+        <button id="pvShareBtn" class="btn btn-ghost btn-sm" style="display:none;padding:0 0.6rem;" title="Compartir o guardar en Google Drive / WhatsApp" aria-label="Compartir archivo" onclick="shareCurrentPreview(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         <button id="pvDlBtn" class="btn btn-sm" onclick="downloadCurrentPreview(this)">Descargar</button>
         <button class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
       </div>
@@ -372,6 +374,7 @@ function downloadCurrentPreview(btn) {
   if (currentRelPath) directDownload(currentRelPath, btn);
 }
 
+let pvModalHistoryPushed = false;
 function openModal(title, relPath) {
   currentRelPath = relPath;
   document.getElementById("pvTitle").textContent = title;
@@ -381,14 +384,31 @@ function openModal(title, relPath) {
   document.getElementById("pvContent").innerHTML = '<div class="pv-status">Cargando documento...</div>';
   document.getElementById("pvModal").classList.add("open");
   document.body.style.overflow = "hidden";
+  if (!pvModalHistoryPushed) {
+    try { history.pushState({ pvModal: true }, ""); pvModalHistoryPushed = true; } catch(e) {}
+  }
 }
 
-function closePreview() {
-  document.getElementById("pvModal").classList.remove("open");
+function closePreview(fromPopState) {
+  const modal = document.getElementById("pvModal");
+  if (!modal.classList.contains("open")) return;
+  modal.classList.remove("open");
   document.body.style.overflow = "";
   pdfDoc = null;
   currentWorkbook = null;
+  if (!fromPopState && pvModalHistoryPushed) {
+    pvModalHistoryPushed = false;
+    try { history.back(); } catch(e) {}
+  } else {
+    pvModalHistoryPushed = false;
+  }
 }
+
+window.addEventListener("popstate", () => {
+  if (document.getElementById("pvModal").classList.contains("open")) {
+    closePreview(true);
+  }
+});
 
 async function previewPDF(title, relPath) {
   openModal(title, relPath);
