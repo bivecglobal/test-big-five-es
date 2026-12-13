@@ -219,7 +219,9 @@
     .circle-btn.sz-lg { width: 60px; height: 60px; }
     .circle-btn.sz-md { width: 52px; height: 52px; }
     .circle-btn.sz-sm { width: 46px; height: 46px; }
-    .circle-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+    @media (hover: hover) and (pointer: fine) {
+      .circle-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+    }
     .circle-btn:focus-visible { box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.22); border-color: var(--accent); }
     .circle-btn.selected { background: var(--accent); border-color: var(--accent); color: #ffffff; transform: scale(1.04); }
 
