@@ -818,6 +818,7 @@ let answers = new Array(120).fill(null);
 let itemRts = new Array(120).fill(null);
 let elapsedSec = 0, startTs = null, qShownAt = null, idx = 0, advanceTimer = null, isAdvancing = false;
 let lastReportData = null;
+let viewingFromPanel = false;
 let submittedSignature = null;
 let lastCreatedStudy = null;
 let submissionId = "";
@@ -1278,6 +1279,7 @@ function renderReport(useStd) {
 
   let html = `
     <div id="syncStatusSlot" class="no-print"></div>
+    ${viewingFromPanel ? `<div class="no-print" style="margin-bottom:0.85rem;"><button class="btn btn-ghost btn-sm" onclick="viewingFromPanel=false;show('view-panel');window.scrollTo({top:0});">← Volver al Panel del Evaluador</button></div>` : ""}
     <div class="rep-banner">
       <div>
         <h1>INFORME PSICOMÉTRICO Y HOJA DE PERFIL — TEST BIG FIVE (BF-ES · IPIP-NEO-120)</h1>
@@ -1943,7 +1945,7 @@ async function loadEvaluatorPanel() {
           <tr>
             <td>
               <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                <button class="btn btn-sm" style="height:28px;min-height:28px;padding:0 0.55rem;font-size:0.74rem;" title="Ver o descargar informe clínico PDF de 3 páginas" onclick="downloadParticipantPDF(${r.id}, this)">PDF</button>
+                <button class="btn btn-sm" style="height:28px;min-height:28px;padding:0 0.55rem;font-size:0.74rem;" title="Abrir informe clínico individual editable (firma, membrete, PDF y Excel)" onclick="openParticipantReport(${r.id}, this)">Informe</button>
                 <strong>${esc(r.participant_code || "Anónimo")}</strong>
               </div>
             </td>
@@ -1969,17 +1971,28 @@ async function loadEvaluatorPanel() {
           <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Visibilidad: <strong>${st.show_results ? "Resultados visibles" : "Ocultar resultados (solo evaluador)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
         </div>
         <div class="btn-row">
-          ${k.total_n === 1 && firstProtoId ? `<button class="btn btn-sm" onclick="downloadParticipantPDF(${firstProtoId}, this)">Ver PDF del evaluado</button>` : ""}
-          ${k.total_n >= 1 ? `<button class="btn ${k.total_n > 1 ? '' : 'btn-ghost'} btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
-          <button class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(this, false)">Excel Grupal (.xlsx)</button>
-          <button class="btn btn-ghost btn-sm btn-icon" style="padding:0 0.65rem;" title="Compartir Excel grupal (WhatsApp, Google Drive, correo)" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(this, true)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          </button>
+          ${k.total_n === 1 && firstProtoId
+            ? `<button class="btn btn-sm" onclick="openParticipantReport(${firstProtoId}, this)">Abrir Informe Clínico</button>
+               <button class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(this, false)">Excel (.xlsx)</button>`
+            : `${k.total_n >= 2 ? `<button class="btn btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
+               <button class="btn ${k.total_n >= 2 ? 'btn-ghost' : ''} btn-sm" onclick="downloadGroupExcel(this, false)">Excel Grupal (.xlsx)</button>
+               <button class="btn btn-ghost btn-sm btn-icon" style="padding:0 0.65rem;" title="Compartir Excel grupal (WhatsApp, Google Drive, correo)" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(this, true)">
+                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+               </button>`
+          }
           <button class="btn btn-ghost btn-sm" onclick="loadEvaluatorPanel()">Actualizar</button>
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar" : "Reanudar"}</button>
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Ocultar resultados" : "Mostrar resultados"}</button>
         </div>
       </div>
+
+      <details class="quick-edit" style="margin-bottom:1.1rem;">
+        <summary>Ajustes del enlace, visibilidad y recolección</summary>
+        <div class="btn-row" style="margin-top:0.75rem;">
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar recolección" : "Reanudar recolección"}</button>
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Cambiar a: Ocultar resultados" : "Cambiar a: Mostrar resultados"}</button>
+          ${k.total_n === 1 ? `<button class="btn btn-ghost btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
+          <button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="deleteStudy()">Eliminar estudio</button>
+        </div>
+      </details>
 
       <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.85rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;line-height:1.5;">
         <div style="margin-bottom:0.55rem;"><strong>Enlace general para grupo:</strong> <code id="panelPartUrl" style="word-break:break-all;">${partUrl}</code>
@@ -2013,9 +2026,8 @@ async function loadEvaluatorPanel() {
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
-      <div class="rep-foot" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-        <span><strong>Anexo de Trazabilidad Ética incluido:</strong> Al descargar el Excel grupal se genera automáticamente una hoja de auditoría ética (versión de consentimiento 1.3, fecha UTC, total recibidos, válidos y excluidos con motivo exacto, cero PII) lista para anexar en tesis o reportes IRB/CEISH.</span>
-        <button class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;" onclick="deleteStudy()">Eliminar estudio</button>
+      <div class="rep-foot">
+        <strong>Anexo de Trazabilidad Ética incluido:</strong> Tanto el PDF Grupal como el Excel grupal incluyen la constancia verificable de consentimiento informado (versión 1.3, 100 % aceptado, cero PII) lista para anexar en tesis, colegios o auditorías.
       </div>
     `;
   } catch (e) {
@@ -2182,21 +2194,38 @@ async function downloadGroupPDF(btn) {
       body: Object.entries(ageBands).map(([lbl, n]) => [lbl, String(n), `${((n/pool.length)*100).toFixed(1)} %`])
     });
 
-    y = Math.max(doc.lastAutoTable.finalY, y + 48) + 12;
+    y = Math.max(doc.lastAutoTable.finalY, y + 48) + 10;
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
-    doc.text("III. RESUMEN METODOLÓGICO (CONSORT / APA JARS) Y ALCANCE", 14, y);
+    doc.text("III. SÍNTESIS INTERPRETATIVA GRUPAL Y TRAZABILIDAD ÉTICA", 14, y);
     y += 5;
-    const summaryText = `Se recolectaron N = ${rows.length} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta, se marcaron n = ${flagRows} protocolos (${((flagRows/rows.length)*100).toFixed(1)} %) para revisión, conformando una muestra válida de n = ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %).`;
-    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(...INK);
-    const wrapped = doc.splitTextToSize(summaryText, 180);
-    doc.text(wrapped, 14, y);
-    y += wrapped.length * 4.8 + 7;
+    const sortedDom = [...domStats].sort((a, b) => b.mean - a.mean);
+    const topD = sortedDom[0], lowD = sortedDom[sortedDom.length - 1];
+    const maxSdD = [...domStats].sort((a, b) => b.sd - a.sd)[0];
+    const interpGrp = `Lectura descriptiva del grupo: La tendencia central más alta se observa en ${topD.name} (Media T = ${topD.mean.toFixed(1)}, ${topD.pHi} % en rango alto) y la más baja en ${lowD.name} (Media T = ${lowD.mean.toFixed(1)}, ${lowD.pLo} % en rango bajo). La mayor heterogeneidad entre integrantes aparece en ${maxSdD.name} (DE = ${maxSdD.sd.toFixed(1)}), reflejando diversidad de estilos dentro del grupo.`;
+    const summaryText = `Control de calidad (CONSORT / APA JARS): Se recolectaron N = ${rows.length} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta, se marcaron n = ${flagRows} protocolos (${((flagRows/rows.length)*100).toFixed(1)} %) para revisión, conformando una muestra válida de n = ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %).`;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...INK);
+    const w1 = doc.splitTextToSize(interpGrp, 180);
+    doc.text(w1, 14, y);
+    y += w1.length * 4.5 + 4;
+    const w2 = doc.splitTextToSize(summaryText, 180);
+    doc.text(w2, 14, y);
+    y += w2.length * 4.5 + 6;
+
+    // Constancia / Sello verificable de Consentimiento Informado (100 % aceptado, cero PII)
+    doc.setFillColor(236, 253, 245); doc.setDrawColor(187, 247, 208); doc.setLineWidth(0.45);
+    doc.roundedRect(14, y, 182, 24, 1.8, 1.8, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(22, 101, 52);
+    doc.text("CONSTANCIA VERIFICABLE DE CONSENTIMIENTO INFORMADO Y TRAZABILIDAD ÉTICA", 18, y + 6.5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...INK);
+    const sealTxt = doc.splitTextToSize(`Se certifica que el 100 % de los ${rows.length} participantes registrados en el estudio ${data.study.code} (${headerOrg}) aceptaron voluntariamente el Consentimiento Informado electrónico (v1.3 · Declaración de Helsinki · Pautas CIOMS / OMS) previo al inicio de la prueba, bajo principio de anonimización por diseño (cero nombres, cédulas ni correos almacenados). Exportación UTC: ${new Date().toISOString().slice(0,16).replace("T"," ")}.`, 174);
+    doc.text(sealTxt, 18, y + 11.8);
+    y += 29;
 
     doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
-    doc.roundedRect(14, y, 182, 18, 1.5, 1.5, "FD");
-    doc.setFontSize(8); doc.setTextColor(...MUTED);
-    const disc = doc.splitTextToSize("Alcance del informe grupal (AERA / APA / NCME e ITC · Declaración de Helsinki): Este documento presenta estadísticas descriptivas agregadas del grupo para apoyo académico, educativo, organizacional o comunitario. No sustituye la evaluación psicológica individual ni constituye diagnóstico clínico.", 174);
-    doc.text(disc, 18, y + 6);
+    doc.roundedRect(14, y, 182, 16, 1.5, 1.5, "FD");
+    doc.setFontSize(7.8); doc.setTextColor(...MUTED);
+    const disc = doc.splitTextToSize("Alcance del informe grupal (AERA / APA / NCME e ITC): Este documento presenta estadísticas descriptivas agregadas del grupo para apoyo académico, educativo, organizacional o comunitario. No sustituye la evaluación psicológica individual ni constituye diagnóstico clínico.", 174);
+    doc.text(disc, 18, y + 5.5);
 
     const totalPages = doc.internal.getNumberOfPages();
     for (let p = 1; p <= totalPages; p++) {
@@ -2218,9 +2247,9 @@ async function downloadGroupPDF(btn) {
   }
 }
 
-async function downloadParticipantPDF(protoId, btn) {
+async function openParticipantReport(protoId, btn) {
   const orig = btn.textContent;
-  btn.disabled = true; btn.textContent = "...";
+  btn.disabled = true; btn.textContent = "Cargando...";
   try {
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/protocols/${protoId}`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
@@ -2228,27 +2257,22 @@ async function downloadParticipantPDF(protoId, btn) {
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo cargar el protocolo.");
     const p = data.protocol, st = data.study;
-    const nums = p.responses_120.split("").map(Number);
-    const prevSec = elapsedSec;
+    // Cargar protocolo en el motor individual editable (permite editar evaluado, evaluador, consultorio, baremo y firma!)
+    answers = p.responses_120.split("").map(Number);
     elapsedSec = p.duration_sec || 0;
+    submittedSignature = `${p.responses_120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
     const normKey = p.sex_code === "M" ? "varones" : (p.sex_code === "F" ? "mujeres" : "general");
-    const scored = score(nums, normKey);
-    elapsedSec = prevSec;
-    const dur = p.duration_sec ? `${Math.floor(p.duration_sec/60)}m ${p.duration_sec%60}s` : "No registrada";
-    const fecha = new Date(p.created_at * 1000).toLocaleDateString("es-EC");
     const scopeMap = { tesis:"Académico / Investigación", clinica:"Clínico / Evaluación Psicológica", org:"Organizacional / Desarrollo", docencia:"Docencia / Práctica" };
-    lastReportData = {
-      res: scored, normKey,
-      label: p.participant_code || `P-${p.id}`,
-      evaluator: st.institution || "Evaluador responsable",
-      clinic: st.institution || "",
-      includeSig: true,
-      scope: scopeMap[st.purpose] || "Evaluación grupal / remota",
-      fecha, dur
-    };
-    downloadPDF(true);
+    document.getElementById("fName").value = p.participant_code || `P-${p.id}`;
+    document.getElementById("fEvaluator").value = "";
+    document.getElementById("fClinic").value = st.institution || "";
+    document.getElementById("fNorm").value = normKey;
+    document.getElementById("fScope").value = scopeMap[st.purpose] || "Clínico / Evaluación Psicológica";
+    document.getElementById("fIncludeSig").checked = true;
+    viewingFromPanel = true;
+    renderReport(false);
   } catch (e) {
-    alert(e.message || "Error al generar el PDF del participante.");
+    alert(e.message || "Error al abrir el informe individual.");
   } finally {
     btn.disabled = false; btn.textContent = orig;
   }
