@@ -384,64 +384,77 @@
 
     <div class="btn-row">
       <button id="btnStart" class="btn" onclick="startQuiz()">Aplicar para mí</button>
-      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleGroupPanel()">Enviar a un paciente o grupo</button>
+      <button id="btnOneToggle" class="btn btn-ghost" onclick="toggleModePanel('one')">Evaluar a 1 persona</button>
+      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleModePanel('group')">Aplicar a un grupo / tesis</button>
       <button id="btnReset" class="btn btn-ghost" style="display:none;" onclick="resetQuiz()">Empezar de nuevo</button>
     </div>
 
-    <div id="groupPanel" class="group-panel">
-      <label for="groupCodeInput">1. Nombre o código de tu evaluación, consulta o estudio:</label>
+    <!-- PANEL ULTRALIGERO: 1 PERSONA (PACIENTE / CANDIDATO · 5 SEGUNDOS) -->
+    <div id="onePanel" class="group-panel">
+      <label for="oneAliasInput">Código o iniciales de la persona (ej. PAC-01 o Cand-Ventas-2):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
-        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Consulta-Abril o Tesis-UCE-2026">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Consultorio, institución o universidad (opcional)">
+        <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. PAC-01 (no escribas nombre completo)">
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu consultorio o empresa (opcional, membrete PDF)">
+      </div>
+      <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
+        La persona solo verá confirmación de envío (sin puntajes). Tú recibirás su <strong>Informe Clínico PDF editable de 3 páginas</strong> en tu panel privado.
+      </div>
+      <div class="btn-row">
+        <button id="btnCreateOne" class="btn btn-sm" onclick="createQuickSingle()">Generar enlace para esta persona</button>
+      </div>
+      <div id="oneErr" style="color:#991b1b;font-size:0.82rem;margin-top:0.5rem;"></div>
+    </div>
+
+    <!-- PANEL GRUPO / TESIS -->
+    <div id="groupPanel" class="group-panel">
+      <label for="groupCodeInput">1. Nombre o código de tu grupo, curso o tesis:</label>
+      <div class="group-row" style="margin-bottom:0.65rem;">
+        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Tesis-UCE-2026 o Vacante-Comercial">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Universidad, colegio o empresa (opcional)">
       </div>
       <div style="margin-bottom:0.75rem;">
-        <label>2. Ámbito / propósito de aplicación:</label>
+        <label>2. Ámbito de aplicación:</label>
         <div id="purposePills" class="pill-group">
           <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPurpose(this)">Tesis / Investigación</button>
-          <button type="button" class="pill-btn" data-val="clinica" onclick="pickPurpose(this)">Clínica / Consultorio</button>
           <button type="button" class="pill-btn" data-val="org" onclick="pickPurpose(this)">RR.HH. / Selección</button>
-          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPurpose(this)">Educativo / Docencia</button>
+          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPurpose(this)">Educativo / Colegio</button>
+          <button type="button" class="pill-btn" data-val="clinica" onclick="pickPurpose(this)">Clínica grupal</button>
           <button type="button" class="pill-btn" data-val="otro" onclick="pickPurpose(this)">Otro</button>
         </div>
-        <input id="purposeOtherInput" type="text" maxlength="80" placeholder="Especifica el propósito (ej. Peritaje, coaching, taller)" style="display:none;margin-top:0.5rem;width:100%;height:38px;padding:0 0.75rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.86rem;font-family:inherit;">
-        <div style="font-size:0.75rem;color:#166534;margin-top:0.32rem;">✓ Apto para tesis (DSpace), consulta clínica y grupos · Incluye PDF individual, PDF grupal, Excel SPSS y DOI citable.</div>
+        <input id="purposeOtherInput" type="text" maxlength="80" placeholder="Especifica el ámbito (ej. Coaching, taller, peritaje)" style="display:none;margin-top:0.5rem;width:100%;height:38px;padding:0 0.75rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.86rem;font-family:inherit;">
+        <div style="font-size:0.75rem;color:#166534;margin-top:0.32rem;">✓ Apto para tesis y repositorios DSpace · Incluye PDF Resumen Grupal, Excel SPSS y constancia ética.</div>
       </div>
-      <div style="margin-bottom:0.85rem;">
-        <label>3. ¿Qué verá la persona al terminar?</label>
-        <div id="showResPills" class="pill-group">
-          <button type="button" class="pill-btn active" data-val="0" onclick="pickVisibility(this)">Ocultar resultados (solo el evaluador los recibe)</button>
-          <button type="button" class="pill-btn" data-val="1" onclick="pickVisibility(this)">Mostrar resultados al participante</button>
-        </div>
-        <div id="visPreviewBox" style="font-size:0.76rem;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:6px;padding:0.45rem 0.65rem;margin-top:0.45rem;">
-          <strong>Lo que verá al terminar:</strong> ✓ Evaluación completada. Tus respuestas fueron enviadas a tu evaluador (sin mostrar puntajes).
-        </div>
-      </div>
+      <label class="chk-inline" style="margin:0 0 0.85rem;font-size:0.82rem;font-weight:400;">
+        <input type="checkbox" id="chkGroupShowRes">
+        Permitir que cada participante vea sus resultados al terminar (opcional, útil en tesis con voluntarios)
+      </label>
       <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
-        <button id="btnCreateStudy" class="btn btn-sm" onclick="createRealStudy()">Crear estudio y generar enlaces</button>
+        <button id="btnCreateStudy" class="btn btn-sm" onclick="createRealStudy()">Crear estudio grupal y generar enlaces</button>
       </div>
       <div id="groupErr" style="color:#991b1b;font-size:0.82rem;margin-top:0.5rem;"></div>
-      <div id="shareOut" class="share-out">
-        <div class="share-box">
-          <strong>1. Enlace público para participantes</strong> (compártelo por WhatsApp o correo):
-          <div id="shareUrlText" class="share-url"></div>
-          <div class="btn-row">
-            <button class="btn btn-ghost btn-sm" onclick="copyTextValue('shareUrlText', this)">Copiar enlace</button>
-            <a id="waPartLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-          </div>
+    </div>
+
+    <div id="shareOut" class="share-out">
+      <div class="share-box">
+        <strong>1. Enlace para enviar por WhatsApp o correo:</strong>
+        <div id="shareUrlText" class="share-url"></div>
+        <div class="btn-row">
+          <a id="waPartLink" class="btn btn-sm" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button class="btn btn-ghost btn-sm" onclick="copyTextValue('shareUrlText', this)">Copiar enlace</button>
         </div>
-        <div class="share-box">
-          <strong>2. Tu enlace privado de resultados (guárdalo — no se vuelve a mostrar):</strong>
-          <div id="panelUrlText" class="share-url"></div>
-          <div class="btn-row">
-            <a id="openPanelLink" class="btn btn-sm" href="#">Abrir panel ahora</a>
-            <button class="btn btn-ghost btn-sm" onclick="copyTextValue('panelUrlText', this)">Copiar enlace privado</button>
-            <button class="btn btn-ghost btn-sm" onclick="downloadKeyTxt()">Guardar llave (.txt)</button>
-            <a id="waKeyLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Enviarme por WhatsApp</a>
-          </div>
-          <div style="margin-top:0.65rem;">
-            <button type="button" class="link-btn" style="font-size:0.78rem;text-decoration:underline;" onclick="clearSavedStudy()">Ocultar y crear otro estudio</button>
-          </div>
+      </div>
+      <div class="share-box">
+        <strong>2. Tu panel privado de resultados (guárdalo — no se vuelve a mostrar):</strong>
+        <div id="panelUrlText" class="share-url"></div>
+        <div class="btn-row">
+          <a id="openPanelLink" class="btn btn-sm" href="#">Abrir panel ahora</a>
+          <button class="btn btn-ghost btn-sm" onclick="copyTextValue('panelUrlText', this)">Copiar enlace privado</button>
+          <button class="btn btn-ghost btn-sm" onclick="downloadKeyTxt()">Guardar llave (.txt)</button>
+          <a id="waKeyLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Enviarme por WhatsApp</a>
+        </div>
+        <div style="margin-top:0.65rem;">
+          <button type="button" class="link-btn" style="font-size:0.78rem;text-decoration:underline;" onclick="clearSavedStudy()">Ocultar y crear otra evaluación</button>
         </div>
       </div>
     </div>
@@ -762,6 +775,8 @@ if (STUDY_CODE) {
   const b = document.getElementById("studyBadge");
   b.textContent = `Estudio: ${STUDY_CODE}`;
   b.style.display = "inline-block";
+  const oneBtn = document.getElementById("btnOneToggle");
+  if (oneBtn) oneBtn.style.display = "none";
   const grpBtn = document.getElementById("btnGroupToggle");
   if (grpBtn) grpBtn.style.display = "none";
   const sFoot = document.getElementById("startFoot");
@@ -930,13 +945,61 @@ if (!STUDY_CODE && !PANEL_CODE) {
   } catch(e) {}
 }
 
+function toggleModePanel(mode) {
+  const one = document.getElementById("onePanel");
+  const grp = document.getElementById("groupPanel");
+  if (mode === "one") {
+    grp.classList.remove("open");
+    one.classList.toggle("open");
+  } else {
+    one.classList.remove("open");
+    grp.classList.toggle("open");
+  }
+}
+
+async function createQuickSingle() {
+  if (isCreatingStudy) return;
+  const alias = document.getElementById("oneAliasInput").value.trim().replace(/[^a-zA-Z0-9\-_. ]/g, "").slice(0, 24);
+  const clinic = document.getElementById("oneClinicInput").value.trim();
+  const hp = document.getElementById("hpField").value;
+  const errEl = document.getElementById("oneErr");
+  const btn = document.getElementById("btnCreateOne");
+  errEl.textContent = "";
+  if (alias.length < 2) { errEl.textContent = "Escribe un código o iniciales (ej. PAC-01)."; return; }
+
+  isCreatingStudy = true;
+  btn.disabled = true; btn.textContent = "Generando enlace...";
+  try {
+    const codeSeed = `IND-${alias.replace(/\s+/g, "-")}`;
+    const res = await fetch(`${API_BASE}/api/studies`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: codeSeed, title: `Evaluación ${alias}`, institution: clinic, purpose: "clinica", show_results: false, website_url: hp })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar el enlace.");
+
+    const base = window.location.origin + window.location.pathname;
+    const partUrl = `${base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(alias)}`;
+    const panelUrl = `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
+    const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
+    try { localStorage.setItem(K_LAST_STUDY, JSON.stringify(studyObj)); } catch(e) {}
+    renderCreatedStudy(studyObj);
+  } catch (e) {
+    errEl.textContent = e.message || "Error de conexión. Intenta nuevamente.";
+  } finally {
+    isCreatingStudy = false;
+    btn.disabled = false; btn.textContent = "Generar enlace para esta persona";
+  }
+}
+
 let isCreatingStudy = false;
 async function createRealStudy() {
   if (isCreatingStudy) return;
   const raw = document.getElementById("groupCodeInput").value.trim();
   const inst = document.getElementById("groupInstInput").value.trim();
   const purpose = getPillVal("purposePills", "tesis");
-  const show_results = getPillVal("showResPills", "0") === "1";
+  const show_results = Boolean(document.getElementById("chkGroupShowRes")?.checked);
   const hp = document.getElementById("hpField").value;
   const errEl = document.getElementById("groupErr");
   const btn = document.getElementById("btnCreateStudy");
@@ -949,7 +1012,7 @@ async function createRealStudy() {
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose, show_results, website_url: hp })
+      body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose: purpose === "otro" ? "tesis" : purpose, show_results, website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo crear el estudio.");
@@ -964,7 +1027,7 @@ async function createRealStudy() {
     errEl.textContent = e.message || "Error de conexión al crear el estudio. Intenta nuevamente.";
   } finally {
     isCreatingStudy = false;
-    btn.disabled = false; btn.textContent = "Crear estudio y generar enlaces";
+    btn.disabled = false; btn.textContent = "Crear estudio grupal y generar enlaces";
   }
 }
 
