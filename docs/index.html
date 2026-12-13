@@ -132,6 +132,11 @@
     .receipt-code { font-family:ui-monospace,Menlo,monospace; font-size:1.35rem; font-weight:700; color:var(--accent); background:var(--subtle); padding:0.5rem 0.85rem; border-radius:6px; display:inline-block; margin:0.5rem 0 0.85rem; letter-spacing:0.04em; }
     .consort-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:0.9rem 1rem; margin:1.1rem 0 1.4rem; font-size:0.83rem; line-height:1.5; }
     .swipe-hint { display:none; font-size:0.75rem; color:#8c97a8; }
+    .demo-grid { display:grid; grid-template-columns:115px 1fr; gap:0.85rem; align-items:start; margin-bottom:1.15rem; }
+    @media (max-width: 560px) {
+      .demo-grid { grid-template-columns:1fr; gap:0.9rem; }
+      .demo-grid #fAge { max-width:145px; }
+    }
     @media (max-width: 600px) { .swipe-hint { display:inline; } }
 
     .start-foot { margin-top: 1.65rem; font-size: 0.83rem; color: var(--muted); }
@@ -180,7 +185,9 @@
       font-size: clamp(1.35rem, 3.4vw, 1.82rem);
       font-weight: 500; letter-spacing: -0.02em; line-height: 1.3;
       margin: 0 0 2.1rem; min-height: 3.4rem;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
+    .q-text.fading { opacity: 0; transform: translateY(-4px); }
 
     .scale-hint {
       text-align: center;
@@ -192,10 +199,12 @@
     }
     .scale-row {
       display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 0.5rem; max-width: 480px; margin: 0 auto 2.1rem;
+      gap: 0.45rem; max-width: 480px; margin: 0 auto 2.1rem;
+      transition: opacity 0.16s ease;
     }
+    .scale-row.cooling { pointer-events: none; opacity: 0.68; }
     .scale-opt { display:flex; flex-direction:column; align-items:center; gap:0.42rem; flex:1; }
-    .scale-lbl { font-size:0.72rem; color:var(--muted); text-align:center; line-height:1.15; user-select:none; }
+    .scale-lbl { font-size:0.69rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.15; user-select:none; }
     .circle-btn {
       border-radius: 50%;
       border: 2px solid #c3cddb;
@@ -393,10 +402,10 @@
       <div style="margin-bottom:0.85rem;">
         <label>3. ¿Qué verá el participante al finalizar?</label>
         <div id="showResPills" class="pill-group">
-          <button type="button" class="pill-btn active" data-val="0" onclick="pickPill('showResPills', this)">Solo confirmación (Modo ciego)</button>
-          <button type="button" class="pill-btn" data-val="1" onclick="pickPill('showResPills', this)">Mostrar perfil orientativo</button>
+          <button type="button" class="pill-btn active" data-val="0" onclick="pickPill('showResPills', this)">Solo comprobante (sin puntajes)</button>
+          <button type="button" class="pill-btn" data-val="1" onclick="pickPill('showResPills', this)">Mostrar resultados al terminar</button>
         </div>
-        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">Modo ciego es ideal para clínica, selección y diseños ciegos (entrega comprobante sin puntajes). Perfil orientativo aumenta la finalización en tesis con voluntarios.</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">"Solo comprobante" es ideal para consulta clínica, selección o tesis donde solo tú debes ver los puntajes. "Mostrar resultados" motiva a voluntarios a completar el test.</div>
       </div>
       <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
@@ -421,6 +430,9 @@
             <button class="btn btn-ghost btn-sm" onclick="downloadKeyTxt()">Guardar llave (.txt)</button>
             <a id="waKeyLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Enviarme por WhatsApp</a>
           </div>
+          <div style="margin-top:0.65rem;">
+            <button type="button" class="link-btn" style="font-size:0.78rem;text-decoration:underline;" onclick="clearSavedStudy()">Ocultar y crear otro estudio</button>
+          </div>
         </div>
       </div>
     </div>
@@ -439,13 +451,13 @@
     <div id="qCounter" class="q-counter">Pregunta 1 de 120</div>
     <div id="qText" class="q-text">Me preocupo por las cosas.</div>
 
-    <div id="scaleHint" class="scale-hint">Selecciona del 1 al 5</div>
-    <div class="scale-row" role="radiogroup" aria-label="Nivel de coincidencia del 1 al 5" onmouseleave="resetHint()">
-      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="1" onmouseenter="showHint(1)" onclick="answer(1)" aria-label="1 - No me describe nada">1</button><span class="scale-lbl">Nada</span></div>
-      <div class="scale-opt"><button class="circle-btn sz-md" data-v="2" onmouseenter="showHint(2)" onclick="answer(2)" aria-label="2 - Me describe poco">2</button><span class="scale-lbl">Poco</span></div>
+    <div id="scaleHint" class="scale-hint">¿Qué tanto te describe?</div>
+    <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="¿Qué tanto te describe? Del 1 al 5" onmouseleave="resetHint()">
+      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="1" onmouseenter="showHint(1)" onclick="answer(1)" aria-label="1 - Para nada">1</button><span class="scale-lbl">Para nada</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-md" data-v="2" onmouseenter="showHint(2)" onclick="answer(2)" aria-label="2 - Muy poco">2</button><span class="scale-lbl">Muy poco</span></div>
       <div class="scale-opt"><button class="circle-btn sz-sm" data-v="3" onmouseenter="showHint(3)" onclick="answer(3)" aria-label="3 - Neutral">3</button><span class="scale-lbl">Neutral</span></div>
-      <div class="scale-opt"><button class="circle-btn sz-md" data-v="4" onmouseenter="showHint(4)" onclick="answer(4)" aria-label="4 - Me describe bastante">4</button><span class="scale-lbl">Bastante</span></div>
-      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="5" onmouseenter="showHint(5)" onclick="answer(5)" aria-label="5 - Me describe totalmente">5</button><span class="scale-lbl">Total</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-md" data-v="4" onmouseenter="showHint(4)" onclick="answer(4)" aria-label="4 - Bastante">4</button><span class="scale-lbl">Bastante</span></div>
+      <div class="scale-opt"><button class="circle-btn sz-lg" data-v="5" onmouseenter="showHint(5)" onclick="answer(5)" aria-label="5 - Totalmente">5</button><span class="scale-lbl">Totalmente</span></div>
     </div>
 
     <div class="q-nav">
@@ -461,7 +473,7 @@
     <h1 style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">120 de 120 preguntas respondidas</h1>
     <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): tu edad y sexo ayudan a actualizar baremos hispanohablantes con total anonimato.</p>
 
-    <div style="display:grid;grid-template-columns:120px 1fr;gap:0.85rem;align-items:end;margin-bottom:1.15rem;">
+    <div class="demo-grid">
       <div class="field" style="margin:0;">
         <label for="fAge">Edad (opcional)</label>
         <input id="fAge" type="number" inputmode="numeric" min="14" max="99" placeholder="Ej. 24">
@@ -511,16 +523,16 @@
           <option value="Organizacional / Desarrollo">Organizacional / Desarrollo</option>
         </select>
       </div>
-      <label class="chk-inline" style="background:#fff;border-color:var(--line);font-weight:400;font-size:0.82rem;color:var(--muted);">
-        <input type="checkbox" id="fPractice">
-        Solo estoy probando la herramienta (no incluir este intento en baremos)
-      </label>
     </div>
 
     <div class="btn-row">
       <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Generar informe completo</button>
       <button id="btnFinishSkip" class="btn btn-ghost" onclick="finishAssessment(true)">Omitir y ver informe</button>
     </div>
+    <label id="practiceWrap" style="display:inline-flex;align-items:center;gap:0.45rem;margin-top:0.85rem;font-size:0.78rem;color:var(--muted);cursor:pointer;">
+      <input type="checkbox" id="fPractice" style="width:15px;height:15px;accent-color:var(--accent);">
+      Es una prueba rápida (no contar en estadísticas)
+    </label>
   </section>
 
   <!-- 3B. PANTALLA DE AGRADECIMIENTO Y COMPROBANTE (MODO CIEGO DE ESTUDIO) -->
@@ -656,6 +668,34 @@ const DOMAINS = [
     ]}
 ];
 
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function copySafe(txt, btn, okLabel = "Copiado") {
+  const done = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = okLabel;
+    setTimeout(() => btn.textContent = old, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+
+function fallbackCopy(txt, cb) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    if (cb) cb();
+  } catch(e) {}
+}
+
 // Detectar navegador interno de WhatsApp / Instagram
 if (/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || "")) {
   const wb = document.getElementById("webviewBar");
@@ -708,6 +748,8 @@ if (STUDY_CODE) {
   if (URL_PID) document.getElementById("invitePidInput").value = URL_PID;
   const owFields = document.getElementById("openWebFields");
   if (owFields) owFields.style.display = "none";
+  const pw = document.getElementById("practiceWrap");
+  if (pw) pw.style.display = "none";
   document.getElementById("btnFinishPrimary").textContent = "Finalizar y enviar respuestas";
   document.getElementById("btnFinishSkip").textContent = "Omitir edad/sexo y finalizar";
   document.getElementById("fScope").value = "Académico / Investigación";
@@ -791,15 +833,18 @@ window.addEventListener("popstate", () => {
   }
 });
 
-// Navegación con gesto táctil en celular (deslizar a la derecha = pregunta anterior)
-let touchStartX = 0, touchStartY = 0;
+// Navegación con gesto táctil en celular (deslizar a la derecha = pregunta anterior, protegido contra multi-touch)
+let touchStartX = 0, touchStartY = 0, touchTracking = false;
 const quizSectionEl = document.getElementById("view-quiz");
 if (quizSectionEl) {
   quizSectionEl.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+    if (e.touches.length === 1) { touchTracking = true; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+    else { touchTracking = false; }
   }, { passive: true });
+  quizSectionEl.addEventListener("touchcancel", () => { touchTracking = false; }, { passive: true });
   quizSectionEl.addEventListener("touchend", e => {
-    if (e.changedTouches.length !== 1) return;
+    if (!touchTracking || e.changedTouches.length !== 1) { touchTracking = false; return; }
+    touchTracking = false;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
     if (dx > 65 && dy < 55 && idx > 0) goBack();
@@ -819,6 +864,33 @@ function show(id) {
 
 function toggleGroupPanel() {
   document.getElementById("groupPanel").classList.toggle("open");
+}
+
+const K_LAST_STUDY = "bfes_last_study_v1";
+function renderCreatedStudy(s) {
+  lastCreatedStudy = s;
+  document.getElementById("shareUrlText").textContent = s.partUrl;
+  document.getElementById("panelUrlText").textContent = s.panelUrl;
+  document.getElementById("openPanelLink").href = s.panelUrl;
+  document.getElementById("waPartLink").href = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar el Test Big Five (BF-ES · ${s.code}): ${s.partUrl}`)}`;
+  document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`LLAVE PRIVADA BIVEC BF-ES (${s.code}) — No compartir:\nPanel: ${s.panelUrl}\nEnlace participantes: ${s.partUrl}`)}`;
+  document.getElementById("shareOut").style.display = "block";
+}
+function clearSavedStudy() {
+  lastCreatedStudy = null;
+  try { localStorage.removeItem(K_LAST_STUDY); } catch(e) {}
+  document.getElementById("shareOut").style.display = "none";
+  document.getElementById("groupCodeInput").value = "";
+  document.getElementById("groupInstInput").value = "";
+}
+if (!STUDY_CODE && !PANEL_CODE) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(K_LAST_STUDY) || "null");
+    if (saved && saved.code && saved.partUrl && saved.panelUrl) {
+      renderCreatedStudy(saved);
+      document.getElementById("groupPanel").classList.add("open");
+    }
+  } catch(e) {}
 }
 
 let isCreatingStudy = false;
@@ -848,14 +920,9 @@ async function createRealStudy() {
     const base = window.location.origin + window.location.pathname;
     const partUrl = `${base}?estudio=${encodeURIComponent(data.code)}`;
     const panelUrl = `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
-    lastCreatedStudy = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
-
-    document.getElementById("shareUrlText").textContent = partUrl;
-    document.getElementById("panelUrlText").textContent = panelUrl;
-    document.getElementById("openPanelLink").href = panelUrl;
-    document.getElementById("waPartLink").href = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar el Test Big Five (BF-ES · ${data.code}): ${partUrl}`)}`;
-    document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`LLAVE PRIVADA BIVEC BF-ES (${data.code}) — No compartir:\nPanel: ${panelUrl}\nEnlace participantes: ${partUrl}`)}`;
-    document.getElementById("shareOut").style.display = "block";
+    const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
+    try { localStorage.setItem(K_LAST_STUDY, JSON.stringify(studyObj)); } catch(e) {}
+    renderCreatedStudy(studyObj);
   } catch (e) {
     errEl.textContent = e.message || "Error de conexión al crear el estudio. Intenta nuevamente.";
   } finally {
@@ -865,12 +932,7 @@ async function createRealStudy() {
 }
 
 function copyTextValue(elId, btn) {
-  const txt = document.getElementById(elId).textContent;
-  navigator.clipboard.writeText(txt).then(() => {
-    const old = btn.textContent;
-    btn.textContent = "Copiado";
-    setTimeout(() => btn.textContent = old, 1600);
-  });
+  copySafe(document.getElementById(elId).textContent, btn, "Copiado");
 }
 
 function downloadKeyTxt() {
@@ -904,7 +966,7 @@ function syncStartUI() {
   const b1 = document.getElementById("btnStart");
   const b2 = document.getElementById("btnReset");
   if (n > 0 && n < 120) { b1.textContent = `Continuar (${n}/120)`; b2.style.display = "inline-flex"; }
-  else if (n === 120) { b1.textContent = "Ver informe"; b2.style.display = "inline-flex"; }
+  else if (n === 120) { b1.textContent = STUDY_CODE ? "Finalizar y enviar" : "Ver informe"; b2.style.display = "inline-flex"; }
   else { b1.textContent = STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"; b2.style.display = "none"; }
   document.getElementById("topBar").style.width = `${Math.round((n / 120) * 100)}%`;
 }
@@ -932,8 +994,19 @@ function startQuiz() {
   renderQuestion();
 }
 
+let cooldownTimer = null;
+function clearQuizTimers() {
+  clearTimeout(advanceTimer);
+  clearTimeout(cooldownTimer);
+  isAdvancing = false;
+  const sr = document.getElementById("scaleRow");
+  if (sr) sr.classList.remove("cooling");
+  const qt = document.getElementById("qText");
+  if (qt) qt.classList.remove("fading");
+}
+
 function pauseQuiz() {
-  clearTimeout(advanceTimer); isAdvancing = false;
+  clearQuizTimers();
   saveClock(); syncStartUI(); show("view-start");
 }
 
@@ -953,7 +1026,7 @@ function resetQuiz() {
 function showHint(v) { document.getElementById("scaleHint").textContent = SCALE_LABELS[v]; }
 function resetHint() {
   const cur = answers[idx];
-  document.getElementById("scaleHint").textContent = cur ? SCALE_LABELS[cur] : "Selecciona del 1 al 5";
+  document.getElementById("scaleHint").textContent = cur ? SCALE_LABELS[cur] : "¿Qué tanto te describe?";
 }
 
 function renderQuestion() {
@@ -978,6 +1051,7 @@ function answer(val) {
   if (isAdvancing) return;
   isAdvancing = true;
   clearTimeout(advanceTimer);
+  clearTimeout(cooldownTimer);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (qShownAt) {
     const rt = Math.max(50, Math.min(60000, Date.now() - qShownAt));
@@ -992,19 +1066,40 @@ function answer(val) {
   const answered = answers.filter(v => v !== null).length;
   document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
 
+  // Anti-inercia en 2 fases (420 ms total): desvanece texto -> cambia ítem -> mantiene círculos enfriando 240 ms
+  const qt = document.getElementById("qText");
+  const sr = document.getElementById("scaleRow");
+  if (sr) sr.classList.add("cooling");
+  if (qt) qt.classList.add("fading");
+
   advanceTimer = setTimeout(() => {
-    isAdvancing = false;
-    if (idx < 119) { idx++; renderQuestion(); }
-    else { saveClock(); show("view-finish"); }
-  }, 160);
+    if (idx < 119) {
+      idx++;
+      renderQuestion();
+      if (qt) qt.classList.remove("fading");
+      cooldownTimer = setTimeout(() => {
+        isAdvancing = false;
+        if (sr) sr.classList.remove("cooling");
+      }, 240);
+    } else {
+      clearQuizTimers();
+      saveClock();
+      show("view-finish");
+    }
+  }, 180);
 }
 
 function goBack() {
-  clearTimeout(advanceTimer); isAdvancing = false;
+  clearQuizTimers();
   if (idx > 0) { idx--; renderQuestion(); }
 }
 
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closePdfPreview();
+    document.getElementById("ethicModal").classList.remove("open");
+    return;
+  }
   if (document.getElementById("view-quiz").style.display !== "block") return;
   if (/^[1-5]$/.test(e.key)) { e.preventDefault(); answer(Number(e.key)); }
   if (e.key === "ArrowLeft" || e.key === "Backspace") { e.preventDefault(); goBack(); }
@@ -1270,15 +1365,20 @@ async function finishAssessment(useStd) {
       <div class="receipt-card">
         <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación completada</div>
         <h1 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${title}</strong>${inst}. El evaluador responsable recibirá el protocolo directamente en su panel.</p>
+        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(STUDY_META.title || STUDY_CODE)}</strong>${STUDY_META.institution ? " · " + esc(STUDY_META.institution) : ""}. El evaluador responsable recibirá el protocolo directamente en su panel.</p>
         <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
-        <div class="receipt-code">${code}</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${STUDY_CODE}</strong> · Participante: <strong>${label.replace(/</g,"&lt;")}</strong> · ${nowTxt}</div>
+        <div class="receipt-code">${esc(code)}</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(label)}</strong> · ${esc(nowTxt)}</div>
         <div class="btn-row">
-          <button class="btn btn-sm" onclick="navigator.clipboard.writeText(${JSON.stringify(copyTxt)});this.textContent='Comprobante copiado';setTimeout(()=>this.textContent='Copiar comprobante',1600);">Copiar comprobante</button>
+          <button id="btnCopyReceipt" class="btn btn-sm">Copiar comprobante</button>
         </div>
       </div>
+      <p style="text-align:center;margin:1.25rem 0 0;font-size:0.76rem;color:var(--muted);">
+        Instrumento psicométrico abierto · <a href="./" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">BIVEC Open Lab (BF-ES)</a>
+      </p>
     `;
+    const copyBtn = document.getElementById("btnCopyReceipt");
+    if (copyBtn) copyBtn.onclick = () => copySafe(copyTxt, copyBtn, "Comprobante copiado");
     try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); } catch(e) {}
     return;
   }
@@ -1794,8 +1894,8 @@ async function loadEvaluatorPanel() {
     el.innerHTML = `
       <div class="rep-banner">
         <div>
-          <h1>Panel del Evaluador — ${st.title.replace(/</g,"&lt;")}</h1>
-          <p class="rep-sub">Código: <strong>${st.code}</strong>${st.institution ? " · " + st.institution.replace(/</g,"&lt;") : ""} · Modo: <strong>${st.show_results ? "Perfil visible" : "Modo ciego (solo comprobante)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
+          <h1>Panel del Evaluador — ${esc(st.title)}</h1>
+          <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Modo: <strong>${st.show_results ? "Resultados visibles" : "Solo comprobante (sin puntajes)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
         </div>
         <div class="btn-row">
           <button class="btn btn-sm" onclick="downloadGroupExcel(this)">Descargar Excel Grupal (.xlsx)</button>

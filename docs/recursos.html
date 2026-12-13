@@ -255,6 +255,7 @@
     <div class="modal-top">
       <p id="pvTitle" class="modal-title">Vista previa</p>
       <div style="display:flex;gap:0.45rem;">
+        <button id="pvShareBtn" class="btn btn-ghost btn-sm" style="display:none;" onclick="shareCurrentPreview(this)">Compartir / Drive</button>
         <button id="pvDlBtn" class="btn btn-sm" onclick="downloadCurrentPreview(this)">Descargar</button>
         <button class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
       </div>
@@ -278,9 +279,72 @@ let pdfDoc = null;
 let pdfPageNum = 1;
 let pdfRendering = false;
 let currentWorkbook = null;
+const previewBlobCache = new Map();
+
+function mimeOf(relPath) {
+  const n = relPath.toLowerCase();
+  if (n.endsWith(".pdf")) return "application/pdf";
+  if (n.endsWith(".xlsx")) return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  if (n.endsWith(".json")) return "application/json";
+  return "text/plain";
+}
 
 function rawUrl(relPath) { return RAW_BASE + relPath; }
 function fileNameOf(relPath) { return relPath.split("/").pop(); }
+
+async function shareCurrentPreview(btn) {
+  if (!currentRelPath) return;
+  const fname = fileNameOf(currentRelPath);
+  const mime = mimeOf(currentRelPath);
+  try {
+    let blob = previewBlobCache.get(currentRelPath);
+    if (!blob) {
+      const res = await fetch(rawUrl(currentRelPath));
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      blob = new Blob([await res.arrayBuffer()], { type: mime });
+      previewBlobCache.set(currentRelPath, blob);
+    }
+    const file = new File([blob], fname, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: document.getElementById("pvTitle").textContent || fname });
+      return;
+    }
+    if (navigator.share) {
+      await navigator.share({ title: fname, url: rawUrl(currentRelPath) });
+      return;
+    }
+    directDownload(currentRelPath, btn);
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    directDownload(currentRelPath, btn);
+  }
+}
+
+if (typeof navigator.share === "function") {
+  const sb = document.getElementById("pvShareBtn");
+  if (sb) sb.style.display = "inline-flex";
+}
+
+// Gesto táctil de libro (deslizar izquierda/derecha para pasar páginas del PDF)
+let pvSwipe = null;
+const pvBodyEl = document.getElementById("pvBody");
+if (pvBodyEl) {
+  pvBodyEl.addEventListener("touchstart", e => {
+    if (pdfDoc && e.touches.length === 1 && pvBodyEl.scrollWidth <= pvBodyEl.clientWidth + 6) {
+      pvSwipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    } else {
+      pvSwipe = null;
+    }
+  }, { passive: true });
+  pvBodyEl.addEventListener("touchcancel", () => { pvSwipe = null; }, { passive: true });
+  pvBodyEl.addEventListener("touchend", e => {
+    if (!pvSwipe || !pdfDoc || e.changedTouches.length !== 1) { pvSwipe = null; return; }
+    const dx = e.changedTouches[0].clientX - pvSwipe.x;
+    const dy = Math.abs(e.changedTouches[0].clientY - pvSwipe.y);
+    pvSwipe = null;
+    if (Math.abs(dx) > 55 && dy < 45) stepPdf(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
 
 async function directDownload(relPath, btn) {
   const orig = btn ? btn.textContent : "";
@@ -332,7 +396,11 @@ async function previewPDF(title, relPath) {
   try {
     if (typeof pdfjsLib === "undefined") throw new Error("PDF.js no disponible");
     pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    const loadingTask = pdfjsLib.getDocument({ url: rawUrl(relPath), disableRange: false });
+    const res = await fetch(rawUrl(relPath));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const buf = await res.arrayBuffer();
+    previewBlobCache.set(relPath, new Blob([buf], { type: "application/pdf" }));
+    const loadingTask = pdfjsLib.getDocument({ data: buf.slice(0) });
     pdfDoc = await loadingTask.promise;
     pdfPageNum = 1;
     document.getElementById("pdfBar").classList.add("show");
@@ -369,7 +437,7 @@ async function renderPdfPage(num) {
 }
 
 function stepPdf(delta) {
-  if (!pdfDoc) return;
+  if (!pdfDoc || pdfRendering) return;
   const next = pdfPageNum + delta;
   if (next < 1 || next > pdfDoc.numPages) return;
   pdfPageNum = next;
@@ -384,7 +452,8 @@ async function previewExcel(title, relPath) {
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = await res.arrayBuffer();
-    currentWorkbook = XLSX.read(buf, { type: "array" });
+    previewBlobCache.set(relPath, new Blob([buf], { type: mimeOf(relPath) }));
+    currentWorkbook = XLSX.read(buf.slice(0), { type: "array" });
     const tabs = document.getElementById("xlsTabs");
     tabs.innerHTML = "";
     currentWorkbook.SheetNames.forEach((name, idx) => {
