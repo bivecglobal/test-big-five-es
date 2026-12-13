@@ -384,33 +384,37 @@
 
     <div class="btn-row">
       <button id="btnStart" class="btn" onclick="startQuiz()">Aplicar para mí</button>
-      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleGroupPanel()">Aplicar a un grupo o estudio</button>
+      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleGroupPanel()">Enviar a un paciente o grupo</button>
       <button id="btnReset" class="btn btn-ghost" style="display:none;" onclick="resetQuiz()">Empezar de nuevo</button>
     </div>
 
     <div id="groupPanel" class="group-panel">
-      <label for="groupCodeInput">1. Nombre o código de tu estudio, curso o grupo:</label>
+      <label for="groupCodeInput">1. Nombre o código de tu evaluación, consulta o estudio:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
-        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Tesis-UCE-2026 o Grupo-Psicologia">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución o universidad (opcional)">
+        <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Consulta-Abril o Tesis-UCE-2026">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Consultorio, institución o universidad (opcional)">
       </div>
       <div style="margin-bottom:0.75rem;">
         <label>2. Ámbito / propósito de aplicación:</label>
         <div id="purposePills" class="pill-group">
-          <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPill('purposePills', this)">Tesis / Investigación</button>
-          <button type="button" class="pill-btn" data-val="clinica" onclick="pickPill('purposePills', this)">Clínica (1 paciente o grupo)</button>
-          <button type="button" class="pill-btn" data-val="org" onclick="pickPill('purposePills', this)">Organizacional / Selección</button>
-          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPill('purposePills', this)">Docencia</button>
+          <button type="button" class="pill-btn active" data-val="tesis" onclick="pickPurpose(this)">Tesis / Investigación</button>
+          <button type="button" class="pill-btn" data-val="clinica" onclick="pickPurpose(this)">Clínica / Consultorio</button>
+          <button type="button" class="pill-btn" data-val="org" onclick="pickPurpose(this)">RR.HH. / Selección</button>
+          <button type="button" class="pill-btn" data-val="docencia" onclick="pickPurpose(this)">Educativo / Docencia</button>
+          <button type="button" class="pill-btn" data-val="otro" onclick="pickPurpose(this)">Otro</button>
         </div>
-        <div style="font-size:0.75rem;color:#166534;margin-top:0.32rem;">✓ Apto para tesis y repositorios DSpace · Incluye PDF clínico por paciente, Excel SPSS y DOI citable.</div>
+        <input id="purposeOtherInput" type="text" maxlength="80" placeholder="Especifica el propósito (ej. Peritaje, coaching, taller)" style="display:none;margin-top:0.5rem;width:100%;height:38px;padding:0 0.75rem;border:1px solid #cbd5e1;border-radius:7px;font-size:0.86rem;font-family:inherit;">
+        <div style="font-size:0.75rem;color:#166534;margin-top:0.32rem;">✓ Apto para tesis (DSpace), consulta clínica y grupos · Incluye PDF individual, PDF grupal, Excel SPSS y DOI citable.</div>
       </div>
       <div style="margin-bottom:0.85rem;">
-        <label>3. ¿Qué verá el participante al finalizar?</label>
+        <label>3. ¿Qué verá la persona al terminar?</label>
         <div id="showResPills" class="pill-group">
-          <button type="button" class="pill-btn active" data-val="0" onclick="pickPill('showResPills', this)">Solo comprobante (sin puntajes)</button>
-          <button type="button" class="pill-btn" data-val="1" onclick="pickPill('showResPills', this)">Mostrar resultados al terminar</button>
+          <button type="button" class="pill-btn active" data-val="0" onclick="pickVisibility(this)">Ocultar resultados (solo el evaluador los recibe)</button>
+          <button type="button" class="pill-btn" data-val="1" onclick="pickVisibility(this)">Mostrar resultados al participante</button>
         </div>
-        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">"Solo comprobante" es ideal para consulta clínica, selección o tesis donde solo tú debes ver los puntajes. "Mostrar resultados" motiva a voluntarios a completar el test.</div>
+        <div id="visPreviewBox" style="font-size:0.76rem;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:6px;padding:0.45rem 0.65rem;margin-top:0.45rem;">
+          <strong>Lo que verá al terminar:</strong> ✓ Evaluación completada. Tus respuestas fueron enviadas a tu evaluador (sin mostrar puntajes).
+        </div>
       </div>
       <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
@@ -713,6 +717,21 @@ if (/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || "")) {
 function pickPill(groupId, btn) {
   document.querySelectorAll(`#${groupId} .pill-btn`).forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
+}
+function pickPurpose(btn) {
+  pickPill("purposePills", btn);
+  const oth = document.getElementById("purposeOtherInput");
+  if (oth) oth.style.display = btn.dataset.val === "otro" ? "block" : "none";
+}
+function pickVisibility(btn) {
+  pickPill("showResPills", btn);
+  const box = document.getElementById("visPreviewBox");
+  if (!box) return;
+  if (btn.dataset.val === "0") {
+    box.innerHTML = "<strong>Lo que verá al terminar:</strong> ✓ Evaluación completada. Tus respuestas fueron enviadas a tu evaluador (sin mostrar puntajes).";
+  } else {
+    box.innerHTML = "<strong>Lo que verá al terminar:</strong> Su perfil de 5 factores, 30 facetas y opción de descargar su informe orientativo.";
+  }
 }
 function getPillVal(groupId, fallback) {
   const a = document.querySelector(`#${groupId} .pill-btn.active`);
@@ -1914,7 +1933,7 @@ async function loadEvaluatorPanel() {
 
     let rowsHtml = "";
     if (!data.recent.length) {
-      rowsHtml = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">Aún no hay respuestas registradas. Comparte el enlace de participantes para comenzar.</td></tr>`;
+      rowsHtml = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Aún no hay respuestas registradas. Comparte el enlace de participantes para comenzar.</td></tr>`;
     } else {
       data.recent.forEach(r => {
         const dt = new Date(r.created_at * 1000).toLocaleString("es-EC", { dateStyle:"short", timeStyle:"short" });
@@ -1922,14 +1941,18 @@ async function loadEvaluatorPanel() {
         const reasonTxt = r.reasons && r.reasons.length ? esc(r.reasons.join("; ")) : "Conforme";
         rowsHtml += `
           <tr>
-            <td><strong>${esc(r.participant_code || "Anónimo")}</strong></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <button class="btn btn-sm" style="height:28px;min-height:28px;padding:0 0.55rem;font-size:0.74rem;" title="Ver o descargar informe clínico PDF de 3 páginas" onclick="downloadParticipantPDF(${r.id}, this)">PDF</button>
+                <strong>${esc(r.participant_code || "Anónimo")}</strong>
+              </div>
+            </td>
             <td>${dt}</td>
             <td>${r.duration_sec}s</td>
             <td>N:${(r.t_n/10).toFixed(0)} · E:${(r.t_e/10).toFixed(0)} · O:${(r.t_o/10).toFixed(0)} · A:${(r.t_a/10).toFixed(0)} · C:${(r.t_c/10).toFixed(0)}</td>
             <td>${r.longstring} / ${(r.r_pers_x100/100).toFixed(2)}</td>
             <td class="${ok?'badge-ok':'badge-warn'}">${ok ? "Válido" : "Revisar"}</td>
             <td style="font-size:0.78rem;color:var(--muted);">${reasonTxt}</td>
-            <td><button class="btn btn-ghost btn-sm" style="height:30px;padding:0 0.55rem;font-size:0.76rem;" title="Generar informe clínico PDF de 3 páginas de esta persona" onclick="downloadParticipantPDF(${r.id}, this)">PDF</button></td>
           </tr>`;
       });
     }
@@ -1937,28 +1960,36 @@ async function loadEvaluatorPanel() {
     const validPct = k.total_n ? ((k.valid_n / k.total_n) * 100).toFixed(1) : "0.0";
     const flagPct = k.total_n ? ((k.flagged_n / k.total_n) * 100).toFixed(1) : "0.0";
     const consortTxt = `Se recolectaron N = ${k.total_n} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta (duración, consistencia intra-sujeto y rachas idénticas), se marcaron n = ${k.flagged_n} protocolos (${flagPct} %) para revisión, conformando una muestra analítica válida de n = ${k.valid_n} (${validPct} %).`;
+    const firstProtoId = data.recent.length ? data.recent[0].id : null;
 
     el.innerHTML = `
       <div class="rep-banner">
         <div>
           <h1>Panel del Evaluador — ${esc(st.title)}</h1>
-          <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Modo: <strong>${st.show_results ? "Resultados visibles" : "Solo comprobante (sin puntajes)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
+          <p class="rep-sub">Código: <strong>${esc(st.code)}</strong>${st.institution ? " · " + esc(st.institution) : ""} · Visibilidad: <strong>${st.show_results ? "Resultados visibles" : "Ocultar resultados (solo evaluador)"}</strong> · Estado: <strong style="color:${st.is_open?'var(--ok)':'var(--warn)'}">${st.is_open ? "Recolección activa" : "Recolección pausada"}</strong></p>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm" onclick="downloadGroupExcel(this, false)">Descargar Excel Grupal (.xlsx)</button>
+          ${k.total_n === 1 && firstProtoId ? `<button class="btn btn-sm" onclick="downloadParticipantPDF(${firstProtoId}, this)">Ver PDF del evaluado</button>` : ""}
+          ${k.total_n >= 1 ? `<button class="btn ${k.total_n > 1 ? '' : 'btn-ghost'} btn-sm" onclick="downloadGroupPDF(this)">Resumen Grupal (PDF)</button>` : ""}
+          <button class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(this, false)">Excel Grupal (.xlsx)</button>
           <button class="btn btn-ghost btn-sm btn-icon" style="padding:0 0.65rem;" title="Compartir Excel grupal (WhatsApp, Google Drive, correo)" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(this, true)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
           <button class="btn btn-ghost btn-sm" onclick="loadEvaluatorPanel()">Actualizar</button>
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar recolección" : "Reanudar recolección"}</button>
-          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">Cambiar a: ${st.show_results ? "Solo comprobante" : "Resultados visibles"}</button>
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ is_open: ${st.is_open ? "false" : "true"} })">${st.is_open ? "Pausar" : "Reanudar"}</button>
+          <button class="btn btn-ghost btn-sm" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} })">${st.show_results ? "Ocultar resultados" : "Mostrar resultados"}</button>
         </div>
       </div>
 
-      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.75rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;line-height:1.5;">
-        <div><strong>Enlace para participantes:</strong> <code id="panelPartUrl">${partUrl}</code>
-        <button class="btn btn-ghost btn-sm" style="margin-left:0.5rem;height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar</button></div>
-        <div style="color:var(--muted);font-size:0.76rem;margin-top:0.35rem;">Tu enlace y panel permanecen activos hasta por <strong>12 meses</strong> (o hasta que los pauses o elimines). Descargar o compartir el Excel no borra ni cierra tus datos.</div>
+      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.85rem 0.95rem;margin-bottom:1.1rem;font-size:0.82rem;line-height:1.5;">
+        <div style="margin-bottom:0.55rem;"><strong>Enlace general para grupo:</strong> <code id="panelPartUrl" style="word-break:break-all;">${partUrl}</code>
+        <button class="btn btn-ghost btn-sm" style="margin-left:0.4rem;height:30px;min-height:30px;" onclick="copyTextValue('panelPartUrl', this)">Copiar</button></div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;padding-top:0.5rem;border-top:1px solid var(--line);">
+          <span style="font-weight:600;color:var(--accent);">¿Enviar a un paciente específico sin nombre?</span>
+          <input id="pidGenInput" type="text" maxlength="24" placeholder="Código ej. PAC-01" style="height:32px;padding:0 0.55rem;border:1px solid #cbd5e1;border-radius:5px;font-size:0.8rem;width:140px;">
+          <button class="btn btn-ghost btn-sm" style="height:32px;min-height:32px;" onclick="copyCodedLink('${partUrl}', this)">Copiar enlace con código</button>
+        </div>
+        <div style="color:var(--muted);font-size:0.75rem;margin-top:0.45rem;">Tu enlace y panel permanecen activos hasta por <strong>12 meses</strong> (o hasta que los pauses o elimines). Descargar o compartir no borra tus datos.</div>
       </div>
 
       <div class="kpi-grid">
@@ -1975,10 +2006,10 @@ async function loadEvaluatorPanel() {
         <button class="btn btn-ghost btn-sm" style="height:32px;" onclick="copyTextValue('consortText', this)">Copiar párrafo CONSORT</button>
       </div>` : (k.total_n > 0 ? `<div class="consort-box" style="color:var(--muted);">Aún no hay protocolos válidos (los ${k.flagged_n} recibidos fueron marcados para revisión por respuesta rápida o repetitiva). Cuando lleguen tus primeros participantes válidos aparecerá aquí el párrafo CONSORT listo para tu tesis.</div>` : "")}
 
-      <div class="sec-h">Respuestas recibidas (pulsa PDF en cualquier fila para generar su informe clínico individual de 3 páginas)</div>
+      <div class="sec-h">Respuestas recibidas (pulsa PDF junto a cualquier persona para ver su informe clínico individual)</div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>ID / Pseudónimo</th><th>Fecha</th><th>Duración</th><th>Perfil T (N·E·O·A·C)</th><th>LongStr / r_pers</th><th>Estado</th><th>Criterio CONSORT</th><th>Informe</th></tr></thead>
+          <thead><tr><th>Informe y Participante</th><th>Fecha</th><th>Duración</th><th>Perfil T (N·E·O·A·C)</th><th>LongStr / r_pers</th><th>Estado</th><th>Criterio CONSORT</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
@@ -1989,6 +2020,201 @@ async function loadEvaluatorPanel() {
     `;
   } catch (e) {
     el.innerHTML = `<p style="color:#991b1b;">${esc(e.message || "Error al cargar el panel.")}</p><a class="btn btn-ghost btn-sm" href="./">Volver al inicio</a>`;
+  }
+}
+
+function copyCodedLink(baseUrl, btn) {
+  const pid = (document.getElementById("pidGenInput")?.value || "").trim().replace(/[^a-zA-Z0-9\-_.]/g, "").slice(0, 24);
+  if (!pid) { alert("Escribe primero un código corto (ej. PAC-01)."); return; }
+  copySafe(`${baseUrl}&pid=${encodeURIComponent(pid)}`, btn, `Copiado (${pid})`);
+}
+
+async function downloadGroupPDF(btn) {
+  if (!window.jspdf || !window.jspdf.jsPDF) { alert("Cargando motor PDF, intenta en 2 segundos."); return; }
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Generando PDF...";
+  try {
+    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
+      headers: { "Authorization": `Bearer ${PANEL_KEY}` }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo cargar el estudio.");
+    const rows = data.rows || [];
+    if (!rows.length) { alert("Aún no hay respuestas para generar el informe grupal."); return; }
+
+    const validRows = rows.filter(r => r.normative_tier !== "quarantine");
+    const flagRows = rows.length - validRows.length;
+    const pool = validRows.length ? validRows : rows;
+    const usingFallback = validRows.length === 0;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const NAVY = [30, 58, 95], INK = [27, 36, 48], MUTED = [92, 104, 120], SOFT = [244, 247, 250], LINE = [218, 225, 234];
+    const headerOrg = (data.study.institution || "").trim() || "BIVEC Open Lab";
+    const fecha = new Date().toLocaleDateString("es-EC");
+
+    // Estadísticos de los 5 factores sobre la muestra válida
+    const domStats = DOMAINS.map(d => {
+      const k = `t_${d.code.toLowerCase()}`;
+      const vals = pool.map(r => (r[k] || 500) / 10);
+      const n = vals.length;
+      const mean = vals.reduce((a, b) => a + b, 0) / n;
+      const sd = n > 1 ? Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1)) : 0;
+      const min = Math.min(...vals), max = Math.max(...vals);
+      const pLo = Math.round((vals.filter(v => v < 44.8).length / n) * 100);
+      const pMid = Math.round((vals.filter(v => v >= 44.8 && v <= 55.2).length / n) * 100);
+      const pHi = Math.max(0, 100 - pLo - pMid);
+      return { ...d, mean, sd, min, max, pLo, pMid, pHi };
+    });
+
+    // PÁGINA 1: RESUMEN EJECUTIVO Y PERFIL GRUPAL (Media ± DE)
+    let y = 19;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...NAVY);
+    doc.text("INFORME EJECUTIVO GRUPAL — TEST BIG FIVE (BF-ES)", 14, y);
+    y += 5.2;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.6); doc.setTextColor(...MUTED);
+    doc.text(`${headerOrg} · Estudio: ${data.study.title} (${data.study.code}) · Emitido: ${fecha}`, 14, y);
+    y += 5;
+
+    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
+    doc.roundedRect(14, y, 182, 16, 1.5, 1.5, "FD");
+    doc.setFontSize(8.4); doc.setTextColor(...INK);
+    doc.setFont("helvetica", "bold"); doc.text(`Recibidos: ${rows.length}`, 20, y + 6.5);
+    doc.text(`Válidos: ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %)`, 74, y + 6.5);
+    doc.text(`Para revisar: ${flagRows} (${((flagRows/rows.length)*100).toFixed(1)} %)`, 134, y + 6.5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+    doc.text(usingFallback ? "Nota: Sin protocolos válidos aún; se muestran cifras preliminares sobre el total recibido." : "Todos los estadísticos y el perfil inferior se calculan exclusivamente sobre los protocolos válidos.", 20, y + 12.5);
+    y += 23;
+
+    // Gráfico grupal Media ± 1 DE
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
+    doc.text("I. PERFIL GRUPAL DE LOS CINCO GRANDES FACTORES (MEDIA T ± 1 DE)", 14, y);
+    y += 5.5;
+    const plotX = 56, plotW = 94, rowH = 12, plotH = rowH * 5;
+    const xForT = tv => plotX + ((Math.max(20, Math.min(80, tv)) - 20) / 60) * plotW;
+    doc.setFillColor(232, 238, 246);
+    doc.rect(xForT(45), y + 3, xForT(55) - xForT(45), plotH, "F");
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(...MUTED);
+    [30, 40, 50, 60, 70].forEach(tv => {
+      const gx = xForT(tv);
+      doc.text(String(tv), gx, y + 1.5, { align: "center" });
+      doc.setDrawColor(tv === 50 ? 120 : 215, tv === 50 ? 132 : 222, tv === 50 ? 148 : 230);
+      doc.setLineWidth(tv === 50 ? 0.35 : 0.2);
+      doc.line(gx, y + 3, gx, y + 3 + plotH);
+    });
+    doc.setDrawColor(...LINE); doc.rect(plotX, y + 3, plotW, plotH, "S");
+
+    domStats.forEach((d, i) => {
+      const cy = y + 3 + rowH * i + rowH / 2;
+      const mx = xForT(d.mean), loX = xForT(d.mean - d.sd), hiX = xForT(d.mean + d.sd);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.2); doc.setTextColor(...INK);
+      doc.text(`${d.name} (${d.code})`, 14, cy - 0.8);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.9); doc.setTextColor(...MUTED);
+      doc.text(d.poleLo, 14, cy + 3);
+      doc.text(d.poleHi, 153, cy - 0.8);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor(...NAVY);
+      doc.text(`M = ${d.mean.toFixed(1)} (±${d.sd.toFixed(1)})`, 153, cy + 3);
+      // Barra de dispersión ± 1 DE + punto central
+      doc.setDrawColor(...NAVY); doc.setLineWidth(0.9);
+      doc.line(loX, cy, hiX, cy);
+      doc.line(loX, cy - 1.8, loX, cy + 1.8);
+      doc.line(hiX, cy - 1.8, hiX, cy + 1.8);
+      doc.setFillColor(...NAVY); doc.circle(mx, cy, 1.9, "F");
+    });
+    y += plotH + 10;
+
+    // Tabla de distribución porcentual grupal
+    doc.autoTable({
+      startY: y,
+      margin: { left: 14, right: 14 },
+      theme: "grid",
+      styles: { font: "helvetica", fontSize: 8, cellPadding: 2.3, textColor: INK, lineColor: LINE, lineWidth: 0.25 },
+      headStyles: { fillColor: NAVY, textColor: [255,255,255], fontStyle: "bold" },
+      alternateRowStyles: { fillColor: SOFT },
+      head: [["Macrodominio", "Media T", "DE", "Rango (Mín–Máx)", "% Bajo (<45)", "% Prom. (45–55)", "% Alto (>55)"]],
+      body: domStats.map(d => [
+        `${d.name} (${d.code})`, d.mean.toFixed(1), d.sd.toFixed(1),
+        `${d.min.toFixed(0)} – ${d.max.toFixed(0)}`, `${d.pLo} %`, `${d.pMid} %`, `${d.pHi} %`
+      ])
+    });
+
+    // PÁGINA 2: COMPOSICIÓN DEMOGRÁFICA + CONSORT + ALCANCE
+    doc.addPage();
+    y = 20;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...NAVY);
+    doc.text("II. COMPOSICIÓN DE LA MUESTRA VÁLIDA Y CONTROL DE CALIDAD", 14, y);
+    y += 5;
+
+    const sexCounts = { F:0, M:0, O:0, N:0 };
+    const ageBands = { "< 18":0, "18–24":0, "25–34":0, "35–44":0, "45+":0, "No registrada":0 };
+    pool.forEach(r => {
+      sexCounts[r.sex_code || "N"] = (sexCounts[r.sex_code || "N"] || 0) + 1;
+      const a = r.age_yr;
+      if (!a) ageBands["No registrada"]++;
+      else if (a < 18) ageBands["< 18"]++;
+      else if (a <= 24) ageBands["18–24"]++;
+      else if (a <= 34) ageBands["25–34"]++;
+      else if (a <= 44) ageBands["35–44"]++;
+      else ageBands["45+"]++;
+    });
+
+    doc.autoTable({
+      startY: y,
+      margin: { left: 14, right: 108 },
+      theme: "grid",
+      styles: { font: "helvetica", fontSize: 8.2, cellPadding: 2.3, textColor: INK, lineColor: LINE },
+      headStyles: { fillColor: NAVY, textColor: [255,255,255] },
+      head: [["Sexo reportado", "n", "%"]],
+      body: [
+        ["Mujer", String(sexCounts.F), `${((sexCounts.F/pool.length)*100).toFixed(1)} %`],
+        ["Hombre", String(sexCounts.M), `${((sexCounts.M/pool.length)*100).toFixed(1)} %`],
+        ["Otro", String(sexCounts.O), `${((sexCounts.O/pool.length)*100).toFixed(1)} %`],
+        ["No especificado", String(sexCounts.N), `${((sexCounts.N/pool.length)*100).toFixed(1)} %`]
+      ]
+    });
+
+    doc.autoTable({
+      startY: y,
+      margin: { left: 108, right: 14 },
+      theme: "grid",
+      styles: { font: "helvetica", fontSize: 8.2, cellPadding: 2.3, textColor: INK, lineColor: LINE },
+      headStyles: { fillColor: NAVY, textColor: [255,255,255] },
+      head: [["Rango de edad", "n", "%"]],
+      body: Object.entries(ageBands).map(([lbl, n]) => [lbl, String(n), `${((n/pool.length)*100).toFixed(1)} %`])
+    });
+
+    y = Math.max(doc.lastAutoTable.finalY, y + 48) + 12;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...NAVY);
+    doc.text("III. RESUMEN METODOLÓGICO (CONSORT / APA JARS) Y ALCANCE", 14, y);
+    y += 5;
+    const summaryText = `Se recolectaron N = ${rows.length} protocolos mediante el Test Big Five (BF-ES · IPIP-NEO-120; Imbaquingo Castro, 2026). Aplicando criterios automáticos de validez de respuesta, se marcaron n = ${flagRows} protocolos (${((flagRows/rows.length)*100).toFixed(1)} %) para revisión, conformando una muestra válida de n = ${validRows.length} (${((validRows.length/rows.length)*100).toFixed(1)} %).`;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(...INK);
+    const wrapped = doc.splitTextToSize(summaryText, 180);
+    doc.text(wrapped, 14, y);
+    y += wrapped.length * 4.8 + 7;
+
+    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
+    doc.roundedRect(14, y, 182, 18, 1.5, 1.5, "FD");
+    doc.setFontSize(8); doc.setTextColor(...MUTED);
+    const disc = doc.splitTextToSize("Alcance del informe grupal (AERA / APA / NCME e ITC · Declaración de Helsinki): Este documento presenta estadísticas descriptivas agregadas del grupo para apoyo académico, educativo, organizacional o comunitario. No sustituye la evaluación psicológica individual ni constituye diagnóstico clínico.", 174);
+    doc.text(disc, 18, y + 6);
+
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p++) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
+      doc.text(`${headerOrg.toUpperCase()} · RESUMEN GRUPAL BF-ES (${data.study.code})`, 14, 10);
+      doc.text(`Página ${p} de ${totalPages}`, 196, 10, { align: "right" });
+      doc.setDrawColor(...LINE); doc.line(14, 12, 196, 12);
+      doc.line(14, 283, 196, 283);
+      doc.setFontSize(7.2);
+      doc.text("Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
+      doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align: "right" });
+    }
+    doc.save(`BF-ES_Resumen_Grupal_${data.study.code}.pdf`);
+  } catch (e) {
+    alert(e.message || "Error al generar el resumen grupal PDF.");
+  } finally {
+    btn.disabled = false; btn.textContent = orig;
   }
 }
 
