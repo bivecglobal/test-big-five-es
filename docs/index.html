@@ -122,7 +122,6 @@
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
-      @view-transition { navigation:auto; }
       .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
     }
     :root {
@@ -598,7 +597,7 @@
     body.boot-hide #view-start { display: none !important; }
     .boot-loader { display: none; text-align: center; padding: 3.5rem 1rem; color: var(--muted); font-size: 0.9rem; }
     body.boot-hide .boot-loader { display: block; }
-    body.panel-mode { --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent-soft: #e8eff7; background: #f8fafc; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body.panel-mode { --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent-soft: #e8eff7; background: #f8fafc; font-family: "Inter","InterFallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body.panel-mode header { background: #fff; border-bottom: 1px solid #e2e8f0; }
     body.panel-mode .rep-banner { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 13px; padding: 1.2rem 1.35rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     body.panel-mode details.quick-edit { background: #fff; border-radius: 11px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
@@ -771,6 +770,7 @@
   <!-- 1. INICIO -->
   <section id="view-start" class="stage start-wrap">
     <div id="startSavedHint" style="display:none;font-size:0.8rem;color:var(--accent);margin-bottom:0.65rem;font-weight:500;"></div>
+    <script>try{if(!new URLSearchParams(location.search).get("estudio")&&!new URLSearchParams(location.search).get("panel")){var _a=JSON.parse(localStorage.getItem("bfes_answers_v15_open")||"[]"),_n=Array.isArray(_a)?_a.filter(function(v){return v!==null;}).length:0,_sh=document.getElementById("startSavedHint");if(_sh){if(_n>0){_sh.style.display="block";_sh.textContent="Progreso guardado automáticamente en este dispositivo ("+_n+"/120).";}else if(localStorage.getItem("bivec:session")){_sh.style.display="block";_sh.innerHTML="● Sesión activa · Las evaluaciones a 1 persona o grupos se guardarán directo en <a href=\"../app/\" style=\"text-decoration:underline;\">Mi cuenta</a>.";}}}}catch(e){}</script>
     <div id="inviteEyebrow" class="study-tag" style="display:none;margin-bottom:0.75rem;"></div>
     <h1 id="startTitle">Test de Personalidad Big Five</h1>
     <p id="startSub" class="start-sub">Evalúa 5 dimensiones y 30 facetas de personalidad con el inventario abierto IPIP-NEO-120 en español. Resultados inmediatos, sin registro y con cálculo privado en tu dispositivo.</p>
