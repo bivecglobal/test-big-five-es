@@ -145,23 +145,17 @@
     .top-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--line); z-index: 50; }
     .top-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.22s ease; }
 
-    /* CABECERA UNIFICADA BIVEC OPEN LAB (EDITORIAL DUAL-TONE) */
+    /* CABECERA UNIFICADA BIVEC OPEN LAB (LIMPIA TIPO SUITE) */
     header {
-      height: 58px; padding: 0 1.25rem;
-      border-top: 3px solid var(--accent);
-      border-bottom: 1px solid var(--line); font-size: 0.85rem;
-      background: rgba(250, 249, 246, 0.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+      height: 60px; padding: 0 1.25rem;
+      border-bottom: 1px solid #E2E8F0; font-size: 0.86rem;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
       position: sticky; top: 0; z-index: 30;
     }
-    header::before {
-      content: ""; position: absolute; top: -3px; left: 0; width: 32%; height: 3px;
-      background: var(--signal, #0F766E); pointer-events: none;
-    }
-    .head-in { max-width: 1040px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .h-left { font-weight: 700; font-size: 0.96rem; letter-spacing: -0.015em; display: flex; align-items: center; gap: 0.48rem; color: var(--ink); }
-    .h-left a { display: inline-flex; align-items: center; gap: 0.48rem; color: inherit; text-decoration: none; }
-    .h-left .b-sep { color: var(--line-strong, #CFCAC0); font-weight: 400; margin: 0 0.06rem; }
-    .h-left .b-sub { font-weight: 500; color: var(--muted); }
+    .head-in { max-width: 1160px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .h-left { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; display: flex; align-items: center; gap: 0.42rem; color: #0F172A; }
+    .h-left a { display: inline-flex; align-items: center; gap: 0.42rem; color: inherit; text-decoration: none; }
+    .h-left .b-sub { font-weight: 400; color: #64748B; }
     .study-tag { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .h-mid { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.84rem; }
     .h-right { display: flex; align-items: center; gap: 1.15rem; }
@@ -683,7 +677,7 @@
 <header class="no-print">
   <div class="head-in">
     <div class="h-left">
-      <a id="headerBrandLink" href="../" title="Ir a BIVEC Open Lab"><svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#102033"/><path d="M9.5 22.5L16 9.5L22.5 22.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 18.2H19.8" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="9.5" r="2.6" fill="#0F766E"/><circle cx="9.5" cy="22.5" r="2.2" fill="#FAF9F6"/><circle cx="22.5" cy="22.5" r="2.2" fill="#6C94B5"/></svg><span>BIVEC</span><span class="b-sep" aria-hidden="true">|</span><span class="b-sub">Open Lab</span></a>
+      <a id="headerBrandLink" href="../" title="Ir a BIVEC Open Lab"><span>BIVEC</span><span class="b-sub">Open Lab</span></a>
       <span id="studyBadge" class="study-tag" style="display:none;"></span>
     </div>
     <div id="headerCounter" class="h-mid"></div>
