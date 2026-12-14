@@ -297,15 +297,19 @@
     .consent-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
     .consent-row button { background: none; border: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
     .chk-inline {
-      display: inline-flex; align-items: center; gap: 0.6rem;
+      display: inline-flex; align-items: flex-start; gap: 0.6rem;
       font-size: 0.87rem; font-weight: 500; color: var(--ink);
-      margin: 0.4rem 0 1.25rem; padding: 0.55rem 0.85rem;
-      background: var(--subtle); border: 1px solid #cbd5e1; border-radius: 7px;
-      cursor: pointer;
+      margin: 0.4rem 0 1.25rem; padding: 0.6rem 0.85rem;
+      background: var(--subtle); border: 1px solid #cbd5e1; border-radius: 8px;
+      cursor: pointer; line-height: 1.45;
     }
-    .chk-inline input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-    .pdf-modal-card { background: #fff; max-width: 860px; width: 100%; max-width: min(860px, 100vw); height: 90dvh; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.65rem; overflow: hidden; overflow-x: hidden; }
-    .pdf-canvas-wrap { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; overscroll-behavior: contain; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: 100%; }
+    .chk-inline input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .pdf-modal-card { background: #fff; max-width: min(860px, 100vw); width: 100%; height: 90dvh; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,0.22); }
+    .pdf-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.65rem 0.75rem; flex-wrap: wrap; padding: 0.9rem 1.05rem; border-bottom: 1px solid var(--line); flex-shrink: 0; background: #fff; }
+    .pdf-modal-title { color: var(--ink); font-size: 0.95rem; font-weight: 600; line-height: 1.3; flex: 1 1 200px; min-width: 0; margin: 0; }
+    .pdf-modal-acts { display: flex; gap: 0.45rem; align-items: center; flex-shrink: 0; }
+    .pdf-modal-body { flex: 1; padding: 0.75rem; display: flex; min-height: 0; background: #f8fafc; }
+    .pdf-canvas-wrap { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; overscroll-behavior: contain; background: #f1f5f9; border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; width: 100%; }
     .pdf-canvas-wrap canvas { display: block; width: 100% !important; max-width: 780px; height: auto !important; background: #fff; box-shadow: 0 1px 6px rgba(15,23,42,0.14); border-radius: 3px; }
     .toast-pill { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translate(-50%, 16px); background: #0f172a; color: #f8fafc; padding: 0.68rem 1.05rem; border-radius: 999px; font-size: 0.83rem; font-weight: 500; box-shadow: 0 10px 28px rgba(15,23,42,0.28); z-index: 260; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; max-width: calc(100vw - 1.5rem); display: inline-flex; align-items: center; gap: 0.75rem; }
     .toast-pill.show { opacity: 1; transform: translate(-50%, 0); }
@@ -314,7 +318,11 @@
     .toast-undo { background: rgba(255,255,255,0.16); border: none; color: #fff; font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.34rem 0.78rem; border-radius: 8px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
     @media (hover:hover) and (pointer:fine) { .toast-undo:hover { background: rgba(255,255,255,0.26); } }
 
-    button, a, summary, .resp-card-tap { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button, a, summary, label, .resp-card-tap { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    summary { user-select: none; -webkit-user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus:not(:focus-visible) { outline: none; }
+    body.panel-mode main, body.report-mode main { justify-content: flex-start; }
     .btn, .pill-btn, .status-switch, .icon-sq-btn, .panel-seg-btn { transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
     .btn:active:not(:disabled), .pill-btn:active, .status-switch:active, .icon-sq-btn:active { transform: scale(0.975); }
 
@@ -344,11 +352,11 @@
     .hero-kpi-cap { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
     .hero-flag-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.58rem; border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a; color: #b45309; font-size: 0.74rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 
-    .link-strip { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 11px; padding: 0.58rem 0.75rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
-    .link-strip-txt { min-width: 0; font-size: 0.82rem; color: var(--ink); font-weight: 500; }
+    .link-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 11px; padding: 0.62rem 0.8rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+    .link-strip-txt { min-width: 0; flex: 1 1 160px; font-size: 0.82rem; color: var(--ink); font-weight: 500; }
     .link-strip-sub { display: block; font-size: 0.73rem; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-strip-acts { display: inline-flex; align-items: center; gap: 0.38rem; flex-shrink: 0; }
-    .link-strip-acts .btn, .link-strip-acts a.btn { min-height: 36px; padding: 0 0.72rem; font-size: 0.79rem; border-radius: 8px; }
+    .link-strip-acts { display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+    .link-strip-acts .btn, .link-strip-acts a.btn { height: 36px; min-height: 36px; padding: 0 0.78rem; font-size: 0.8rem; border-radius: 8px; }
 
     .panel-seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; background: #eef2f6; padding: 0.24rem; border-radius: 10px; margin-bottom: 1rem; }
     .panel-seg-tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -410,12 +418,17 @@
     .card-kicker strong { font-size: 0.93rem; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
     .card-kicker span { font-size: 0.76rem; color: var(--muted); }
     .panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; width: 100%; margin-top: 0.65rem; }
+    .rep-banner .panel-actions { margin-top: 0; }
     .panel-actions .btn-primary-act { min-height: 44px; padding: 0 1.05rem; font-size: 0.86rem; }
-    .panel-actions .btn-sec-act { min-height: 42px; padding: 0 0.9rem; font-size: 0.83rem; }
+    .panel-actions .btn-sec-act { min-height: 44px; padding: 0 0.95rem; font-size: 0.84rem; }
+    .panel-actions .btn-icon { width: 44px; height: 44px; min-height: 44px; padding: 0; flex-shrink: 0; }
+    .locked-acts-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .btn-locked { height: 40px; min-height: 40px; padding: 0 0.85rem; font-size: 0.81rem; opacity: 0.56; background: var(--subtle) !important; border: 1px dashed #cbd5e1 !important; color: var(--muted) !important; cursor: not-allowed !important; }
+    .locked-hint { width: 100%; font-size: 0.76rem; color: var(--muted); margin: 0.15rem 0 0; }
     .more-drop { position: relative; }
-    .more-drop summary { list-style: none; min-height: 42px; padding: 0 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.83rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .more-drop summary { list-style: none; height: 44px; min-height: 44px; padding: 0 0.88rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--ink); font-size: 0.83rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
     .more-drop summary::-webkit-details-marker { display: none; }
-    .more-drop-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.16); padding: 0.35rem; z-index: 90; display: flex; flex-direction: column; gap: 0.15rem; }
+    .more-drop-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 215px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.16); padding: 0.35rem; z-index: 90; display: flex; flex-direction: column; gap: 0.15rem; }
     .more-drop-menu button { width: 100%; min-height: 40px; text-align: left; border: none; background: transparent; padding: 0.45rem 0.65rem; border-radius: 7px; font: inherit; font-size: 0.83rem; color: var(--ink); cursor: pointer; }
     .more-drop-menu button:hover { background: var(--subtle); color: var(--accent); }
     .link-acts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.6rem; }
@@ -424,13 +437,15 @@
       header { padding: 0 0.85rem; font-size: 0.82rem; }
       #headerManualLink { display: none; }
       main { padding: 1.25rem 0.9rem 3.5rem; }
-      .modal-bg { padding: 0; }
-      .pdf-modal-card { height: 100dvh; border-radius: 0; padding: 0.65rem; }
       .rep-card { padding: 1rem; border-radius: 11px; }
       .panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .panel-actions .btn-primary-act { grid-column: 1 / -1; min-height: 46px; width: 100%; }
-      .panel-actions.pair-equal .btn-primary-act { grid-column: auto; min-height: 44px; }
+      .panel-actions.pair-equal .btn-primary-act,
+      .panel-actions.pair-equal .btn-sec-act { grid-column: auto; min-height: 44px; width: 100%; padding: 0 0.65rem; font-size: 0.82rem; }
       .panel-actions .btn-sec-act { width: 100%; min-height: 44px; }
+      .panel-actions .locked-acts-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
+      .panel-actions .locked-acts-row .btn-locked { width: 100%; padding: 0 0.55rem; font-size: 0.79rem; }
+      .panel-actions .locked-hint { grid-column: 1 / -1; }
       .panel-actions .more-drop { grid-column: 1 / -1; }
       .panel-actions .more-drop summary { width: 100%; justify-content: center; min-height: 44px; }
       .panel-actions.rep-bar { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 0.45rem; }
@@ -440,16 +455,31 @@
       .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
       .btn-row .btn, .btn-row a.btn { flex: 1 1 calc(50% - 0.25rem); min-height: 44px; height: auto; padding: 0.55rem 0.7rem; text-align: center; justify-content: center; font-size: 0.83rem; }
       .btn-row .btn-icon { flex: 0 0 44px !important; width: 44px; min-height: 44px; padding: 0 !important; }
-      .start-wrap .btn-row .btn:first-child { flex: 1 1 100%; }
+      .start-wrap > .btn-row .btn:first-child { flex: 1 1 100%; }
     }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 1rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease, visibility 0.18s ease; }
     .modal-bg.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .modal-bg > div { transform: translateY(14px) scale(0.985); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .modal-bg.open > div { transform: translateY(0) scale(1); }
-    .modal-card { background: #fff; max-width: 540px; width: 100%; border-radius: 12px; padding: 1.4rem; border: 1px solid var(--line); font-size: 0.86rem; line-height: 1.55; max-height: 82vh; overflow-y: auto; }
-    .modal-card h3 { margin: 0 0 0.65rem; font-size: 1rem; color: var(--accent); }
-    .modal-card p { margin: 0 0 0.65rem; color: var(--muted); }
+    .modal-card { background: #fff; max-width: 540px; width: 100%; border-radius: 14px; padding: 1.5rem 1.5rem 1.35rem; border: 1px solid var(--line); font-size: 0.88rem; line-height: 1.58; max-height: 85dvh; overflow-y: auto; box-shadow: 0 20px 50px rgba(15,23,42,0.18); }
+    .modal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.95rem; }
+    .modal-card h3 { margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+    .modal-card p { margin: 0 0 0.85rem; color: var(--muted); }
+    .modal-card p:last-of-type { margin-bottom: 0; }
+    .modal-card p strong { color: var(--ink); font-weight: 600; }
+    .modal-card-foot { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; }
+    @media (max-width: 640px) {
+      #pdfModal.modal-bg { padding: 0; }
+      .pdf-modal-card { height: 100dvh; border-radius: 0; padding: 0; }
+      .pdf-modal-head { padding: max(0.85rem, env(safe-area-inset-top)) 0.95rem 0.78rem; }
+      .pdf-modal-title { flex: 1 1 100%; font-size: 0.92rem; }
+      .pdf-modal-acts { width: 100%; }
+      .pdf-modal-acts #pdfModalDl { flex: 1; }
+      .pdf-modal-body { padding: 0.55rem 0.55rem max(0.55rem, env(safe-area-inset-bottom)); }
+      .modal-card { padding: 1.3rem 1.15rem 1.2rem; }
+      .modal-card-foot .btn { width: 100%; min-height: 44px; }
+    }
 
     /* 2. PREGUNTA ÚNICA (ENUNCIADO COMO FOCO ÚNICO + 5 CÍRCULOS ESTABLES) */
     .q-wrap, #view-finish { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 1.95rem 1.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
@@ -849,7 +879,7 @@
           <div class="faq-a">
             <strong>Base psicométrica:</strong> IPIP-NEO-120 (Johnson, 2014; Goldberg, 1999; modelo de Costa &amp; McCrae, 1992).<br>
             <strong>Confiabilidad (BF-ES v1.3.0):</strong> alfa de Cronbach α = 0,78–0,89 y omega de McDonald ω = 0,79–0,89; controles automáticos de calidad de respuesta (<em>LongString</em>, <em>IRV</em>, <em>r_pers</em> y tiempos).<br>
-            <strong>Licencia y archivo:</strong> CC BY-SA 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.19300592" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">10.5281/zenodo.19300592</a> · Dirección científica: <a href="../nosotros/" style="color:var(--accent);text-decoration:underline;">BIVEC Open Lab</a>.
+            <strong>Licencia y archivo:</strong> CC BY-SA 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">10.5281/zenodo.25072172</a> · Dirección científica: <a href="../nosotros/" style="color:var(--accent);text-decoration:underline;">BIVEC Open Lab</a>.
           </div>
         </details>
       </div>
@@ -972,31 +1002,38 @@
 </main>
 
 <!-- MODAL PREVISUALIZACIÓN PDF INTERNO -->
-<div id="pdfModal" class="modal-bg" onclick="if(event.target===this)closePdfPreview()">
+<div id="pdfModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" onclick="if(event.target===this)closePdfPreview()">
   <div class="pdf-modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-      <strong id="pdfModalTitle" style="color:var(--accent);font-size:0.95rem;">Vista previa del Informe PDF</strong>
-      <div style="display:flex;gap:0.45rem;align-items:center;">
-        <button id="pdfModalShare" class="btn btn-ghost btn-sm" style="padding:0 0.6rem;" title="Compartir PDF (WhatsApp, Drive, Correo)" aria-label="Compartir PDF" onclick="pdfModalAction('share')">
+    <div class="pdf-modal-head">
+      <h3 id="pdfModalTitle" class="pdf-modal-title">Vista previa del Informe PDF</h3>
+      <div class="pdf-modal-acts">
+        <button id="pdfModalShare" class="btn btn-ghost btn-sm" style="width:36px;padding:0;" title="Compartir PDF (WhatsApp, Drive, Correo)" aria-label="Compartir PDF" onclick="pdfModalAction('share')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
         <button id="pdfModalDl" class="btn btn-sm" onclick="pdfModalAction('download')">Descargar PDF</button>
         <button class="btn btn-ghost btn-sm" onclick="closePdfPreview()">Cerrar</button>
       </div>
     </div>
-    <div id="pdfCanvasWrap" class="pdf-canvas-wrap"></div>
+    <div class="pdf-modal-body">
+      <div id="pdfCanvasWrap" class="pdf-canvas-wrap"></div>
+    </div>
   </div>
 </div>
 
 <!-- MODAL CAPA 2: PRIVACIDAD Y MARCO ÉTICO INTERNACIONAL -->
-<div id="ethicModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+<div id="ethicModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="ethicModalTitle" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal-card">
-    <h3>Privacidad y Marco Ético Internacional</h3>
+    <div class="modal-card-head">
+      <h3 id="ethicModalTitle">Privacidad y Marco Ético Internacional</h3>
+      <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;flex-shrink:0;" aria-label="Cerrar" onclick="document.getElementById('ethicModal').classList.remove('open')">×</button>
+    </div>
     <p><strong>1. Privacidad real:</strong> Tus respuestas se calculan directamente en tu dispositivo. Nunca solicitamos ni almacenamos documento de identidad, correo electrónico ni datos personales vinculados a tus resultados.</p>
     <p><strong>2. Participación libre:</strong> Puedes pausar o detener el cuestionario en cualquier momento y borrar tus respuestas guardadas localmente cuando lo desees.</p>
     <p><strong>3. Respaldo metodológico (Declaración de Helsinki · CIOMS / OMS):</strong> Este instrumento sigue directrices internacionales de psicometría abierta (AERA / APA / NCME e ITC). Cuando se utiliza en consulta, investigación o docencia, sus resultados se integran junto a la entrevista y el criterio del profesional responsable.</p>
     <p><strong>4. Mejora continua de baremos:</strong> Si en el futuro decides aportar voluntariamente un protocolo anónimo a un estudio normativo, nunca incluirá datos que permitan identificarte.</p>
-    <button class="btn btn-sm" onclick="document.getElementById('chkConsent').checked=true;document.getElementById('consentBox').classList.remove('need');document.getElementById('ethicModal').classList.remove('open')">Entendido y continuar</button>
+    <div class="modal-card-foot">
+      <button type="button" class="btn" onclick="document.getElementById('chkConsent').checked=true;document.getElementById('consentBox').classList.remove('need');document.getElementById('ethicModal').classList.remove('open')">Entendido y continuar</button>
+    </div>
   </div>
 </div>
 
@@ -3403,6 +3440,7 @@ async function loadEvaluatorPanel(opts) {
     const gXlsSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`;
     const gCopySvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     const gSendSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+    const gLockSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 
     el.innerHTML = `
       ${topBarHtml}
@@ -3416,20 +3454,26 @@ async function loadEvaluatorPanel(opts) {
             ${k.flagged_n > 0 ? `<button type="button" class="hero-flag-chip" onclick="setPanelMainTab('responses','flagged')">${k.flagged_n} por revisar ›</button>` : ""}
           </div>
         </div>
-        <div class="panel-actions ${k.total_n > 0 ? "pair-equal" : ""}">
+        <div class="panel-actions pair-equal">
           ${k.total_n > 0
-            ? `<button class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>PDF grupal</span></button>
-               <button class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel (.xlsx)</span></button>
+            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>PDF grupal</span></button>
+               <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel (.xlsx)</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(this, 'download')">Descargar PDF directo</button>
-                   ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(this, false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(this, true)">Compartir Excel</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
+                   ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel</button>
                  </div>
                </details>`
-            : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener">${gSendSvg}<span>Enviar por WhatsApp</span></a>
-               <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>`
+            : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener">${gSendSvg}<span>WhatsApp</span></a>
+               <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>
+               <div class="locked-acts-row">
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>PDF grupal</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Excel (.xlsx)</span></button>
+               </div>
+               <p class="locked-hint">El PDF grupal y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
       </div>

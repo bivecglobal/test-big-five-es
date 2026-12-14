@@ -77,69 +77,90 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
-    :root { --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --accent:#142B47; --accent-h:#0D1E33; --signal:#142B47; --muted:#475569; --line:#E2E8F0; --line-strong:#CBD5E1; }
+    :root { --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --accent:#142B47; --accent-h:#0D1E33; --signal:#142B47; --muted:#475569; --muted-2:#64748B; --line:#E2E8F0; --line-strong:#CBD5E1; --ok:#0F766E; }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
-    a { color:inherit; -webkit-tap-highlight-color:transparent; }
-    button { -webkit-tap-highlight-color:transparent; }
-    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
-    header { height:59px; padding:0 1.25rem; border-top:3px solid var(--accent); border-bottom:1px solid var(--line); font-size:0.85rem; position:sticky; top:0; background:rgba(250,249,246,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); z-index:20; }
-    header::before { content:""; position:absolute; top:-3px; right:0; width:34%; height:3px; background:var(--signal); }
-    .head-in { max-width:1060px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-    .brand { display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none; }
-    .brand-parent { font-weight:800; font-size:0.95rem; letter-spacing:0.04em; color:var(--ink); }
-    .brand-sep { width:1px; height:14px; background:var(--line-strong); }
-    .brand-arm { font-weight:600; font-size:0.88rem; color:var(--signal); letter-spacing:-0.01em; }
-    header nav { display:flex; align-items:center; gap:1.25rem; }
-    header nav a { text-decoration:none; color:var(--muted); font-weight:500; white-space:nowrap; }
-    header nav a.active { color:var(--accent); font-weight:600; }
-    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; }
-    .nav-pill.signed { background:#eef3f8; color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
-    main { max-width:920px; margin:0 auto; padding:2.4rem 1.25rem 4rem; }
-    .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
-    h1 { font-size:clamp(1.5rem, 3.2vw, 1.85rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.45rem; color:var(--ink); }
-    h2 { font-size:1.06rem; font-weight:700; margin:0 0 0.55rem; color:var(--ink); letter-spacing:-0.015em; }
-    p.sub { color:var(--muted); margin:0 0 1.2rem; font-size:0.9rem; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    a, button, summary, label { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    summary { user-select:none; -webkit-user-select:none; }
+    summary::-webkit-details-marker { display:none; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline:none; }
+    header { height:60px; padding:0 1.25rem; border-bottom:1px solid var(--line); font-size:0.875rem; position:sticky; top:0; background:rgba(255,255,255,0.94); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); z-index:40; }
+    .head-in { max-width:1160px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.42rem; text-decoration:none; white-space:nowrap; flex-shrink:0; }
+    .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
+    .brand-arm { font-weight:400; font-size:0.94rem; color:var(--muted-2); letter-spacing:-0.015em; }
+    .desk-nav { display:flex; align-items:center; gap:1.5rem; margin-left:auto; margin-right:0.5rem; }
+    .desk-nav a { text-decoration:none; color:var(--muted); font-weight:500; white-space:nowrap; transition:color 0.14s; }
+    .desk-nav a.active { color:var(--ink); font-weight:600; }
+    .head-actions { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:36px; padding:0 0.95rem; border-radius:9px; background:var(--accent); color:#fff !important; font-size:0.83rem; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .nav-pill.signed { background:#F1F5F9; color:var(--accent) !important; border:1px solid var(--line-strong); }
+    .menu-btn { display:none; width:36px; height:36px; padding:0; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); align-items:center; justify-content:center; cursor:pointer; }
+    .menu-lines { width:16px; height:10px; position:relative; display:block; }
+    .menu-lines span { position:absolute; left:0; right:0; height:1.75px; border-radius:2px; background:currentColor; transition:transform 0.18s ease, top 0.18s ease; }
+    .menu-lines span:first-child { top:1px; }
+    .menu-lines span:last-child { top:7px; }
+    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top:4px; transform:rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top:4px; transform:rotate(-45deg); }
+    .mob-drawer { position:absolute; left:0; right:0; top:60px; z-index:41; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 36px -12px rgba(15,23,42,0.14); padding:0.45rem 1rem 0.85rem; }
+    .mob-drawer[hidden], .mob-backdrop[hidden] { display:none; }
+    .mob-drawer-nav { display:flex; flex-direction:column; }
+    .mob-drawer-nav a { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 0.4rem; font-size:0.94rem; font-weight:500; color:var(--ink); text-decoration:none; }
+    .mob-drawer-nav a + a { border-top:1px solid #F1F5F9; }
+    .mob-sub { font-size:0.78rem; font-weight:400; color:var(--muted-2); }
+    .mob-backdrop { position:fixed; inset:60px 0 0 0; z-index:35; background:rgba(15,23,42,0.24); backdrop-filter:blur(2px); }
+
+    main { max-width:920px; margin:0 auto; padding:3rem 1.25rem 4.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:0.95rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.65rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    h1 { font-size:clamp(1.65rem, 3.4vw, 2.15rem); font-weight:600; letter-spacing:-0.028em; line-height:1.15; margin:0 0 0.55rem; color:var(--ink); }
+    h2 { font-size:1.12rem; font-weight:600; margin:0 0 0.55rem; color:var(--ink); letter-spacing:-0.018em; }
+    p.sub { color:var(--muted); margin:0 0 1.2rem; font-size:0.91rem; }
 
     .dl-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-    .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; padding:0.82rem 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
+    .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; padding:0.85rem 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
     .dl-list li:last-child { border-bottom:none; padding-bottom:0.1rem; }
     .dl-info { flex:1; min-width:0; font-weight:500; }
-    .dl-tag { display:inline-block; font-size:0.71rem; font-weight:600; color:var(--accent); background:#eef3f8; padding:0.12rem 0.48rem; border-radius:999px; margin-left:0.4rem; vertical-align:middle; }
+    .dl-tag { display:inline-block; font-size:0.71rem; font-weight:600; color:var(--accent); background:#F1F5F9; border:1px solid var(--line); padding:0.12rem 0.5rem; border-radius:999px; margin-left:0.45rem; vertical-align:middle; }
     .dl-actions { display:flex; align-items:center; gap:0.45rem; flex-shrink:0; }
 
-    .btn { min-height:38px; padding:0 0.95rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.83rem; font-weight:500; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; text-decoration:none; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn { min-height:40px; padding:0 1.05rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.84rem; font-weight:600; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; text-decoration:none; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
     .btn svg { flex-shrink:0; }
     .btn:active:not(:disabled) { transform:scale(0.975); }
-    .btn:disabled { opacity:0.6; cursor:wait; }
-    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
-    .btn-ghost { background:var(--surface); color:#334155; border-color:rgba(15,23,42,0.12); font-weight:500; }
-    .btn-sm { min-height:36px; padding:0 0.8rem; font-size:0.8rem; }
+    .btn:disabled { opacity:0.55; cursor:not-allowed; }
+    .btn-soft { background:#F1F5F9; color:var(--accent); border-color:var(--line-strong); font-weight:600; }
+    .btn-ghost { background:#fff; color:#334155; border-color:var(--line-strong); font-weight:600; }
+    .btn-sm { min-height:36px; padding:0 0.85rem; font-size:0.81rem; }
     @media (hover:hover) and (pointer:fine) {
-      header nav a:hover { color:var(--accent); }
-      .btn:hover { background:var(--accent-h); }
-      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
-      .btn-ghost:hover { background:var(--subtle); border-color:var(--accent); color:var(--accent); }
+      .desk-nav a:hover { color:var(--ink); }
+      .btn:hover:not(:disabled) { background:var(--accent-h); }
+      .btn-soft:hover:not(:disabled) { background:#E2E8F0; color:var(--accent-h); }
+      .btn-ghost:hover:not(:disabled) { background:var(--subtle); border-color:#94A3B8; color:var(--ink); }
     }
 
-    input[type="file"] { width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; margin-bottom:0.75rem; background:#fff; }
-    .cite { background:var(--subtle); border:1px solid var(--line); border-radius:6px; padding:1rem; font-size:0.85rem; margin-bottom:0.75rem; word-break:break-word; }
-    .contrib-card { background:var(--subtle); border:1px solid var(--line); border-radius:8px; padding:1.15rem; margin-bottom:1rem; }
-    .contrib-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.65rem; margin-bottom:0.75rem; }
-    .contrib-grid label { display:block; font-size:0.78rem; font-weight:600; color:var(--accent); margin-bottom:0.25rem; }
-    .contrib-grid input, .contrib-grid select { width:100%; height:38px; padding:0 0.65rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; background:#fff; color:var(--ink); font-family:inherit; }
+    input[type="file"] { width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:9px; font-size:0.86rem; margin-bottom:0.75rem; background:#fff; }
+    .cite { background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:1rem 1.15rem; font-size:0.87rem; line-height:1.62; margin-bottom:0.9rem; word-break:break-word; }
+    .cite-acts { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .scope-note { margin-top:1.5rem; padding:1rem 1.25rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:0.84rem; color:var(--muted); line-height:1.6; }
+    .scope-note strong { color:var(--ink); }
+    .contrib-card { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; margin-bottom:1rem; }
+    .contrib-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.75rem; margin-bottom:0.75rem; }
+    .contrib-grid label { display:block; font-size:0.79rem; font-weight:600; color:var(--ink); margin-bottom:0.25rem; }
+    .contrib-grid input, .contrib-grid select { width:100%; height:40px; padding:0 0.75rem; border:1px solid #cbd5e1; border-radius:9px; font-size:0.87rem; background:#fff; color:var(--ink); font-family:inherit; }
     .contrib-chk { display:flex; align-items:flex-start; gap:0.55rem; font-size:0.83rem; color:var(--ink); margin:0.6rem 0 0.9rem; cursor:pointer; }
     .contrib-chk input { margin-top:3px; width:16px; height:16px; accent-color:var(--accent); flex-shrink:0; }
-    .receipt-box { display:none; margin-top:0.9rem; padding:0.95rem; background:#fff; border:1px solid #bbf7d0; border-left:4px solid #166534; border-radius:6px; font-size:0.84rem; }
+    .receipt-box { display:none; margin-top:0.9rem; padding:1rem; background:#fff; border:1px solid #bbf7d0; border-radius:10px; font-size:0.84rem; }
 
-    .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:6px; }
+    .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; }
     table { width:100%; border-collapse:collapse; font-size:0.85rem; min-width:480px; }
-    th, td { padding:0.55rem 0.7rem; border-bottom:1px solid var(--line); text-align:left; }
-    th { font-weight:600; background:var(--subtle); color:var(--accent); }
+    th, td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { font-weight:600; background:var(--subtle); color:var(--ink); }
 
     /* Modal responsivo (PC y celular) */
     .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.6); display:none; align-items:center; justify-content:center; z-index:80; padding:0.75rem; }
@@ -170,52 +191,83 @@
     .modal-code { margin:0; padding:1rem; font-family:ui-monospace,Menlo,monospace; font-size:0.78rem; white-space:pre-wrap; word-break:break-word; }
     .pv-status { padding:2rem 1rem; text-align:center; color:var(--muted); font-size:0.88rem; }
 
-    @media (max-width: 640px) {
-      header { padding:0 0.9rem; font-size:0.82rem; }
-      header nav { gap:0.75rem; }
-      .nav-hide-sm { display:none !important; }
-      main { padding:1.5rem 0.95rem 3rem; }
-      h1 { font-size:1.38rem; }
+    .site-footer { border-top:1px solid var(--line); background:#fff; padding:3rem 1.25rem 2rem; font-size:0.84rem; color:var(--muted); }
+    .foot-in { max-width:1160px; margin:0 auto; }
+    .foot-grid { display:grid; grid-template-columns:1.55fr repeat(3, minmax(130px, 1fr)); gap:2rem 2.25rem; padding-bottom:2.2rem; }
+    .foot-about p { margin:0.65rem 0 0.7rem; max-width:34ch; font-size:0.84rem; color:var(--muted); line-height:1.58; }
+    .foot-mail { font-size:0.82rem; font-weight:500; color:var(--accent); text-decoration:none; }
+    .foot-mail:hover { text-decoration:underline; text-underline-offset:3px; }
+    .foot-col { display:flex; flex-direction:column; gap:0.55rem; }
+    .foot-col h4 { margin:0 0 0.25rem; font-size:0.78rem; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+    .foot-col a { display:inline-flex; align-items:center; gap:0.38rem; color:var(--muted); font-size:0.84rem; text-decoration:none; transition:color 0.14s; width:fit-content; }
+    @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color:var(--ink); } }
+    .foot-bottom { padding-top:1.25rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; font-size:0.78rem; color:var(--muted-2); }
+
+    @media (max-width: 820px) { .foot-grid { grid-template-columns:1fr 1fr; } .foot-about { grid-column:1 / -1; } }
+    @media (max-width: 720px) {
+      header { padding:0 0.95rem; }
+      .desk-nav { display:none; }
+      .menu-btn { display:inline-flex; width:34px; height:34px; }
+      .brand-parent { font-size:0.93rem; }
+      .brand-arm { font-size:0.88rem; }
+      .nav-pill { height:34px; padding:0 0.78rem; font-size:0.8rem; }
+      main { padding:2rem 1rem 3.25rem; }
+      .doc-card { padding:1.25rem; }
       .dl-list li { flex-direction:column; align-items:stretch; gap:0.55rem; }
       .dl-actions { width:100%; }
       .dl-actions .btn { flex:1; }
+      .cite-acts { flex-direction:column; align-items:stretch; }
+      .cite-acts .btn { width:100%; min-height:42px; }
+      .hero-open-btn { width:100%; min-height:42px; }
       .modal-bg { padding:0; }
       .modal-box { height:100dvh; border-radius:0; padding:0.7rem; }
+    }
+    @media (max-width: 520px) {
+      .site-footer { padding:2.2rem 1rem 1.75rem; }
+      .foot-grid { gap:1.6rem 1.25rem; }
+      .foot-bottom { flex-direction:column; align-items:flex-start; }
     }
   </style>
 </head>
 <body>
-<header>
+<header id="siteHeader">
   <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
-      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect width="28" height="28" rx="7" fill="#102033"/>
-        <path d="M9.5 11.5L19 9.2M10.2 13.8L16.2 19.6M19.2 11.2L17.4 18.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="9.2" cy="11.8" r="2.8" fill="#FAF9F6"/>
-        <circle cx="16.8" cy="20.2" r="2.5" fill="#0F766E"/>
-        <circle cx="19.5" cy="9.0" r="2.7" fill="#6C94B5"/>
-      </svg>
+    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
       <span class="brand-parent">BIVEC</span>
-      <span class="brand-sep" aria-hidden="true"></span>
       <span class="brand-arm">Open Lab</span>
     </a>
-    <nav>
-      <a href="../evaluacion/">Evaluación</a>
-      <a class="active nav-hide-sm" href="./recursos.html">Documentación</a>
-      <a class="nav-hide-sm" href="../impacto/">Impacto</a>
+    <nav class="desk-nav" aria-label="Navegación principal">
+      <a href="../evaluacion/">Tests</a>
+      <a href="../colaborar/">Colaborar</a>
+      <a href="../impacto/">Impacto</a>
+      <a href="../nosotros/">Nosotros</a>
+    </nav>
+    <div class="head-actions">
       <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobDrawer" class="mob-drawer" hidden>
+    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
+      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
+      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
+      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
+      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
     </nav>
   </div>
 </header>
-<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
+<div id="mobBackdrop" class="mob-backdrop" hidden></div>
+<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;function setOpen(on){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;}btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 <main>
-  <div style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
+  <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.9rem;">
     <div>
-      <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--signal);margin-bottom:0.4rem;">Documentación técnica y Ciencia Abierta</div>
-      <h1>Manual, baremos y calificación — Test Big Five (BF-ES v1.3.0)</h1>
-      <p class="sub" style="margin-bottom:0;">Paquete abierto para psicólogos, docentes e investigadores en Latinoamérica y España (autorizado para anexar en repositorios DSpace citando el DOI oficial).</p>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Documentación técnica abierta</span>
+      <h1>Manual, baremos y calificación · Test Big Five (BF-ES v1.3.0)</h1>
+      <p class="sub" style="margin-bottom:0;">Paquete abierto para psicólogos, docentes e investigadores en Latinoamérica y España, autorizado para anexar en repositorios universitarios citando el DOI oficial.</p>
     </div>
-    <a class="btn btn-sm" href="./"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Abrir Test Big Five</span></a>
+    <a class="btn hero-open-btn" href="./">Abrir Test Big Five →</a>
   </div>
 
   <div class="doc-card">
@@ -386,33 +438,58 @@
 
   <div class="doc-card">
   <h2>Cómo citar en tu tesis o artículo (APA 7.ª edición)</h2>
-  <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.19300592</div>
-  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
-    <button class="btn btn-ghost" onclick="copyTextSafe(document.getElementById('apa').textContent, this, 'Copiar APA 7')">Copiar APA 7</button>
+  <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</div>
+  <div class="cite-acts">
+    <button class="btn btn-soft" onclick="copyTextSafe(document.getElementById('apa').textContent, this, 'Copiar APA 7')">Copiar APA 7</button>
     <a class="btn btn-ghost" href="../colaborar/">Aportar datos o registrar mi tesis →</a>
-    <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.19300592" target="_blank" rel="noopener">Archivo DOI en Zenodo ↗</a>
+    <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">Ver registro DOI en Zenodo ↗</a>
   </div>
+  </div>
+
+  <div class="scope-note">
+    <strong>Alcance profesional (AERA / APA / NCME e ITC):</strong> El Test Big Five (BF-ES) y sus archivos de documentación están diseñados para investigación académica, docencia, orientación y apoyo técnico profesional. Sus puntuaciones reflejan autoinformes estandarizados y no sustituyen una evaluación clínica integral ni constituyen diagnóstico médico o psicológico.
   </div>
 </main>
-<footer style="border-top:1px solid var(--line);background:var(--bg);padding:2rem 1.25rem;font-size:0.82rem;color:var(--muted);">
-  <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:0.85rem;">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.85rem;">
-      <div><strong style="color:var(--ink);">BIVEC Open Lab</strong> · Psicometría abierta para Latinoamérica y España</div>
-      <div style="display:flex;align-items:center;gap:0.75rem 1.15rem;flex-wrap:wrap;">
-        <a href="../evaluacion/" style="text-decoration:none;font-weight:500;">Tests</a>
-        <a href="../colaborar/" style="text-decoration:none;font-weight:500;">Colaborar</a>
-        <a href="../impacto/" style="text-decoration:none;font-weight:500;">Impacto</a>
-        <a href="../nosotros/" style="text-decoration:none;font-weight:500;">Nosotros</a>
-        <a href="../app/" style="text-decoration:none;font-weight:500;">Mi cuenta</a>
-        <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.35rem;text-decoration:none;font-weight:500;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
+<footer class="site-footer">
+  <div class="foot-in">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
+          <span class="brand-parent">BIVEC</span>
+          <span class="brand-arm">Open Lab</span>
         </a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Plataforma</h4>
+        <a href="../evaluacion/">Catálogo de tests</a>
+        <a href="./">Test Big Five (BF-ES)</a>
+        <a href="../app/">Mi cuenta</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Comunidad</h4>
+        <a href="../colaborar/">Colaborar y tesis</a>
+        <a href="../impacto/">Impacto abierto</a>
+        <a href="../nosotros/">Nosotros</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Código abierto</h4>
+        <a href="https://github.com/bivecglobal/test-big-five-es" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub ↗</span>
+        </a>
+        <a href="./recursos.html">Documentación BF-ES</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0 ↗</a>
       </div>
     </div>
-    <div style="font-size:0.77rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-      <span>Licencia abierta CC BY-SA 4.0 · Privacidad anónima · <a href="mailto:somosbivec@gmail.com" style="color:var(--accent);font-weight:500;">somosbivec@gmail.com</a></span>
-      <span><a href="https://zenodo.org/records/19300592" target="_blank" rel="noopener" style="color:var(--accent);font-weight:500;">Zenodo DOI</a> · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener" style="color:var(--accent);font-weight:500;">ORCID</a></span>
+
+    <div class="foot-bottom">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>DOI oficial: 10.5281/zenodo.25072172 · Privacidad anónima</span>
     </div>
   </div>
 </footer>
