@@ -36,7 +36,7 @@
     .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; }
     .nav-pill.signed { background:#eef3f8; color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
     main { max-width:920px; margin:0 auto; padding:2.4rem 1.25rem 4rem; }
-    .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     h1 { font-size:clamp(1.5rem, 3.2vw, 1.85rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.45rem; color:var(--ink); }
     h2 { font-size:1.06rem; font-weight:700; margin:0 0 0.55rem; color:var(--ink); letter-spacing:-0.015em; }
     p.sub { color:var(--muted); margin:0 0 1.2rem; font-size:0.9rem; }
@@ -48,14 +48,17 @@
     .dl-tag { display:inline-block; font-size:0.71rem; font-weight:600; color:var(--accent); background:#eef3f8; padding:0.12rem 0.48rem; border-radius:999px; margin-left:0.4rem; vertical-align:middle; }
     .dl-actions { display:flex; align-items:center; gap:0.45rem; flex-shrink:0; }
 
-    .btn { min-height:38px; padding:0 0.95rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.83rem; font-weight:600; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; white-space:nowrap; transition:background 0.14s, transform 0.1s; }
+    .btn { min-height:38px; padding:0 0.95rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.83rem; font-weight:500; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; text-decoration:none; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn svg { flex-shrink:0; }
     .btn:active:not(:disabled) { transform:scale(0.975); }
     .btn:disabled { opacity:0.6; cursor:wait; }
-    .btn-ghost { background:var(--surface); color:var(--ink); border-color:var(--line-strong); font-weight:500; }
-    .btn-sm { min-height:35px; padding:0 0.78rem; font-size:0.8rem; }
+    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
+    .btn-ghost { background:var(--surface); color:#334155; border-color:rgba(15,23,42,0.12); font-weight:500; }
+    .btn-sm { min-height:36px; padding:0 0.8rem; font-size:0.8rem; }
     @media (hover:hover) and (pointer:fine) {
       header nav a:hover { color:var(--accent); }
       .btn:hover { background:var(--accent-h); }
+      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
       .btn-ghost:hover { background:var(--subtle); border-color:var(--accent); color:var(--accent); }
     }
 
@@ -129,6 +132,7 @@
     </nav>
   </div>
 </header>
+<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 <main>
   <div style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
     <div>
@@ -136,7 +140,7 @@
       <h1>Manual, baremos y calificación — Test Big Five (BF-ES v1.3.0)</h1>
       <p class="sub" style="margin-bottom:0;">Paquete abierto para psicólogos, docentes e investigadores en Latinoamérica (autorizado para anexar en repositorios DSpace citando el DOI oficial).</p>
     </div>
-    <a class="btn btn-sm" href="./">Abrir Test Big Five →</a>
+    <a class="btn btn-sm" href="./"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Abrir Test Big Five</span></a>
   </div>
 
   <div class="doc-card">
@@ -145,57 +149,57 @@
     <li>
       <div class="dl-info">Manual Técnico Completo (39 páginas)<span class="dl-tag">PDF</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Manual Técnico Completo (39 págs.)','BF-ES_Manual_Tecnico_Completo_v1.3.pdf')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Manual_Tecnico_Completo_v1.3.pdf', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Manual Técnico Completo (39 págs.)','BF-ES_Manual_Tecnico_Completo_v1.3.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Manual_Tecnico_Completo_v1.3.pdf', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Test Automatizado en Excel (sin macros)<span class="dl-tag">XLSX</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Test Automatizado en Excel','BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Test Automatizado en Excel','BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Libro Maestro de Baremos en Excel (9 hojas)<span class="dl-tag">XLSX</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Libro Maestro de Baremos (9 hojas)','BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewExcel('Libro Maestro de Baremos (9 hojas)','BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Sintaxis Oficial SPSS<span class="dl-tag">SPS</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewText('Sintaxis Oficial SPSS (.sps)','BF-ES_Calificador_SPSS.sps')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Calificador_SPSS.sps', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewText('Sintaxis Oficial SPSS (.sps)','BF-ES_Calificador_SPSS.sps')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Calificador_SPSS.sps', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Anexo 1: Cuadernillo de 120 ítems y Hoja de Respuestas<span class="dl-tag">PDF</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 1: Cuadernillo y Hoja de Respuestas','BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 1: Cuadernillo y Hoja de Respuestas','BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Anexo 2: Tablas de Baremos y Hoja de Perfil<span class="dl-tag">PDF</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 2: Tablas de Baremos y Hoja de Perfil','BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 2: Tablas de Baremos y Hoja de Perfil','BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Anexo 3: Consentimiento Informado CEISH / IRB<span class="dl-tag">PDF</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 3: Consentimiento Informado CEISH / IRB','BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 3: Consentimiento Informado CEISH / IRB','BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
     <li>
       <div class="dl-info">Clave de Corrección Estructurada<span class="dl-tag">JSON</span></div>
       <div class="dl-actions">
-        <button class="btn btn-ghost btn-sm" onclick="previewText('Clave de Corrección JSON','datos/clave_correccion.json')">Vista previa</button>
-        <button class="btn btn-sm" onclick="directDownload('datos/clave_correccion.json', this)">Descargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewText('Clave de Corrección JSON','datos/clave_correccion.json')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <button class="btn btn-soft btn-sm" onclick="directDownload('datos/clave_correccion.json', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></button>
       </div>
     </li>
   </ul>
@@ -348,15 +352,6 @@
 </div>
 
 <script>
-try {
-  if (localStorage.getItem("bivec:session")) {
-    const b = document.getElementById("navAccountBtn");
-    if (b) {
-      b.classList.add("signed");
-      b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>`;
-    }
-  }
-} catch(e) {}
 const RAW_BASE = "https://raw.githubusercontent.com/bivecglobal/test-big-five-es/main/";
 let currentRelPath = "";
 let pdfDoc = null;
@@ -431,7 +426,7 @@ if (pvBodyEl) {
 }
 
 async function directDownload(relPath, btn) {
-  const orig = btn ? btn.textContent : "";
+  const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Bajando..."; }
   try {
     const res = await fetch(rawUrl(relPath));
@@ -448,7 +443,7 @@ async function directDownload(relPath, btn) {
   } catch (e) {
     window.open(rawUrl(relPath), "_blank", "noopener");
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = orig; }
+    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
   }
 }
 

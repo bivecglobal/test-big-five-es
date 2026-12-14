@@ -99,7 +99,8 @@
       .h-suite-pill:hover { background: var(--accent-hover); }
       .h-suite-pill.signed:hover { background: #dfe9f5; }
     }
-    body.panel-mode .h-pub-link, body.report-mode .h-pub-link { display: none; }
+    body.panel-mode .h-pub-link, body.report-mode .h-pub-link, body.invite-mode .h-pub-link { display: none; }
+    body.panel-mode.has-sess #headerSuiteBtn, body.report-mode.has-sess #headerSuiteBtn, body.invite-mode #headerSuiteBtn { display: none !important; }
     @media (max-width: 640px) { .h-pub-link { display: none; } .h-right { gap: 0.6rem; } }
 
     main {
@@ -109,7 +110,7 @@
     }
     .stage { width: 100%; max-width: 680px; margin: 0 auto; }
     .stage-wide { width: 100%; max-width: 880px; margin: 0 auto; }
-    .start-wrap { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 2rem 2.1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .start-wrap { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 2rem 2.1rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px -2px rgba(15, 23, 42, 0.03); }
     @media (max-width: 640px) { .start-wrap { padding: 1.35rem 1.15rem; border-radius: 14px; } }
 
     /* 1. PANTALLA DE INICIO */
@@ -126,19 +127,25 @@
       margin-bottom: 1.85rem; font-size: 0.87rem; color: var(--muted);
     }
     .start-meta strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      height: 46px; padding: 0 1.4rem; border-radius: 8px;
-      font-size: 0.93rem; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      height: 44px; padding: 0 1.25rem; border-radius: 9px;
+      font-size: 0.89rem; font-weight: 500;
       border: 1px solid var(--accent); background: var(--accent); color: #ffffff;
-      cursor: pointer; font-family: inherit; transition: background-color 0.14s, border-color 0.14s;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
     }
-    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .btn-ghost { background: #ffffff; color: var(--ink); border-color: #cfd7e3; }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
-    .btn-sm { height: 38px; padding: 0 1rem; font-size: 0.84rem; }
+    .btn svg { flex-shrink: 0; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-soft { background: #edf3fa; color: var(--accent); border-color: rgba(30, 58, 95, 0.14); font-weight: 600; }
+    .btn-ghost { background: #ffffff; color: #334155; border-color: rgba(15, 23, 42, 0.12); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn-soft:hover:not(:disabled) { background: #dfe9f5; border-color: rgba(30, 58, 95, 0.25); color: var(--accent-hover); }
+      .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
+    }
+    .btn-sm { height: 36px; padding: 0 0.9rem; font-size: 0.82rem; }
 
     /* PANEL GENERADOR DE ENLACE PARA GRUPO / ESTUDIO */
     .group-panel {
@@ -256,8 +263,10 @@
     .link-strip-acts .btn, .link-strip-acts a.btn { min-height: 36px; padding: 0 0.72rem; font-size: 0.79rem; border-radius: 8px; }
 
     .panel-seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; background: #eef2f6; padding: 0.24rem; border-radius: 10px; margin-bottom: 1rem; }
-    .panel-seg-btn { min-height: 38px; border: none; border-radius: 8px; background: transparent; color: #475569; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .panel-seg-tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .panel-seg-btn { min-height: 38px; border: none; border-radius: 8px; background: transparent; color: #475569; font: inherit; font-size: 0.83rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.32rem; }
     .panel-seg-btn.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.09); }
+    .seg-dot-warn { width: 6px; height: 6px; border-radius: 50%; background: #d97706; flex-shrink: 0; }
 
     .resp-card-tap { width: 100%; text-align: left; background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 12px; padding: 0.85rem 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; font-family: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
     .resp-card-tap:hover { border-color: rgba(30,58,95,0.22); background: #fcfdff; }
@@ -283,18 +292,35 @@
     @media (max-width: 640px) { .modal-bg.as-sheet .sheet-handle { display: block; } }
 
     body.panel-mode #headerManualLink { display: none; }
-    body.report-mode { background: #f4f6f9; }
-    body.report-mode header { background: #fff; }
-    .rep-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    body.report-mode { --bg: #f8fafc; background: #f8fafc; }
+    body.report-mode header { background: rgba(255,255,255,0.92); }
+    .rep-card { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 13px; padding: 1.2rem 1.35rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     .rep-card .sec-h { margin-top: 0; }
-    .snap-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.05rem 1.15rem; margin: 1rem 0 1.2rem; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
-    .snap-row { margin-bottom: 0.72rem; }
+    .snap-card { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 13px; padding: 1.15rem 1.3rem; margin: 0 0 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .snap-row { margin-bottom: 0.85rem; }
     .snap-row:last-child { margin-bottom: 0; }
-    .snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.83rem; margin-bottom: 0.25rem; }
+    .snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.86rem; margin-bottom: 0.25rem; }
+    .snap-poles { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 0.24rem; }
     .snap-track { position: relative; height: 9px; background: #f1f5f9; border-radius: 99px; border: 1px solid #e2e8f0; overflow: hidden; }
     .snap-band { position: absolute; left: 41.6%; width: 16.7%; top: 0; bottom: 0; background: #dbe6f4; }
     .snap-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: #94a3b8; }
     .snap-dot { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
+    .rep-hero h1 { font-size: clamp(1.3rem, 3vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; margin: 0; color: var(--ink); line-height: 1.2; }
+    .rep-status-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.45rem; }
+    .rep-meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; line-height: 1.5; }
+    .rep-meta-line strong { color: #334155; font-weight: 600; }
+    .rep-synth-item { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+    .rep-synth-item:first-child { padding-top: 0; }
+    .rep-synth-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .rep-synth-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
+    .rep-synth-head strong { font-size: 0.92rem; color: var(--ink); font-weight: 650; }
+    .rep-band-pill { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .rep-synth-item p { margin: 0; font-size: 0.85rem; color: #334155; line-height: 1.58; }
+    .rep-combined-box { margin-top: 0.95rem; background: #f8fafc; border: 1px solid rgba(15,23,42,0.08); border-left: 3px solid var(--accent); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.85rem; color: #334155; line-height: 1.58; }
+    .rep-combined-box strong { display: block; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+    .card-kicker { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .card-kicker strong { font-size: 0.93rem; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+    .card-kicker span { font-size: 0.76rem; color: var(--muted); }
     .panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; width: 100%; margin-top: 0.65rem; }
     .panel-actions .btn-primary-act { min-height: 44px; padding: 0 1.05rem; font-size: 0.86rem; }
     .panel-actions .btn-sec-act { min-height: 42px; padding: 0 0.9rem; font-size: 0.83rem; }
@@ -411,13 +437,10 @@
     body.boot-hide .boot-loader { display: block; }
     body.panel-mode { --bg: #f8fafc; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent-soft: #e8eff7; background: #f8fafc; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body.panel-mode header { background: #fff; border-bottom: 1px solid #e2e8f0; }
-    body.panel-mode .rep-banner { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.35rem; margin-bottom: 1.1rem; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+    body.panel-mode .rep-banner { background: #fff; border: 1px solid rgba(15,23,42,0.08); border-radius: 13px; padding: 1.2rem 1.35rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     body.panel-mode details.quick-edit { background: #fff; border-radius: 11px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
     body.panel-mode .tbl-wrap { background: #fff; border-radius: 11px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
     body.panel-mode th { background: #f8fafc; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
-    .h-right { display: flex; align-items: center; gap: 0.75rem; }
-    .h-suite-pill { display: inline-flex; align-items: center; gap: 0.3rem; height: 32px; padding: 0 0.75rem; border-radius: 7px; background: var(--accent); color: #fff !important; font-size: 0.8rem; font-weight: 500; text-decoration: none; }
-    .h-suite-pill:hover { background: var(--accent-hover); }
     .guest-box { margin-top: 1.25rem; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.82rem; }
     .guest-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
     .mob-resp-list { display: none; flex-direction: column; gap: 0.7rem; margin-bottom: 1rem; }
@@ -542,8 +565,9 @@
 
     @media print {
       body, body.report-mode { background: #fff !important; }
-      .rep-card { border: none; box-shadow: none; padding: 0; }
-      header, .top-progress, .no-print, .toast-pill { display: none !important; }
+      .rep-card, .snap-card { border: none; box-shadow: none; padding: 0; }
+      header, .top-progress, .no-print, .toast-pill, .panel-seg-tabs { display: none !important; }
+      #repTabSummary, #repTabFacets, #repTabValidity { display: block !important; }
       main { display: block; padding: 0; min-height: auto; }
       .stage-wide { max-width: 100%; }
       .sec-h { page-break-after: avoid; }
@@ -555,7 +579,7 @@
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
-<script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");}catch(e){}</script>
+<script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");if(_p.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
 
 <div id="webviewBar" class="webview-bar no-print">
   Estás en el navegador interno de WhatsApp/Instagram. Para evitar bloqueos al descargar el PDF o perder tu avance, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).
@@ -576,6 +600,7 @@
     </div>
   </div>
 </header>
+<script>try{if(document.body.classList.contains("has-sess")&&!document.body.classList.contains("invite-mode")&&!document.body.classList.contains("panel-mode")){var _hb=document.getElementById("headerSuiteBtn");if(_hb){_hb.classList.add("signed");_hb.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
 <main>
   <div id="bootLoader" class="boot-loader">Cargando...</div>
@@ -606,9 +631,9 @@
     </div>
 
     <div class="btn-row">
-      <button id="btnStart" class="btn" onclick="startQuiz()">Aplicar para mí</button>
-      <button id="btnOneToggle" class="btn btn-ghost" onclick="toggleModePanel('one')">Evaluar a 1 persona</button>
-      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleModePanel('group')">Aplicar a un grupo</button>
+      <button id="btnStart" class="btn" onclick="startQuiz()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Aplicar para mí</span></button>
+      <button id="btnOneToggle" class="btn btn-soft" onclick="toggleModePanel('one')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span>Evaluar a 1 persona</span></button>
+      <button id="btnGroupToggle" class="btn btn-ghost" onclick="toggleModePanel('group')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Aplicar a un grupo</span></button>
       <button id="btnReset" class="btn btn-ghost" style="display:none;" onclick="resetQuiz()">Empezar de nuevo</button>
     </div>
 
@@ -1012,10 +1037,10 @@ function copySafe(txt, btn, okLabel = "Copiado") {
   const done = () => {
     showToast(okLabel || "Copiado");
     if (!btn) return;
-    if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+    if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
     btn.textContent = okLabel;
     clearTimeout(btn._ct);
-    btn._ct = setTimeout(() => btn.textContent = btn.dataset.orig, 1600);
+    btn._ct = setTimeout(() => { btn.innerHTML = btn.dataset.orig; }, 1600);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
@@ -1587,9 +1612,10 @@ function syncStartUI() {
   const n = answers.filter(v => v !== null).length;
   const b1 = document.getElementById("btnStart");
   const b2 = document.getElementById("btnReset");
-  if (n > 0 && n < 120) { b1.textContent = `Continuar (${n}/120)`; b2.style.display = "inline-flex"; }
-  else if (n === 120) { b1.textContent = STUDY_CODE ? "Finalizar y enviar" : "Ver informe"; b2.style.display = "inline-flex"; }
-  else { b1.textContent = STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"; b2.style.display = "none"; }
+  const playIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+  if (n > 0 && n < 120) { b1.innerHTML = `${playIcon}<span>Continuar (${n}/120)</span>`; b2.style.display = "inline-flex"; }
+  else if (n === 120) { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Finalizar y enviar" : "Ver informe"}</span>`; b2.style.display = "inline-flex"; }
+  else { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"}</span>`; b2.style.display = "none"; }
   document.getElementById("topBar").style.width = `${Math.round((n / 120) * 100)}%`;
   const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
   const hsb = document.getElementById("headerSuiteBtn");
@@ -2002,100 +2028,167 @@ function renderReport(useStd, opts = {}) {
         ? `<a class="panel-back-link" href="${SUITE_URL_BASE}">← Mis evaluaciones</a>`
         : `<a class="panel-back-link" href="./">← Inicio</a>`);
 
+  const _pdfSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+  const _xlsSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`;
+
   const fastRowHtml = res.rtFastPct > 0
     ? `<tr><td>Respuestas aceleradas (&lt; 1,2 s)</td><td>${res.rtFastPct} %</td><td>&lt; 25 %</td><td class="${res.rtFastPct < 25 ? 'badge-ok' : 'badge-warn'}">${res.rtFastPct < 25 ? 'Conforme' : 'Revisar'}</td></tr>`
     : "";
+  const heroTitleTxt = label || "Autoevaluación personal";
+  const statusRepHtml = res.valid
+    ? `<span class="badge-done">● Protocolo consistente</span>`
+    : `<button type="button" class="hero-flag-chip" onclick="setReportMainTab('validity')">○ Revisar consistencia ›</button>`;
+
+  const snapRowsHtml = res.domains.map(d => {
+    const leftPct = Math.max(4, Math.min(96, ((d.t - 20) / 60) * 100));
+    return `
+      <div class="snap-row">
+        <div class="snap-head">
+          <strong>${d.name} <span style="font-weight:400;color:var(--muted);font-size:0.78rem;">(${d.code})</span></strong>
+          <span style="font-variant-numeric:tabular-nums;"><strong style="color:var(--accent);">${d.band}</strong> <span style="color:var(--muted);">· T ${d.t.toFixed(0)}</span></span>
+        </div>
+        <div class="snap-track" title="Banda promedio T 45–55 · Puntuación T = ${d.t.toFixed(1)}"><div class="snap-band"></div><div class="snap-mid"></div><div class="snap-dot" style="left:${leftPct.toFixed(1)}%;"></div></div>
+        <div class="snap-poles"><span>${d.poleLo}</span><span>${d.poleHi}</span></div>
+      </div>`;
+  }).join("");
+
+  const synthRowsHtml = res.domains.map(d => `
+    <div class="rep-synth-item">
+      <div class="rep-synth-head">
+        <strong>${d.name} (${d.code})</strong>
+        <span class="rep-band-pill">${d.band} · T ${d.t.toFixed(1)}</span>
+      </div>
+      <p>${d.desc}</p>
+    </div>`).join("");
+
+  let facetsHtml = "";
+  res.domains.forEach(d => {
+    facetsHtml += `<div class="f-group"><h3>${d.name} (${d.code})</h3>`;
+    d.facets.forEach(f => {
+      const hi = f.band !== "Promedio" ? "highlight" : "";
+      facetsHtml += `<div class="f-line ${hi}"><span>${f.code} ${f.name}</span><span>${f.pd}/20 · ${f.band}</span></div>`;
+    });
+    facetsHtml += `</div>`;
+  });
+
+  const numRowsHtml = res.domains.map(d => `
+    <tr>
+      <td><strong>${d.name} (${d.code})</strong></td>
+      <td style="font-variant-numeric:tabular-nums;">${d.pd} [${d.icLow.toFixed(0)}–${d.icHigh.toFixed(0)}]</td>
+      <td style="font-variant-numeric:tabular-nums;">${d.pomp.toFixed(1)} %</td>
+      <td style="font-variant-numeric:tabular-nums;"><strong>${d.t.toFixed(1)}</strong></td>
+      <td>${d.band}</td>
+    </tr>`).join("");
+
   let html = `
     <div id="syncStatusSlot" class="no-print">${opts.doneMeta?.receipt_code ? `<div class="sync-pill">Respuesta ya registrada en <strong>${esc(STUDY_CODE)}</strong> · Comprobante: <strong>${esc(opts.doneMeta.receipt_code)}</strong></div>` : ""}</div>
     <div class="panel-top-bar no-print">
       ${repBackLeft}
       <div class="panel-top-icons">
         ${viewingFromPanel && currentProtoId ? `<button type="button" class="icon-sq-btn" title="Recargar informe" aria-label="Recargar informe" onclick="refreshParticipantReport(this)">${_refreshSvg}</button>` : ""}
-        <button type="button" class="icon-sq-btn" title="Ajustes de informe, firma y evaluación" aria-label="Ajustes de informe" onclick="openReportSettings()">${_gearSvg}</button>
+        <button type="button" class="icon-sq-btn" title="Ajustes de informe, firma y baremo" aria-label="Ajustes de informe" onclick="openReportSettings()">${_gearSvg}</button>
       </div>
     </div>
-    <div class="rep-card">
-    <div class="rep-banner" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">
+
+    <div class="rep-card rep-hero">
       <div style="width:100%;">
-        <h1>INFORME PSICOMÉTRICO Y HOJA DE PERFIL — TEST BIG FIVE (BF-ES)</h1>
-        <p class="rep-sub">5 Macrodominios y 30 Facetas Primarias · Estándar AERA / APA / NCME e ITC</p>
-        <div class="rep-meta-grid">
-          <span>Evaluado/a: <strong id="metaEvaluado">${esc(label || "Anónimo")}</strong></span>
-          <span>Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong></span>
-          ${clinic ? `<span id="metaClinicWrap">Institución: <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;">Institución: <strong id="metaClinic"></strong></span>`}
-          <span>Ámbito: <strong>${esc(scope)}</strong></span>
-          <span>Fecha: <strong>${fecha}</strong></span>
-          <span>Baremo: <strong>${res.normLabel}</strong></span>
+        <h1><span id="metaEvaluado">${esc(heroTitleTxt)}</span></h1>
+        <div class="rep-status-row">
+          ${statusRepHtml}
+          <span style="font-size:0.77rem;color:var(--muted);">Test Big Five (BF-ES) · ${fecha}</span>
+        </div>
+        <div class="rep-meta-line">
+          Baremo: <strong>${res.normLabel}</strong> · Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong>${clinic ? `<span id="metaClinicWrap"> · <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;"> · <strong id="metaClinic"></strong></span>`}
         </div>
       </div>
-      <div class="panel-actions rep-bar no-print">
-        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas A4" onclick="downloadPDF(true)">PDF (3 págs.)</button>
-        <button class="btn btn-ghost btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">Excel (.xlsx)</button>
+      <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
+        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas A4" onclick="downloadPDF(true)">${_pdfSvg}<span>PDF (3 págs.)</span></button>
+        <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
       </div>
     </div>
+
+    <div class="panel-seg-tabs cols-3 no-print" role="tablist">
+      <button type="button" class="panel-seg-btn active" data-rtab="summary" onclick="setReportMainTab('summary')">Resumen</button>
+      <button type="button" class="panel-seg-btn" data-rtab="facets" onclick="setReportMainTab('facets')">30 Facetas</button>
+      <button type="button" class="panel-seg-btn" data-rtab="validity" onclick="setReportMainTab('validity')">Validez y datos${!res.valid ? '<span class="seg-dot-warn" aria-hidden="true"></span>' : ''}</button>
     </div>
 
-    <div class="rep-card">
-    <div class="sec-h">I. Indicadores Psicométricos de Consistencia y Validez</div>
-    <div class="tbl-wrap" style="margin-bottom:0;">
-      <table>
-        <thead><tr><th>Indicador</th><th>Valor</th><th>Criterio</th><th>Estado</th></tr></thead>
-        <tbody>
-          <tr><td>Tasa de omisión</td><td>0 / 120</td><td>≤ 10 omisiones</td><td class="badge-ok">Conforme</td></tr>
-          <tr><td>Racha máxima idéntica (LongString)</td><td>${res.maxRun}</td><td>&lt; 12 seguidas</td><td class="${res.maxRun<12?'badge-ok':'badge-warn'}">${res.maxRun<12?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Varianza intra-sujeto (IRV)</td><td>${res.irv.toFixed(2)}</td><td>0,45 a 1,95</td><td class="${res.irv>=0.45&&res.irv<=1.95?'badge-ok':'badge-warn'}">${res.irv>=0.45&&res.irv<=1.95?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Consistencia intra-sujeto (r_pers)</td><td>${res.rPers.toFixed(2)}</td><td>≥ 0,30</td><td class="${res.rPers>=0.30?'badge-ok':'badge-warn'}">${res.rPers>=0.30?'Conforme':'Revisar'}</td></tr>
-          <tr><td>Tiempo activo de respuesta</td><td>${dur}</td><td>≥ 3 min</td><td class="${!res.speeding?'badge-ok':'badge-warn'}">${!res.speeding?'Conforme':'Revisar'}</td></tr>
-          ${fastRowHtml}
-        </tbody>
-      </table>
-    </div>
-    </div>
-
-    <div class="rep-card">
-    <div class="sec-h">II. Perfil de los Cinco Grandes Factores (Dominios Primarios)</div>`;
-
-  res.domains.forEach(d => {
-    const pct = Math.max(4, Math.min(98, ((d.t - 20) / 60) * 100));
-    html += `
-      <div class="dom-row">
-        <div class="dom-head">
-          <span class="dom-name">${d.name} (${d.code}) <span style="font-weight:400;color:var(--muted);font-size:0.82rem;">· BFQ: ${d.bfq}</span></span>
-          <span class="dom-nums">T = <strong>${d.t.toFixed(1)}</strong> · <strong>${d.band}</strong> · POMP ${d.pomp.toFixed(1)}% · PD ${d.pd} [${d.icLow.toFixed(0)}–${d.icHigh.toFixed(0)}]</span>
+    <div id="repTabSummary">
+      <div class="snap-card">
+        <div class="card-kicker">
+          <strong>Perfil de los 5 factores</strong>
+          <span>Banda normativa promedio: T 45–55</span>
         </div>
-        <div class="bar-bg"><div class="bar-band" title="Banda promedio T = 45–55"></div><div class="bar-fg" style="width:${pct.toFixed(1)}%;"></div><div class="bar-mid" title="Promedio normativo T = 50"></div></div>
-      </div>`;
-  });
+        ${snapRowsHtml}
+      </div>
 
-  html += `</div><div class="rep-card"><div class="sec-h">III. Perfil Analítico de las Treinta Facetas Primarias (PD 4–20)</div>
-    <p style="font-size:0.82rem;color:var(--muted);margin:-0.35rem 0 0.9rem;">Guía rápida: las 30 facetas detallan conductas específicas dentro de cada factor. Concéntrate primero en las filas resaltadas (Bajo, Muy Bajo, Alto o Muy Alto) y léelas en conjunto con su dominio principal.</p>
-    <div class="facets-cols">`;
-  res.domains.forEach(d => {
-    html += `<div class="f-group"><h3>${d.name} (${d.code})</h3>`;
-    d.facets.forEach(f => {
-      const hi = f.band !== "Promedio" ? "highlight" : "";
-      html += `<div class="f-line ${hi}"><span>${f.code} ${f.name}</span><span>${f.pd}/20 · ${f.band}</span></div>`;
-    });
-    html += `</div>`;
-  });
-  html += `</div></div>`;
-
-  html += `<div class="rep-card"><div class="sec-h">IV. Síntesis Psicométrica Integrada</div>
-    <div class="synth-box">`;
-  res.domains.forEach((d, i) => {
-    html += `<p><strong>${i + 1}. ${d.name.toUpperCase()} (${d.code}):</strong> PD = ${d.pd} (IC 95% [${d.icLow.toFixed(0)}–${d.icHigh.toFixed(0)}]; POMP = ${d.pomp.toFixed(1)}%; T = ${d.t.toFixed(1)} · ${d.band}). ${d.desc}</p>`;
-  });
-  html += `<p><strong>6. INTEGRACIÓN DE ESTILOS COMBINADOS:</strong> ${res.combined}</p>
-    </div></div>
-
-    <div class="rep-foot">
-      <strong>Alcance psicométrico (AERA / APA / NCME e ITC):</strong> Este informe describe rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos clínicos, educativos u organizacionales, sus resultados deben interpretarse integrados a la entrevista y al criterio profesional correspondiente.<br>
-      <strong>Referencia oficial:</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
+      <div class="rep-card">
+        <div class="card-kicker">
+          <strong>Síntesis psicométrica integrada</strong>
+          <span>Lectura dimensional</span>
+        </div>
+        ${synthRowsHtml}
+        <div class="rep-combined-box">
+          <strong>Estilos combinados</strong>
+          ${res.combined}
+        </div>
+      </div>
     </div>
-    <div class="btn-row no-print" style="margin-top:1.4rem;">
-      ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Limpiar datos de este dispositivo / Nueva aplicación</button>` : ""}
-      ${!STUDY_CODE ? `<a class="btn btn-ghost btn-sm" href="./recursos.html">Manual PDF, Excel y SPSS</a>` : ""}
+
+    <div id="repTabFacets" style="display:none;">
+      <div class="rep-card">
+        <div class="card-kicker">
+          <strong>30 facetas primarias (PD 4–20)</strong>
+          <span>Filas resaltadas = rasgos distintivos</span>
+        </div>
+        <div class="facets-cols">${facetsHtml}</div>
+      </div>
+    </div>
+
+    <div id="repTabValidity" style="display:none;">
+      <div class="rep-card">
+        <div class="card-kicker">
+          <strong>Consistencia y validez de respuesta</strong>
+          <span>Estándar AERA / APA / NCME</span>
+        </div>
+        <div class="tbl-wrap" style="margin-bottom:0;">
+          <table>
+            <thead><tr><th>Indicador</th><th>Valor</th><th>Criterio</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Tasa de omisión</td><td>0 / 120</td><td>≤ 10 omisiones</td><td class="badge-ok">Conforme</td></tr>
+              <tr><td>Racha máxima idéntica (LongString)</td><td>${res.maxRun}</td><td>&lt; 12 seguidas</td><td class="${res.maxRun<12?'badge-ok':'badge-warn'}">${res.maxRun<12?'Conforme':'Revisar'}</td></tr>
+              <tr><td>Varianza intra-sujeto (IRV)</td><td>${res.irv.toFixed(2)}</td><td>0,45 a 1,95</td><td class="${res.irv>=0.45&&res.irv<=1.95?'badge-ok':'badge-warn'}">${res.irv>=0.45&&res.irv<=1.95?'Conforme':'Revisar'}</td></tr>
+              <tr><td>Consistencia intra-sujeto (r_pers)</td><td>${res.rPers.toFixed(2)}</td><td>≥ 0,30</td><td class="${res.rPers>=0.30?'badge-ok':'badge-warn'}">${res.rPers>=0.30?'Conforme':'Revisar'}</td></tr>
+              <tr><td>Tiempo activo de respuesta</td><td>${dur}</td><td>≥ 3 min</td><td class="${!res.speeding?'badge-ok':'badge-warn'}">${!res.speeding?'Conforme':'Revisar'}</td></tr>
+              ${fastRowHtml}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-card">
+        <div class="card-kicker">
+          <strong>Puntuaciones normativas por dominio</strong>
+          <span>${res.normLabel} · Ámbito: ${esc(scope)}</span>
+        </div>
+        <div class="tbl-wrap" style="margin-bottom:0;">
+          <table>
+            <thead><tr><th>Macrodominio</th><th>PD [IC 95 %]</th><th>POMP</th><th>T</th><th>Nivel</th></tr></thead>
+            <tbody>${numRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-foot" style="margin-top:0.5rem;">
+        <strong>Alcance psicométrico (AERA / APA / NCME e ITC):</strong> Este informe describe rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos clínicos, educativos u organizacionales, sus resultados deben interpretarse integrados a la entrevista y al criterio profesional correspondiente.<br>
+        <strong>Referencia oficial:</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
+      </div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:1rem;">
+      ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva aplicación</button>` : ""}
+      ${!STUDY_CODE ? `<a class="btn btn-ghost btn-sm" href="./recursos.html">Documentación técnica y baremos</a>` : ""}
     </div>`;
 
   document.getElementById("view-report").innerHTML = html;
@@ -2104,6 +2197,18 @@ function renderReport(useStd, opts = {}) {
   if (!viewingFromPanel && !opts.skipSubmit) {
     submitProtocolToDB(normKey, label, useStd);
   }
+}
+
+function setReportMainTab(tab) {
+  const active = (tab === "facets" || tab === "validity") ? tab : "summary";
+  const m = { summary: "repTabSummary", facets: "repTabFacets", validity: "repTabValidity" };
+  Object.entries(m).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (k === active) ? "block" : "none";
+  });
+  document.querySelectorAll("#view-report .panel-seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.rtab === active);
+  });
 }
 
 function renderThanksReceipt(done) {
@@ -2825,7 +2930,7 @@ function setPanelMainTab(tab, filterOverride) {
   const rEl = document.getElementById("panelTabResponses");
   if (sEl) sEl.style.display = _panelMainTab === "summary" ? "block" : "none";
   if (rEl) rEl.style.display = _panelMainTab === "responses" ? "block" : "none";
-  document.querySelectorAll(".panel-seg-btn").forEach(b => {
+  document.querySelectorAll("#view-panel .panel-seg-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.ptab === _panelMainTab);
   });
   if (filterOverride) setPanelRespFilter(filterOverride);
@@ -3033,8 +3138,17 @@ async function loadEvaluatorPanel(opts) {
 
     // VISTA DEDICADA PARA EVALUACIÓN INDIVIDUAL (1 PERSONA)
     if (isIndividual) {
+      if (k.total_n > 0 && firstProtoId && !window._indAutoOpened && !opts.silent) {
+        window._indAutoOpened = true;
+        await openParticipantReport(firstProtoId, { textContent: "", disabled: false });
+        return;
+      }
       const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
       const directIndUrl = `${partUrl}&directo=1`;
+      const iPlaySvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+      const iSendSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+      const iCopySvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const iDocSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
       el.innerHTML = `
         ${topBarHtml}
         <div class="rep-banner">
@@ -3047,25 +3161,20 @@ async function loadEvaluatorPanel(opts) {
           </div>
           <div class="panel-actions">
             ${k.total_n > 0 && firstProtoId
-              ? `<button class="btn btn-primary-act" onclick="openParticipantReport(${firstProtoId}, this)">Abrir informe (PDF y Excel)</button>`
-              : `<a class="btn btn-primary-act" href="${directIndUrl}">Aplicar aquí</a>
-                 <a class="btn btn-ghost btn-sec-act" href="${waIndUrl}" target="_blank" rel="noopener">WhatsApp</a>
-                 <button class="btn btn-ghost btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">Copiar enlace</button>`
+              ? `<button class="btn btn-primary-act" onclick="openParticipantReport(${firstProtoId}, this)">${iDocSvg}<span>Abrir informe (PDF y Excel)</span></button>`
+              : `<a class="btn btn-primary-act" href="${directIndUrl}">${iPlaySvg}<span>Aplicar aquí</span></a>
+                 <a class="btn btn-soft btn-sec-act" href="${waIndUrl}" target="_blank" rel="noopener">${iSendSvg}<span>WhatsApp</span></a>
+                 <button class="btn btn-ghost btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${iCopySvg}<span>Copiar enlace</span></button>`
             }
           </div>
         </div>
-        <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:12px;padding:0.95rem 1.05rem;font-size:0.83rem;color:var(--muted);line-height:1.5;">
+        <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
           ${k.total_n > 0
             ? `<strong style="color:var(--ink);">Protocolo recibido.</strong> Abre el informe para ver el PDF de 3 páginas, descargar el Excel o editar membrete y firma.`
             : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`
           }
         </div>
       `;
-      if (k.total_n > 0 && firstProtoId && !window._indAutoOpened && !opts.silent) {
-        window._indAutoOpened = true;
-        await openParticipantReport(firstProtoId, { textContent: "", disabled: false });
-        return;
-      }
       show("view-panel");
       return;
     }
@@ -3150,6 +3259,11 @@ async function loadEvaluatorPanel(opts) {
     const showFilters = k.flagged_n > 0 && k.total_n > 3;
     const showSearch = k.total_n > 3;
 
+    const gPdfSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+    const gXlsSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`;
+    const gCopySvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const gSendSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+
     el.innerHTML = `
       ${topBarHtml}
       <div class="rep-banner">
@@ -3164,8 +3278,8 @@ async function loadEvaluatorPanel(opts) {
         </div>
         <div class="panel-actions ${k.total_n > 0 ? "pair-equal" : ""}">
           ${k.total_n > 0
-            ? `<button class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">PDF grupal</button>
-               <button class="btn btn-ghost btn-sec-act" onclick="downloadGroupExcel(this, false)">Excel (.xlsx)</button>
+            ? `<button class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>PDF grupal</span></button>
+               <button class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel (.xlsx)</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
@@ -3174,8 +3288,8 @@ async function loadEvaluatorPanel(opts) {
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(this, true)">Compartir Excel</button>
                  </div>
                </details>`
-            : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-               <button class="btn btn-ghost btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">Copiar enlace</button>`
+            : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener">${gSendSvg}<span>Enviar por WhatsApp</span></a>
+               <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>`
           }
         </div>
       </div>
@@ -3184,8 +3298,8 @@ async function loadEvaluatorPanel(opts) {
       <div id="panelLinkStrip" class="link-strip" style="display:${st.is_open ? "flex" : "none"};">
         <div class="link-strip-txt">Enlace del test<span class="link-strip-sub">${hasSuite ? "Guardado en tu cuenta" : "Sin cuenta · activo 12 meses"}</span></div>
         <div class="link-strip-acts">
-          <button type="button" class="btn btn-ghost" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">Copiar</button>
-          <a class="btn btn-ghost" href="${waGrpUrl}" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="btn btn-ghost" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar</span></button>
+          <a class="btn btn-soft" href="${waGrpUrl}" target="_blank" rel="noopener">${gSendSvg}<span>WhatsApp</span></a>
         </div>
       </div>` : ""}
 
@@ -3312,7 +3426,7 @@ function copyCodedLink(baseUrl, btn) {
 }
 
 async function downloadGroupPDF(btn, mode) {
-  const orig = btn.textContent;
+  const orig = btn.innerHTML;
   btn.disabled = true; btn.textContent = mode === "preview" ? "Generando vista..." : "Generando PDF...";
   try {
     await ensurePdfLibs(mode === "preview");
@@ -3632,7 +3746,7 @@ async function downloadGroupPDF(btn, mode) {
   } catch (e) {
     showToast(e.message || "Error al generar el resumen grupal PDF.", true);
   } finally {
-    btn.disabled = false; btn.textContent = orig;
+    btn.disabled = false; btn.innerHTML = orig;
   }
 }
 
