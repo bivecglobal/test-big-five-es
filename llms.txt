@@ -59,6 +59,8 @@ Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estra
 - Test Automatizado en Excel (sin macros): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx
 - Libro Maestro de Baremos en Excel (9 hojas): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx
 - Sintaxis Oficial SPSS (.sps): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps
+- Calificador Oficial en R (.R): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_R.R
+- Calificador Oficial en Python (.py): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_Python.py
 - Anexo 1 (Cuadernillo y Hoja de Respuestas PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf
 - Anexo 2 (Tablas de Baremos y Hoja de Perfil PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
