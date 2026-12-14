@@ -51,7 +51,7 @@
 
   <style>
     :root {
-      --bg: #ffffff;
+      --bg: #f8fafc;
       --subtle: #f1f5f9;
       --ink: #0f172a;
       --muted: #64748b;
@@ -66,8 +66,6 @@
     }
     * { box-sizing: border-box; }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
-    .brand-mark { width:24px; height:24px; border-radius:6px; background:var(--accent); color:#fff; font-size:0.74rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .h-left a { display:inline-flex; align-items:center; gap:0.45rem; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
@@ -80,26 +78,39 @@
     .top-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--line); z-index: 50; }
     .top-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.22s ease; }
 
-    /* CABECERA MÍNIMA */
+    /* CABECERA UNIFICADA BIVEC OPEN LAB (56px CENTRADA) */
     header {
       height: 56px; padding: 0 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line); font-size: 0.875rem;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+      position: sticky; top: 0; z-index: 30;
     }
-    .h-left { font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: 0.45rem; color: var(--accent); }
+    .head-in { max-width: 1040px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .h-left { font-weight: 700; font-size: 0.96rem; letter-spacing: -0.015em; display: flex; align-items: center; gap: 0.45rem; color: var(--accent); }
+    .h-left .b-sub { font-weight: 400; color: var(--muted); margin-left: 0.22rem; }
     .study-tag { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .h-mid { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.84rem; }
-    .h-right a { color: var(--muted); font-size: 0.84rem; }
-    .h-right a:hover { color: var(--accent); }
+    .h-right { display: flex; align-items: center; gap: 1.15rem; }
+    .h-right a { color: var(--muted); font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
+    @media (hover:hover) and (pointer:fine) { .h-right a:hover { color: var(--accent); } }
+    .h-suite-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; height: 34px; padding: 0 0.85rem; border-radius: 8px; background: var(--accent); color: #fff !important; font-size: 0.82rem !important; font-weight: 600 !important; text-decoration: none; }
+    .h-suite-pill.signed { background: var(--accent-soft); color: var(--accent) !important; border: 1px solid rgba(30,58,95,0.16); }
+    @media (hover:hover) and (pointer:fine) {
+      .h-suite-pill:hover { background: var(--accent-hover); }
+      .h-suite-pill.signed:hover { background: #dfe9f5; }
+    }
+    body.panel-mode .h-pub-link, body.report-mode .h-pub-link { display: none; }
+    @media (max-width: 640px) { .h-pub-link { display: none; } .h-right { gap: 0.6rem; } }
 
     main {
       min-height: calc(100vh - 56px);
       display: flex; flex-direction: column; justify-content: center;
       padding: 2rem 1.25rem 3.5rem;
     }
-    .stage { width: 100%; max-width: 640px; margin: 0 auto; }
-    .stage-wide { width: 100%; max-width: 840px; margin: 0 auto; }
+    .stage { width: 100%; max-width: 680px; margin: 0 auto; }
+    .stage-wide { width: 100%; max-width: 880px; margin: 0 auto; }
+    .start-wrap { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 2rem 2.1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    @media (max-width: 640px) { .start-wrap { padding: 1.35rem 1.15rem; border-radius: 14px; } }
 
     /* 1. PANTALLA DE INICIO */
     .start-wrap h1 {
@@ -327,7 +338,8 @@
     .modal-card p { margin: 0 0 0.65rem; color: var(--muted); }
 
     /* 2. PREGUNTA ÚNICA (ENUNCIADO COMO FOCO ÚNICO + 5 CÍRCULOS ESTABLES) */
-    .q-wrap { padding: 1.25rem 0; }
+    .q-wrap, #view-finish { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 1.95rem 1.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    @media (max-width: 640px) { .q-wrap, #view-finish { padding: 1.35rem 1.05rem; border-radius: 14px; } }
     .q-counter { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; text-align: center; }
     .q-text {
       font-size: clamp(1.3rem, 3.6vw, 1.72rem);
@@ -551,13 +563,17 @@
 <div class="top-progress no-print"><div id="topBar" class="top-progress-fill"></div></div>
 
 <header class="no-print">
-  <div class="h-left">
-    <a id="headerBrandLink" href="../evaluacion/" title="Volver a Evaluación Psicométrica"><span class="brand-mark" aria-hidden="true">B</span><span>BIVEC <span style="font-weight:400;color:var(--muted);">Open Lab / BF-ES</span></span></a>
-    <span id="studyBadge" class="study-tag" style="display:none;"></span>
-  </div>
-  <div id="headerCounter" class="h-mid"></div>
-  <div class="h-right">
-    <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Mi cuenta</a>
+  <div class="head-in">
+    <div class="h-left">
+      <a id="headerBrandLink" href="../" title="Ir a BIVEC Open Lab">BIVEC<span class="b-sub">Open Lab</span></a>
+      <span id="studyBadge" class="study-tag" style="display:none;"></span>
+    </div>
+    <div id="headerCounter" class="h-mid"></div>
+    <div class="h-right">
+      <a class="h-pub-link" href="../evaluacion/">Evaluación</a>
+      <a class="h-pub-link" href="./recursos.html">Documentación</a>
+      <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Iniciar sesión</a>
+    </div>
   </div>
 </header>
 
@@ -1139,8 +1155,9 @@ if (STUDY_CODE) {
   if (hbl) {
     hbl.removeAttribute("href");
     hbl.style.pointerEvents = "none";
-    hbl.innerHTML = `<span class="brand-mark" aria-hidden="true">B</span><span>Big Five <span style="font-weight:400;color:var(--muted);">· BF-ES</span></span>`;
+    hbl.innerHTML = `Big Five<span class="b-sub">· BF-ES</span>`;
   }
+  document.querySelectorAll(".h-pub-link").forEach(a => a.style.display = "none");
   const b = document.getElementById("studyBadge");
   if (b) b.style.display = "none";
   const oneBtn = document.getElementById("btnOneToggle");
@@ -1578,12 +1595,23 @@ function syncStartUI() {
   const hsb = document.getElementById("headerSuiteBtn");
   if (hsb && !STUDY_CODE) {
     hsb.href = SUITE_URL_BASE;
-    hsb.textContent = hasSuite ? "Mi cuenta" : "Iniciar sesión";
+    hsb.classList.toggle("signed", hasSuite);
+    hsb.innerHTML = hasSuite
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>`
+      : `Iniciar sesión`;
   }
   const sh = document.getElementById("startSavedHint");
   if (sh) {
-    sh.style.display = n > 0 ? "block" : "none";
-    sh.textContent = n > 0 ? `Progreso guardado automáticamente en este dispositivo (${n}/120).` : "";
+    if (n > 0) {
+      sh.style.display = "block";
+      sh.textContent = `Progreso guardado automáticamente en este dispositivo (${n}/120).`;
+    } else if (hasSuite && !STUDY_CODE) {
+      sh.style.display = "block";
+      sh.innerHTML = `● Sesión activa · Las evaluaciones a 1 persona o grupos se guardarán directo en <a href="${SUITE_URL_BASE}" style="text-decoration:underline;">Mi cuenta</a>.`;
+    } else {
+      sh.style.display = "none";
+      sh.textContent = "";
+    }
   }
   renderGuestStudiesBox();
 }
@@ -1808,6 +1836,7 @@ document.addEventListener("keydown", e => {
     closePanelSettings();
     closeReportSettings();
     resolveBfConfirm(false);
+    document.querySelectorAll("details.more-drop[open]").forEach(d => d.open = false);
     document.getElementById("ethicModal").classList.remove("open");
     return;
   }
@@ -2958,8 +2987,8 @@ async function loadEvaluatorPanel(opts) {
     const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
     const hBrand = document.getElementById("headerBrandLink");
     if (hBrand) {
-      hBrand.innerHTML = `<span class="brand-mark" aria-hidden="true">B</span><span>BIVEC <span style="font-weight:400;color:var(--muted);">Open Lab / BF-ES</span></span>`;
-      hBrand.href = hasSuite ? SUITE_URL_BASE : "../evaluacion/";
+      hBrand.innerHTML = `BIVEC<span class="b-sub">Open Lab</span>`;
+      hBrand.href = hasSuite ? SUITE_URL_BASE : "../";
     }
     const hsb = document.getElementById("headerSuiteBtn");
     if (hsb) {
@@ -3215,6 +3244,12 @@ async function loadEvaluatorPanel(opts) {
     }
   }
 }
+
+document.addEventListener("click", e => {
+  document.querySelectorAll("details.more-drop[open]").forEach(d => {
+    if (!d.contains(e.target)) d.open = false;
+  });
+});
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && PANEL_CODE && PANEL_KEY && document.getElementById("view-panel")?.style.display === "block") {
