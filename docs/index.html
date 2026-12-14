@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test de Personalidad Big Five en Español (BF-ES · 120 Ítems) | BIVEC Open Lab</title>
   <meta name="description" content="Aplica el Test de Personalidad Big Five (BF-ES · IPIP-NEO-120, 30 facetas) en español desde celular o PC. Informe psicométrico completo en PDF y descarga de datos en Excel/SPSS.">
-  <link rel="canonical" href="https://bivecglobal.github.io/test-big-five-es/">
+  <link rel="canonical" href="https://somosbivec.com/test-big-five-es/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://bivec-bfes-api.somosbivec.workers.dev" crossorigin>
+  <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="BIVEC Open Lab">
   <meta property="og:title" content="Test de Personalidad Big Five en Español (BF-ES · 120 Ítems)">
   <meta property="og:description" content="Evaluación abierta de 5 dimensiones y 30 facetas (IPIP-NEO-120) con baremos hispanohablantes (N = 2.518). Aplicación desde celular o PC sin registro obligatorio.">
-  <meta property="og:url" content="https://bivecglobal.github.io/test-big-five-es/">
+  <meta property="og:url" content="https://somosbivec.com/test-big-five-es/">
   <meta name="twitter:card" content="summary">
   <meta name="citation_title" content="Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante">
   <meta name="citation_author" content="Imbaquingo Castro, Jaime Alexander">
@@ -38,12 +38,12 @@
     "publisher": {
       "@type": "Organization",
       "name": "BIVEC Open Lab",
-      "url": "https://bivecglobal.github.io/"
+      "url": "https://somosbivec.com/"
     },
     "datePublished": "2026-12-12",
     "inLanguage": "es",
     "identifier": "https://doi.org/10.5281/zenodo.25072172",
-    "url": "https://bivecglobal.github.io/test-big-five-es/",
+    "url": "https://somosbivec.com/test-big-five-es/",
     "isAccessibleForFree": true,
     "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
@@ -1097,7 +1097,7 @@ function getPillVal(groupId, fallback) {
   return a ? a.dataset.val : fallback;
 }
 
-const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
+const API_BASE = "https://api.somosbivec.com";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const STUDY_CODE = (URL_PARAMS.get("estudio") || "").trim().toUpperCase();
 const PANEL_CODE = (URL_PARAMS.get("panel") || "").trim().toUpperCase();

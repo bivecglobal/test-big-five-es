@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manual, Baremos, Excel, SPSS y Calificador CSV — Test Big Five (BF-ES) | BIVEC Open Lab</title>
   <meta name="description" content="Descarga el Manual Técnico PDF del Test Big Five en español (BF-ES v1.3.0), cuadernillo de 120 ítems, baremos hispanohablantes (N=2.518), Excel automatizado, sintaxis SPSS y calificador por lotes CSV.">
-  <link rel="canonical" href="https://bivecglobal.github.io/test-big-five-es/recursos.html">
+  <link rel="canonical" href="https://somosbivec.com/test-big-five-es/recursos.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="BIVEC Open Lab">
   <meta property="og:title" content="Manual PDF, Baremos, Excel y SPSS — Test Big Five (BF-ES v1.3.0)">
   <meta property="og:description" content="Descarga directa del Manual Técnico (39 págs.), baremos hispanohablantes (N=2.518), Excel automatizado, sintaxis SPSS y anexos éticos con DOI oficial.">
-  <meta property="og:url" content="https://bivecglobal.github.io/test-big-five-es/recursos.html">
+  <meta property="og:url" content="https://somosbivec.com/test-big-five-es/recursos.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -622,7 +622,7 @@ const DOM = [
   { c:"A", m:87.25, sd:11.65, f:[[4,34,64,94],[9,39,69,99],[14,44,74,104],[19,49,79,109],[24,54,84,114],[29,59,89,119]] },
   { c:"C", m:88.23, sd:13.73, f:[[5,35,65,95],[10,40,70,100],[15,45,75,105],[20,50,80,110],[25,55,85,115],[30,60,90,120]] }
 ];
-const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
+const API_BASE = "https://api.somosbivec.com";
 
 function extract120FromRow(cols) {
   const vals = cols.map(v => String(v ?? "").trim().replace(/^"|"$/g, ""));
