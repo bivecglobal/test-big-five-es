@@ -40,6 +40,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "@id": "https://somosbivec.com/test-big-five-es/#app",
         "name": "Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
@@ -47,11 +48,13 @@
         "url": "https://somosbivec.com/test-big-five-es/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {
+          "@id": "https://alexandericastro.github.io/#person",
           "@type": "Person",
           "name": "Jaime Alexander Imbaquingo Castro",
           "sameAs": "https://orcid.org/0009-0001-3526-946X"
         },
         "publisher": {
+          "@id": "https://somosbivec.com/#organization",
           "@type": "Organization",
           "name": "BIVEC Open Lab",
           "url": "https://somosbivec.com/"
@@ -2511,6 +2514,7 @@ function renderReport(useStd, opts = {}) {
 
     <div class="btn-row no-print" style="margin-top:1rem;">
       ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva aplicación</button>` : ""}
+      ${!STUDY_CODE ? `<a class="btn btn-ghost btn-sm" href="../big-five/">Guía del modelo Big Five</a>` : ""}
       ${!STUDY_CODE ? `<a class="btn btn-ghost btn-sm" href="./recursos.html">Documentación técnica y baremos</a>` : ""}
     </div>`;
 
