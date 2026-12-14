@@ -902,6 +902,7 @@
           <summary>Ver ficha técnica, fiabilidad (α/ω), DOI y respaldo científico</summary>
           <div class="faq-a">
             <strong>Base psicométrica:</strong> IPIP-NEO-120 (Johnson, 2014; Goldberg, 1999; modelo de Costa &amp; McCrae, 1992).<br>
+            <strong>Equivalencia de escala web–manual (ITC):</strong> La interfaz digital usa anclajes breves de autodescripción (<em>1 = Para nada · 2 = Muy poco · 3 = Neutral · 4 = Bastante · 5 = Totalmente</em>) para reducir carga cognitiva en pantalla, funcionalmente equivalentes punto a punto a la Escala de Exactitud 1–5 del Manual BF-ES v1.3 (<em>1 = Muy inexacto … 5 = Muy exacto</em>), preservando idéntica métrica bipolar e inversión de los 55 ítems negativos.<br>
             <strong>Confiabilidad (BF-ES v1.3.0):</strong> alfa de Cronbach α = 0,78–0,89 y omega de McDonald ω = 0,79–0,89; controles automáticos de calidad de respuesta (<em>LongString</em>, <em>IRV</em>, <em>r_pers</em> y tiempos).<br>
             <strong>Licencia y archivo:</strong> CC BY-SA 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">10.5281/zenodo.25072172</a> · Dirección científica: <a href="../nosotros/" style="color:var(--accent);text-decoration:underline;">BIVEC Open Lab</a>.
           </div>
@@ -924,18 +925,18 @@
   <!-- 2. UNA PREGUNTA POR PANTALLA -->
   <section id="view-quiz" class="stage q-wrap" style="display:none;">
     <div id="qGuide" class="q-guide">
-      <strong>Indica qué tan exacto es cada enunciado para describir cómo eres habitualmente</strong> (escala oficial BF-ES: 1 = Muy inexacto · 5 = Muy exacto).<br>
+      <strong>Responde según cómo eres habitualmente, no como te gustaría ser.</strong><br>
       No hay respuestas correctas ni incorrectas; tu primera impresión suele ser la más precisa.
     </div>
     <div id="qCounter" class="q-counter">Pregunta 1 de 120</div>
     <div id="qText" class="q-text">Me preocupo por las cosas.</div>
 
-    <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Escala de exactitud del 1 al 5">
-      <div class="scale-opt" data-v="1"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Muy inexacto">1</button><span class="scale-lbl">Muy inexacto</span></div>
-      <div class="scale-opt" data-v="2"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Moderadamente inexacto">2</button><span class="scale-lbl">Mod. inexacto</span></div>
-      <div class="scale-opt" data-v="3"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Ni exacto ni inexacto">3</button><span class="scale-lbl">Neutral</span></div>
-      <div class="scale-opt" data-v="4"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Moderadamente exacto">4</button><span class="scale-lbl">Mod. exacto</span></div>
-      <div class="scale-opt" data-v="5"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Muy exacto">5</button><span class="scale-lbl">Muy exacto</span></div>
+    <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Nivel de identificación del 1 al 5 (equivalente a Escala de Exactitud BF-ES)">
+      <div class="scale-opt" data-v="1"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Para nada (equiv. Muy inexacto)">1</button><span class="scale-lbl">Para nada</span></div>
+      <div class="scale-opt" data-v="2"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Muy poco (equiv. Moderadamente inexacto)">2</button><span class="scale-lbl">Muy poco</span></div>
+      <div class="scale-opt" data-v="3"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Neutral (equiv. Ni exacto ni inexacto)">3</button><span class="scale-lbl">Neutral</span></div>
+      <div class="scale-opt" data-v="4"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Bastante (equiv. Moderadamente exacto)">4</button><span class="scale-lbl">Bastante</span></div>
+      <div class="scale-opt" data-v="5"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Totalmente (equiv. Muy exacto)">5</button><span class="scale-lbl">Totalmente</span></div>
     </div>
 
     <div class="q-nav">
@@ -1142,11 +1143,11 @@ const ITEMS = [
 ];
 
 const SCALE_LABELS = {
-  1: "1 · Muy inexacto",
-  2: "2 · Moderadamente inexacto",
-  3: "3 · Ni exacto ni inexacto",
-  4: "4 · Moderadamente exacto",
-  5: "5 · Muy exacto"
+  1: "1 · Para nada (equiv. Muy inexacto)",
+  2: "2 · Muy poco (equiv. Moderadamente inexacto)",
+  3: "3 · Neutral (equiv. Ni exacto ni inexacto)",
+  4: "4 · Bastante (equiv. Moderadamente exacto)",
+  5: "5 · Totalmente (equiv. Muy exacto)"
 };
 
 const NEG_ITEMS = new Set([
