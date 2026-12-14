@@ -356,6 +356,22 @@
     .status-switch.is-open .ss-dot { background: #16a34a; }
     .status-switch.is-open .ss-track { background: #16a34a; }
     .status-switch.is-open .ss-thumb { transform: translateX(12px); }
+    .inst-meta-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.62rem; border-radius: 999px; background: #F1F5F9; border: 1px solid #E2E8F0; color: #334155; font-size: 0.75rem; font-weight: 600; letter-spacing: -0.01em; }
+    .csort { position: relative; display: inline-block; }
+    .csort-btn { height: 34px; padding: 0 0.72rem 0 0.8rem; border: 1px solid #E2E8F0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.32rem; white-space: nowrap; transition: border-color 0.14s, background 0.14s; }
+    .csort-btn:hover, .csort.open .csort-btn { border-color: var(--accent); background: var(--subtle); }
+    .csort-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 170px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.14); padding: 0.3rem; z-index: 96; display: none; flex-direction: column; gap: 0.12rem; }
+    .csort.open .csort-menu { display: flex; }
+    .csort-opt { width: 100%; border: none; background: transparent; padding: 0.48rem 0.65rem; border-radius: 7px; font: inherit; font-size: 0.82rem; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; text-align: left; }
+    .csort-opt:hover { background: var(--subtle); color: var(--accent); }
+    .csort-opt.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .csort.csort-block { display: block; width: 100%; }
+    .csort.csort-block .csort-btn { width: 100%; height: auto; min-height: 40px; padding: 0.52rem 0.75rem; border-radius: 8px; border: 1px solid var(--line-strong); justify-content: space-between; font-size: 0.88rem; font-weight: 400; text-align: left; white-space: normal; line-height: 1.3; }
+    .csort.csort-block .csort-menu { left: 0; right: 0; min-width: 100%; max-height: 240px; overflow-y: auto; z-index: 120; }
+    .csort.csort-block .csort-btn svg { flex-shrink: 0; color: var(--muted); transition: transform 0.16s; }
+    .csort.csort-block.open .csort-btn svg { transform: rotate(180deg); color: var(--accent); }
+    .qe-grid .csort.csort-block .csort-btn { height: 38px; min-height: 38px; padding: 0 0.65rem; border-radius: 7px; border-color: #cbd5e1; font-size: 0.84rem; white-space: nowrap; }
+    .qe-grid .csort.csort-block .csort-btn span { overflow: hidden; text-overflow: ellipsis; }
 
     .hero-kpi-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 0.7rem; margin: 0.55rem 0 0.35rem; font-variant-numeric: tabular-nums; }
     .hero-kpi-num { font-size: 1.55rem; font-weight: 700; color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; }
@@ -852,7 +868,7 @@
 
     <div id="studyMetaBanner" style="display:none;margin-top:1.1rem;padding:0.75rem 0.95rem;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;font-size:0.84rem;color:var(--accent);"></div>
 
-    <p id="startFoot" class="start-foot">Documentación para tesis e investigación: <a href="./recursos.html">Manual PDF, baremos, Excel, sintaxis SPSS y cita APA 7</a>.</p>
+    <p id="startFoot" class="start-foot">Documentación para tesis e investigación: <a href="./recursos.html">Manual PDF, baremos, Excel, sintaxis SPSS y cita APA&nbsp;7</a>.</p>
 
     <div id="bfSeoGuide" class="bf-seo-guide" style="margin-top:3rem;">
       <h2>¿Qué mide el Test de Personalidad Big Five (BF-ES)?</h2>
@@ -971,22 +987,36 @@
         Incluir línea de firma y fecha en el PDF
       </label>
       <div class="field">
-        <label for="fNorm">Baremo normativo de referencia</label>
-        <select id="fNorm">
-          <option value="general">General Hispanohablante (Estándar · N = 2.518)</option>
-          <option value="varones">Referencia Clínica: Varones (n = 1.356)</option>
-          <option value="mujeres">Referencia Clínica: Mujeres (n = 1.162)</option>
-        </select>
+        <label>Baremo normativo de referencia</label>
+        <input type="hidden" id="fNorm" value="general">
+        <div id="fNormDrop" class="csort csort-block">
+          <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCustomSel('fNorm', event)">
+            <span id="fNormLbl">General Hispanohablante (Estándar · N = 2.518)</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="csort-menu" role="listbox">
+            <button type="button" class="csort-opt active" data-val="general" onclick="pickCustomSel('fNorm','general','General Hispanohablante (Estándar · N = 2.518)')"><span>General Hispanohablante (Estándar · N = 2.518)</span><span>✓</span></button>
+            <button type="button" class="csort-opt" data-val="varones" onclick="pickCustomSel('fNorm','varones','Referencia Clínica: Varones (n = 1.356)')"><span>Referencia Clínica: Varones (n = 1.356)</span></button>
+            <button type="button" class="csort-opt" data-val="mujeres" onclick="pickCustomSel('fNorm','mujeres','Referencia Clínica: Mujeres (n = 1.162)')"><span>Referencia Clínica: Mujeres (n = 1.162)</span></button>
+          </div>
+        </div>
       </div>
       <div class="field">
-        <label for="fScope">Ámbito de aplicación (opcional)</label>
-        <select id="fScope">
-          <option value="Autoconocimiento / Orientación">Autoconocimiento / Orientación</option>
-          <option value="Clínico / Evaluación Psicológica">Clínico / Evaluación Psicológica</option>
-          <option value="Académico / Investigación">Académico / Investigación</option>
-          <option value="Educativo / Docencia">Educativo / Docencia</option>
-          <option value="Organizacional / Desarrollo">Organizacional / Desarrollo</option>
-        </select>
+        <label>Ámbito de aplicación (opcional)</label>
+        <input type="hidden" id="fScope" value="Autoconocimiento / Orientación">
+        <div id="fScopeDrop" class="csort csort-block">
+          <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCustomSel('fScope', event)">
+            <span id="fScopeLbl">Autoconocimiento / Orientación</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="csort-menu" role="listbox">
+            <button type="button" class="csort-opt active" data-val="Autoconocimiento / Orientación" onclick="pickCustomSel('fScope','Autoconocimiento / Orientación','Autoconocimiento / Orientación')"><span>Autoconocimiento / Orientación</span><span>✓</span></button>
+            <button type="button" class="csort-opt" data-val="Clínico / Evaluación Psicológica" onclick="pickCustomSel('fScope','Clínico / Evaluación Psicológica','Clínico / Evaluación Psicológica')"><span>Clínico / Evaluación Psicológica</span></button>
+            <button type="button" class="csort-opt" data-val="Académico / Investigación" onclick="pickCustomSel('fScope','Académico / Investigación','Académico / Investigación')"><span>Académico / Investigación</span></button>
+            <button type="button" class="csort-opt" data-val="Educativo / Docencia" onclick="pickCustomSel('fScope','Educativo / Docencia','Educativo / Docencia')"><span>Educativo / Docencia</span></button>
+            <button type="button" class="csort-opt" data-val="Organizacional / Desarrollo" onclick="pickCustomSel('fScope','Organizacional / Desarrollo','Organizacional / Desarrollo')"><span>Organizacional / Desarrollo</span></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1397,7 +1427,7 @@ if (STUDY_CODE) {
   document.getElementById("btnFinishPrimary").textContent = "Finalizar y enviar respuestas";
   const skipBtn = document.getElementById("btnFinishSkip");
   if (skipBtn) skipBtn.style.display = "none";
-  document.getElementById("fScope").value = "Académico / Investigación";
+  syncCustomSel("fScope", "Académico / Investigación");
 
   const revealInvite = () => {
     if (!DIRECT_MODE && !SAVED_DONE && document.body.classList.contains("boot-hide")) {
@@ -1515,14 +1545,51 @@ window.addEventListener("beforeunload", e => {
 
 let quizHistoryPushed = false;
 let pdfModalHistoryPushed = false;
+let bfOverlayHistActive = false;
+let bfOverlayHistIgnore = false;
+function _bfHasNonPdfModal() {
+  return ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal"]
+    .some(id => document.getElementById(id)?.classList.contains("open"));
+}
+(function initBfModalBackGuard(){
+  const ids = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal"];
+  const obs = new MutationObserver(() => {
+    const anyOpen = _bfHasNonPdfModal();
+    if (anyOpen && !bfOverlayHistActive) {
+      try { history.pushState({ bfesOverlay: true }, ""); bfOverlayHistActive = true; } catch(e) {}
+    } else if (!anyOpen && bfOverlayHistActive) {
+      bfOverlayHistActive = false;
+      if (history.state && history.state.bfesOverlay) {
+        bfOverlayHistIgnore = true;
+        try { history.back(); } catch(e) { bfOverlayHistIgnore = false; }
+      }
+    }
+  });
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+  });
+})();
 window.addEventListener("popstate", () => {
+  if (bfOverlayHistIgnore) { bfOverlayHistIgnore = false; return; }
   if (document.getElementById("pdfModal").classList.contains("open")) {
     closePdfPreview(true);
     return;
   }
-  if (document.getElementById("ethicModal").classList.contains("open")) {
-    document.getElementById("ethicModal").classList.remove("open");
-    return;
+  const modalOrder = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal"];
+  for (const id of modalOrder) {
+    const el = document.getElementById(id);
+    if (el && el.classList.contains("open")) {
+      bfOverlayHistActive = false;
+      el.classList.remove("open");
+      if (id === "bfConfirmModal" && typeof _bfConfirmRes === "function") {
+        const r = _bfConfirmRes; _bfConfirmRes = null; r(false);
+      }
+      if (_bfHasNonPdfModal()) {
+        try { history.pushState({ bfesOverlay: true }, ""); bfOverlayHistActive = true; } catch(e) {}
+      }
+      return;
+    }
   }
   if (document.getElementById("view-quiz").style.display === "block") {
     if (idx > 0) {
@@ -2600,11 +2667,20 @@ function openReportSettings() {
       <div><label>Evaluado/a</label><input id="qeName" value="${esc(label === "Anónimo" ? "" : (label || ""))}" placeholder="Código o nombre"></div>
       <div><label>Evaluador/a</label><input id="qeEval" value="${esc(evaluator === "Autoadministrado" ? "" : (evaluator || ""))}" placeholder="Ej. Psic. Ana Gómez"></div>
       <div><label>Membrete opcional</label><input id="qeClinic" value="${esc(clinic || "")}" placeholder="Vacío = formato neutro"></div>
-      <div><label>Baremo</label><select id="qeNorm">
-        <option value="general" ${normKey==='general'?'selected':''}>General (N=2.518)</option>
-        <option value="varones" ${normKey==='varones'?'selected':''}>Varones (n=1.356)</option>
-        <option value="mujeres" ${normKey==='mujeres'?'selected':''}>Mujeres (n=1.162)</option>
-      </select></div>
+      <div><label>Baremo</label>
+        <input type="hidden" id="qeNorm" value="${esc(normKey || 'general')}">
+        <div id="qeNormDrop" class="csort csort-block">
+          <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCustomSel('qeNorm', event)">
+            <span id="qeNormLbl">${({ general:"General (N = 2.518)", varones:"Varones (n = 1.356)", mujeres:"Mujeres (n = 1.162)" })[normKey || "general"] || "General (N = 2.518)"}</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="csort-menu" role="listbox">
+            <button type="button" class="csort-opt ${(normKey||'general')==='general'?'active':''}" data-val="general" onclick="pickCustomSel('qeNorm','general','General (N = 2.518)')"><span>General (N = 2.518)</span>${(normKey||'general')==='general'?'<span>✓</span>':''}</button>
+            <button type="button" class="csort-opt ${normKey==='varones'?'active':''}" data-val="varones" onclick="pickCustomSel('qeNorm','varones','Varones (n = 1.356)')"><span>Varones (n = 1.356)</span>${normKey==='varones'?'<span>✓</span>':''}</button>
+            <button type="button" class="csort-opt ${normKey==='mujeres'?'active':''}" data-val="mujeres" onclick="pickCustomSel('qeNorm','mujeres','Mujeres (n = 1.162)')"><span>Mujeres (n = 1.162)</span>${normKey==='mujeres'?'<span>✓</span>':''}</button>
+          </div>
+        </div>
+      </div>
     </div>
     <label class="chk-inline" style="margin:0 0 0.45rem;width:100%;font-size:0.82rem;">
       <input type="checkbox" id="qeSig" ${includeSig ? 'checked' : ''}>
@@ -2643,7 +2719,7 @@ function applyQuickEdit(recomputeNorm) {
   document.getElementById("fEvaluator").value = newEval === "Autoadministrado" ? "" : newEval;
   document.getElementById("fClinic").value = newClinic;
   document.getElementById("fIncludeSig").checked = newSig;
-  document.getElementById("fNorm").value = newNorm;
+  syncCustomSel("fNorm", newNorm);
   if (recomputeNorm || normChanged) {
     renderReport(false);
     return;
@@ -3372,7 +3448,8 @@ async function loadEvaluatorPanel(opts) {
         <div class="rep-banner">
           <div style="width:100%;">
             <h1>${esc(st.title)}</h1>
-            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.55rem;margin-top:0.45rem;">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
+              <span class="inst-meta-pill">Big Five · BF-ES</span>
               ${statusPillHtml}
               <span style="font-size:0.8rem;color:${k.total_n > 0 ? "var(--ok)" : "var(--muted)"};font-weight:600;">${k.total_n > 0 ? "● Completada" : "Pendiente"}</span>
             </div>
@@ -3488,7 +3565,10 @@ async function loadEvaluatorPanel(opts) {
       <div class="rep-banner">
         <div style="width:100%;">
           <h1>${esc(st.title)}</h1>
-          <div style="margin-top:0.45rem;">${statusPillHtml}</div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
+            <span class="inst-meta-pill">Big Five · BF-ES</span>
+            ${statusPillHtml}
+          </div>
           <div class="hero-kpi-line">
             <span class="hero-kpi-num">${k.total_n}</span>
             <span class="hero-kpi-cap">${k.total_n === 1 ? "respuesta" : "respuestas"} / ${st.max_export_rows || 200}</span>
@@ -3554,12 +3634,19 @@ async function loadEvaluatorPanel(opts) {
             <button type="button" class="resp-tab" data-rf="flagged" onclick="setPanelRespFilter('flagged')">Revisar (${k.flagged_n})</button>
           </div>` : ""}
           ${showSearch ? `<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end;">
-            <select id="respSortSelect" class="resp-sort" aria-label="Ordenar respuestas" onchange="applyPanelRespFilters()">
-              <option value="newest">Más recientes</option>
-              <option value="oldest">Más antiguas</option>
-              <option value="pid">Código A–Z</option>
-              <option value="fastest">Menor duración</option>
-            </select>
+            <input type="hidden" id="respSortSelect" value="${window._panelRespSort || "newest"}">
+            <div id="respSortDrop" class="csort">
+              <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRespSortDrop(event)">
+                <span id="respSortLbl">${({ newest:"Más recientes", oldest:"Más antiguas", pid:"Código A–Z", fastest:"Menor duración" })[window._panelRespSort || "newest"]}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="csort-menu" role="listbox">
+                <button type="button" class="csort-opt ${(window._panelRespSort||"newest")==="newest"?"active":""}" onclick="pickRespSort('newest','Más recientes')"><span>Más recientes</span>${(window._panelRespSort||"newest")==="newest"?"<span>✓</span>":""}</button>
+                <button type="button" class="csort-opt ${window._panelRespSort==="oldest"?"active":""}" onclick="pickRespSort('oldest','Más antiguas')"><span>Más antiguas</span>${window._panelRespSort==="oldest"?"<span>✓</span>":""}</button>
+                <button type="button" class="csort-opt ${window._panelRespSort==="pid"?"active":""}" onclick="pickRespSort('pid','Código A–Z')"><span>Código A–Z</span>${window._panelRespSort==="pid"?"<span>✓</span>":""}</button>
+                <button type="button" class="csort-opt ${window._panelRespSort==="fastest"?"active":""}" onclick="pickRespSort('fastest','Menor duración')"><span>Menor duración</span>${window._panelRespSort==="fastest"?"<span>✓</span>":""}</button>
+              </div>
+            </div>
             <input id="respSearchInput" class="resp-search" type="search" placeholder="Buscar código..." oninput="applyPanelRespFilters()">
           </div>` : ""}
         </div>` : ""}
@@ -3594,6 +3681,97 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden && PANEL_CODE && PANEL_KEY && document.getElementById("view-panel")?.style.display === "block") {
     if (Date.now() - _panelLastFetchTs > 20000) loadEvaluatorPanel({ silent: true });
   }
+});
+
+function toggleCustomSel(id, ev) {
+  ev.stopPropagation();
+  const el = document.getElementById(id + "Drop");
+  if (!el) return;
+  document.querySelectorAll(".csort.open").forEach(other => {
+    if (other !== el) {
+      other.classList.remove("open");
+      const ob = other.querySelector(".csort-btn");
+      if (ob) ob.setAttribute("aria-expanded", "false");
+    }
+  });
+  const on = el.classList.toggle("open");
+  const btn = el.querySelector(".csort-btn");
+  if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+}
+function syncCustomSel(id, val) {
+  const hid = document.getElementById(id);
+  if (hid) hid.value = val;
+  const el = document.getElementById(id + "Drop");
+  if (!el) return;
+  let matchedLbl = null;
+  el.querySelectorAll(".csort-opt").forEach(b => {
+    const active = b.dataset.val === val;
+    b.classList.toggle("active", active);
+    const spans = b.querySelectorAll("span");
+    if (active) {
+      if (spans[0]) matchedLbl = spans[0].textContent;
+      if (spans.length === 1) b.insertAdjacentHTML("beforeend", "<span>✓</span>");
+    } else if (spans.length > 1) {
+      spans[1].remove();
+    }
+  });
+  const lblEl = document.getElementById(id + "Lbl");
+  if (lblEl && matchedLbl) lblEl.textContent = matchedLbl;
+}
+function pickCustomSel(id, val, lbl) {
+  syncCustomSel(id, val);
+  const lblEl = document.getElementById(id + "Lbl");
+  if (lblEl && lbl) lblEl.textContent = lbl;
+  const el = document.getElementById(id + "Drop");
+  if (el) {
+    el.classList.remove("open");
+    const btn = el.querySelector(".csort-btn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+}
+
+function toggleRespSortDrop(ev) {
+  ev.stopPropagation();
+  const el = document.getElementById("respSortDrop");
+  if (!el) return;
+  document.querySelectorAll(".csort.open").forEach(other => {
+    if (other !== el) {
+      other.classList.remove("open");
+      const ob = other.querySelector(".csort-btn");
+      if (ob) ob.setAttribute("aria-expanded", "false");
+    }
+  });
+  const on = el.classList.toggle("open");
+  const btn = el.querySelector(".csort-btn");
+  if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+}
+function pickRespSort(val, lbl) {
+  window._panelRespSort = val;
+  const hid = document.getElementById("respSortSelect");
+  if (hid) hid.value = val;
+  const lblEl = document.getElementById("respSortLbl");
+  if (lblEl) lblEl.textContent = lbl;
+  const el = document.getElementById("respSortDrop");
+  if (el) {
+    el.classList.remove("open");
+    el.querySelectorAll(".csort-opt").forEach(b => {
+      const active = b.getAttribute("onclick")?.includes(`'${val}'`);
+      b.classList.toggle("active", Boolean(active));
+      const spans = b.querySelectorAll("span");
+      if (active && spans.length === 1) b.insertAdjacentHTML("beforeend", "<span>✓</span>");
+      if (!active && spans.length > 1) spans[1].remove();
+    });
+  }
+  applyPanelRespFilters();
+}
+document.addEventListener("click", (e) => {
+  document.querySelectorAll(".csort.open").forEach(rd => {
+    if (!rd.contains(e.target)) {
+      rd.classList.remove("open");
+      const btn = rd.querySelector(".csort-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
 });
 
 function setPanelRespFilter(mode) {
@@ -4023,8 +4201,8 @@ async function openParticipantReport(protoId, btn) {
     document.getElementById("fName").value = (ov && ov.label) ? ov.label : (p.participant_code || `P-${p.id}`);
     document.getElementById("fEvaluator").value = (ov && ov.evaluator !== undefined) ? ov.evaluator : defEval;
     document.getElementById("fClinic").value = (ov && ov.clinic !== undefined) ? ov.clinic : defClinic;
-    document.getElementById("fNorm").value = (ov && ov.normKey) ? ov.normKey : normKey;
-    document.getElementById("fScope").value = scopeMap[st.purpose] || "Clínico / Evaluación Psicológica";
+    syncCustomSel("fNorm", (ov && ov.normKey) ? ov.normKey : normKey);
+    syncCustomSel("fScope", scopeMap[st.purpose] || "Clínico / Evaluación Psicológica");
     document.getElementById("fIncludeSig").checked = (ov && ov.includeSig !== undefined) ? Boolean(ov.includeSig) : defSig;
     viewingFromPanel = true;
     renderReport(false);
