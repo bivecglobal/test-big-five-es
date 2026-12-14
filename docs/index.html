@@ -114,16 +114,19 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --subtle: #F3F1EC;
-      --ink: #102033;
-      --muted: #526071;
-      --line: rgba(16, 32, 51, 0.09);
-      --accent: #16324F;
-      --accent-hover: #0E233A;
-      --accent-soft: #ECF2F8;
+      --bg: #FFFFFF;
+      --subtle: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --accent: #142B47;
+      --accent-hover: #0D1E33;
+      --accent-soft: #F1F5F9;
       --signal: #0F766E;
       --signal-soft: #FDF3EC;
       --ok: #0F766E;
@@ -131,8 +134,8 @@
       --review: #475569;
       --review-bg: #F3F1EC;
     }
-    * { box-sizing: border-box; }
-    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent !important; }
+    *:focus:not(:focus-visible) { outline: none !important; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
@@ -145,31 +148,38 @@
     .top-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--line); z-index: 50; }
     .top-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.22s ease; }
 
-    /* CABECERA UNIFICADA BIVEC OPEN LAB (LIMPIA TIPO SUITE) */
+    /* CABECERA UNIFICADA BIVEC OPEN LAB (IDÉNTICA AL PÍXEL CON EL PORTAL) */
     header {
       height: 60px; padding: 0 1.25rem;
-      border-bottom: 1px solid #E2E8F0; font-size: 0.86rem;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
-      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid #E2E8F0; font-size: 0.875rem;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+      position: sticky; top: 0; z-index: 40;
     }
-    .head-in { max-width: 1160px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .h-left { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; display: flex; align-items: center; gap: 0.42rem; color: #0F172A; }
+    .head-in { max-width: 1080px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .h-left { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; display: flex; align-items: center; gap: 0.42rem; color: #0F172A; white-space: nowrap; flex-shrink: 0; }
     .h-left a { display: inline-flex; align-items: center; gap: 0.42rem; color: inherit; text-decoration: none; }
-    .h-left .b-sub { font-weight: 400; color: #64748B; }
+    .h-left .b-sub { font-weight: 400; font-size: 0.94rem; color: #64748B; letter-spacing: -0.015em; }
     .study-tag { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .h-mid { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.84rem; }
-    .h-right { display: flex; align-items: center; gap: 1.15rem; }
-    .h-right a { color: var(--muted); font-size: 0.85rem; font-weight: 500; white-space: nowrap; }
-    @media (hover:hover) and (pointer:fine) { .h-right a:hover { color: var(--accent); } }
-    .h-suite-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; height: 34px; padding: 0 0.85rem; border-radius: 8px; background: var(--accent); color: #fff !important; font-size: 0.82rem !important; font-weight: 600 !important; text-decoration: none; }
-    .h-suite-pill.signed { background: var(--accent-soft); color: var(--accent) !important; border: 1px solid rgba(30,58,95,0.16); }
+    .h-right { display: flex; align-items: center; gap: 1.4rem; flex-shrink: 0; }
+    .h-right a { color: var(--muted); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+    @media (hover:hover) and (pointer:fine) { .h-right a:hover { color: #0F172A; } }
+    .h-suite-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; height: 36px; padding: 0 0.95rem; border-radius: 9px; background: #142B47; color: #fff !important; font-size: 0.83rem !important; font-weight: 600 !important; text-decoration: none; white-space: nowrap; }
+    .h-suite-pill.signed { background: #F1F5F9; color: #142B47 !important; border: 1px solid #CBD5E1; }
     @media (hover:hover) and (pointer:fine) {
-      .h-suite-pill:hover { background: var(--accent-hover); }
-      .h-suite-pill.signed:hover { background: #dfe9f5; }
+      .h-suite-pill:hover { background: #0D1E33; }
+      .h-suite-pill.signed:hover { background: #E2E8F0; }
     }
     body.panel-mode .h-pub-link, body.report-mode .h-pub-link, body.invite-mode .h-pub-link { display: none; }
     body.panel-mode.has-sess #headerSuiteBtn, body.report-mode.has-sess #headerSuiteBtn, body.invite-mode #headerSuiteBtn { display: none !important; }
-    @media (max-width: 640px) { .h-pub-link { display: none; } .h-right { gap: 0.6rem; } }
+    @media (max-width: 720px) {
+      header { padding: 0 0.95rem; }
+      .h-left { font-size: 0.93rem; }
+      .h-left .b-sub { font-size: 0.88rem; }
+      .h-pub-link { display: none; }
+      .h-right { gap: 0.5rem; }
+      .h-suite-pill { height: 34px; padding: 0 0.78rem; font-size: 0.8rem !important; }
+    }
 
     main {
       min-height: calc(100vh - 56px);
@@ -1615,7 +1625,34 @@ function renderGuestStudiesBox() {
       </div>`).join("")}
   `;
 }
-window.addEventListener("pageshow", () => { if (!STUDY_CODE && !PANEL_CODE) syncStartUI(); });
+function resetQuickCreatePanels() {
+  const one = document.getElementById("onePanel");
+  const grp = document.getElementById("groupPanel");
+  const out = document.getElementById("shareOut");
+  if (one) one.classList.remove("open");
+  if (grp) grp.classList.remove("open");
+  if (out) out.style.display = "none";
+  ["oneAliasInput", "oneClinicInput", "groupCodeInput", "groupInstInput"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  ["oneErr", "groupErr"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = "";
+  });
+  const b1 = document.getElementById("btnCreateOne");
+  if (b1) { b1.disabled = false; b1.textContent = "Generar enlace para esta persona"; }
+  const b2 = document.getElementById("btnCreateStudy");
+  if (b2) { b2.disabled = false; b2.textContent = "Crear estudio grupal y generar enlaces"; }
+  isCreatingStudy = false;
+}
+
+window.addEventListener("pageshow", (e) => {
+  if (!STUDY_CODE && !PANEL_CODE) {
+    resetQuickCreatePanels();
+    syncStartUI();
+  }
+});
 
 function renderCreatedStudy(s, isLogged) {
   lastCreatedStudy = s;
@@ -1704,6 +1741,8 @@ async function createQuickSingle() {
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
     if (!tok) saveGuestStudy(studyObj);
+    resetQuickCreatePanels();
+    renderGuestStudiesBox();
     window.location.href = panelUrl;
     return;
   } catch (e) {
@@ -1745,6 +1784,8 @@ async function createRealStudy() {
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     const studyObj = { code: data.code, title: data.title, institution: data.institution, partUrl, panelUrl, adminKey: data.admin_key };
     if (!tok) saveGuestStudy(studyObj);
+    resetQuickCreatePanels();
+    renderGuestStudiesBox();
     window.location.href = panelUrl;
     return;
   } catch (e) {

@@ -82,15 +82,15 @@
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root { --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --accent:#142B47; --accent-h:#0D1E33; --signal:#142B47; --muted:#475569; --muted-2:#64748B; --line:#E2E8F0; --line-strong:#CBD5E1; --ok:#0F766E; }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
     a { color:inherit; }
-    a, button, summary, label { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    a, button, summary, label { touch-action:manipulation; }
     summary { user-select:none; -webkit-user-select:none; }
     summary::-webkit-details-marker { display:none; }
-    a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline:none; }
     header { height:60px; padding:0 1.25rem; border-bottom:1px solid var(--line); font-size:0.875rem; position:sticky; top:0; background:rgba(255,255,255,0.94); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); z-index:40; }
-    .head-in { max-width:1160px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .head-in { max-width:1080px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
     .brand { display:inline-flex; align-items:center; gap:0.42rem; text-decoration:none; white-space:nowrap; flex-shrink:0; }
     .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
     .brand-arm { font-weight:400; font-size:0.94rem; color:var(--muted-2); letter-spacing:-0.015em; }
@@ -115,7 +115,7 @@
     .mob-sub { font-size:0.78rem; font-weight:400; color:var(--muted-2); }
     .mob-backdrop { position:fixed; inset:60px 0 0 0; z-index:35; background:rgba(15,23,42,0.24); backdrop-filter:blur(2px); }
 
-    main { max-width:920px; margin:0 auto; padding:3rem 1.25rem 4.5rem; }
+    main { max-width:1080px; margin:0 auto; padding:3.25rem 1.25rem 4.75rem; }
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:0.95rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
     .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
     .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.65rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
@@ -192,7 +192,7 @@
     .pv-status { padding:2rem 1rem; text-align:center; color:var(--muted); font-size:0.88rem; }
 
     .site-footer { border-top:1px solid var(--line); background:#fff; padding:3rem 1.25rem 2rem; font-size:0.84rem; color:var(--muted); }
-    .foot-in { max-width:1160px; margin:0 auto; }
+    .foot-in { max-width:1080px; margin:0 auto; }
     .foot-grid { display:grid; grid-template-columns:1.55fr repeat(3, minmax(130px, 1fr)); gap:2rem 2.25rem; padding-bottom:2.2rem; }
     .foot-about p { margin:0.65rem 0 0.7rem; max-width:34ch; font-size:0.84rem; color:var(--muted); line-height:1.58; }
     .foot-mail { font-size:0.82rem; font-weight:500; color:var(--accent); text-decoration:none; }
