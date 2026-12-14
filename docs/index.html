@@ -525,11 +525,8 @@
       transition: opacity 0.16s ease;
     }
     .scale-row.cooling { pointer-events: none; opacity: 0.68; }
-    .scale-opt { display:flex; flex-direction:column; align-items:center; gap:0.42rem; min-width:0; }
-    .scale-opt .circle-btn { margin-top: auto; }
-    .scale-opt .circle-btn.sz-md { margin: 4px 0; }
-    .scale-opt .circle-btn.sz-sm { margin: 6px 0; }
-    .scale-lbl { font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; max-width:100%; }
+    .scale-opt { display:grid; grid-template-rows: 60px auto; justify-items:center; align-items:center; row-gap:0.42rem; min-width:0; }
+    .scale-lbl { align-self:start; font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; max-width:100%; }
     .scale-opt.is-picked .scale-lbl { color: var(--accent); font-weight: 600; }
     .circle-btn {
       border-radius: 50%;
@@ -572,9 +569,10 @@
     @media (max-width: 600px) {
       .kbd-hint { display: none; }
       .scale-row { gap: 0.28rem; }
+      .scale-opt { grid-template-rows: 50px auto; row-gap: 0.38rem; }
       .circle-btn.sz-lg { width: 48px; height: 48px; font-size: 0.92rem; }
-      .circle-btn.sz-md { width: 44px; height: 44px; margin: 2px 0; font-size: 0.9rem; }
-      .circle-btn.sz-sm { width: 40px; height: 40px; margin: 4px 0; font-size: 0.88rem; }
+      .circle-btn.sz-md { width: 44px; height: 44px; font-size: 0.9rem; }
+      .circle-btn.sz-sm { width: 40px; height: 40px; font-size: 0.88rem; }
       .scale-lbl { font-size: 0.65rem; line-height: 1.15; letter-spacing: -0.015em; }
     }
 
