@@ -8,7 +8,7 @@
 
 | Acción | Recurso Oficial | Contenido |
 | :--- | :--- | :--- |
-| **Aplicar en línea** | [**Abrir Test Big Five (BF-ES) Online (Celular y PC)**](https://bivecglobal.github.io/test-big-five-es/) | Cuestionario interactivo de 120 ítems, informe imprimible y calificador por lotes CSV. |
+| **Aplicar en línea** | [**Abrir Test Big Five (BF-ES) Online (Celular y PC)**](https://somosbivec.com/test-big-five-es/) | Cuestionario interactivo de 120 ítems, informe imprimible y calificador por lotes CSV. |
 | **Leer el manual** | [**Manual Técnico del Test Big Five (BF-ES) (PDF, 39 págs.)**](./BF-ES_Manual_Tecnico_Completo_v1.3.pdf) | Edición 1.3.0 con ficha técnica, validez, fiabilidad, baremos y normas de aplicación. |
 | **Calificar datos** | [**Test Big Five Automatizado en Excel**](./BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx) · [**Sintaxis SPSS (.sps)**](./BF-ES_Calificador_SPSS.sps) | Inversión automática de reactivos, cálculo de puntuaciones T y hoja de perfil. |
 
