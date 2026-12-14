@@ -127,13 +127,24 @@
     .dl-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
     .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; padding:0.85rem 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
     .dl-list li:last-child { border-bottom:none; padding-bottom:0.1rem; }
-    .dl-info { flex:1; min-width:0; font-weight:500; display:flex; align-items:center; gap:0.65rem; }
-    .dl-tag { display:inline-flex; align-items:center; justify-content:center; width:46px; height:24px; flex-shrink:0; font-size:0.68rem; font-weight:700; letter-spacing:0.03em; color:var(--accent); background:#F1F5F9; border:1px solid var(--line); border-radius:6px; }
-    .dl-title { min-width:0; line-height:1.35; }
+    .dl-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.14rem; }
+    .dl-title { font-weight:500; color:var(--ink); line-height:1.35; }
+    .dl-meta { font-size:0.75rem; color:var(--muted); font-weight:500; letter-spacing:0.01em; }
     .collab-strip { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
     .collab-strip p { margin:0.25rem 0 0; color:var(--muted); font-size:0.88rem; max-width:56ch; }
-    .equiv-note { margin-top:1rem; padding:0.85rem 1rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; font-size:0.82rem; color:var(--muted); line-height:1.6; }
-    .equiv-note strong { color:var(--ink); }
+    .equiv-note { margin-top:1.1rem; padding:1rem 1.1rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:0.83rem; color:var(--muted); line-height:1.55; }
+    .equiv-note-head { font-weight:600; color:var(--ink); margin:0 0 0.35rem; font-size:0.86rem; }
+    .equiv-note-sub { margin:0 0 0.75rem; font-size:0.82rem; color:var(--muted); }
+    .equiv-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0.45rem; margin-bottom:0.7rem; }
+    .equiv-cell { background:#fff; border:1px solid var(--line); border-radius:8px; padding:0.5rem 0.55rem; display:flex; flex-direction:column; gap:0.15rem; }
+    .equiv-cell .eq-w { font-size:0.78rem; font-weight:600; color:var(--ink); }
+    .equiv-cell .eq-m { font-size:0.71rem; color:var(--muted); line-height:1.25; }
+    .equiv-foot { margin:0; font-size:0.76rem; color:var(--muted); }
+    @media (max-width: 720px) {
+      .equiv-grid { grid-template-columns:1fr; gap:0.35rem; }
+      .equiv-cell { flex-direction:row; justify-content:space-between; align-items:center; padding:0.45rem 0.7rem; gap:0.5rem; }
+      .equiv-cell .eq-m { text-align:right; }
+    }
     .dl-actions { display:flex; align-items:center; gap:0.45rem; flex-shrink:0; }
 
     .btn { min-height:40px; padding:0 1.05rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.84rem; font-weight:600; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; text-decoration:none; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
@@ -280,56 +291,56 @@
     <h2>Descargas oficiales y vista previa</h2>
   <ul class="dl-list">
     <li>
-      <div class="dl-info"><span class="dl-tag">PDF</span><span class="dl-title">Manual Técnico Completo (39 páginas)</span></div>
+      <div class="dl-info"><span class="dl-title">Manual Técnico Completo</span><span class="dl-meta">PDF · 39 páginas · Edición v1.3</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewPDF('Manual Técnico Completo (39 págs.)','BF-ES_Manual_Tecnico_Completo_v1.3.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf" download onclick="directDownload('BF-ES_Manual_Tecnico_Completo_v1.3.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">XLSX</span><span class="dl-title">Test Automatizado en Excel (sin macros)</span></div>
+      <div class="dl-info"><span class="dl-title">Test Automatizado en Excel</span><span class="dl-meta">XLSX · Sin macros · Calificación automática</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewExcel('Test Automatizado en Excel','BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" download onclick="directDownload('BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">XLSX</span><span class="dl-title">Libro Maestro de Baremos en Excel (9 hojas)</span></div>
+      <div class="dl-info"><span class="dl-title">Libro Maestro de Baremos en Excel</span><span class="dl-meta">XLSX · 9 hojas · General, Varones y Mujeres</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewExcel('Libro Maestro de Baremos (9 hojas)','BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx" download onclick="directDownload('BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">SPS</span><span class="dl-title">Sintaxis Oficial SPSS</span></div>
+      <div class="dl-info"><span class="dl-title">Sintaxis Oficial SPSS</span><span class="dl-meta">SPS · Inversión de 55 ítems, facetas, T e IRV</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewText('Sintaxis Oficial SPSS (.sps)','BF-ES_Calificador_SPSS.sps')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps" download onclick="directDownload('BF-ES_Calificador_SPSS.sps', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">PDF</span><span class="dl-title">Anexo 1: Cuadernillo de 120 ítems y Hoja de Respuestas</span></div>
+      <div class="dl-info"><span class="dl-title">Anexo 1: Cuadernillo de 120 ítems y Hoja de Respuestas</span><span class="dl-meta">PDF · Listo para imprimir o anexar en tesis</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 1: Cuadernillo y Hoja de Respuestas','BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf" download onclick="directDownload('BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">PDF</span><span class="dl-title">Anexo 2: Tablas de Baremos y Hoja de Perfil</span></div>
+      <div class="dl-info"><span class="dl-title">Anexo 2: Tablas de Baremos y Hoja de Perfil</span><span class="dl-meta">PDF · Normas hispanohablantes (N = 2.518)</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 2: Tablas de Baremos y Hoja de Perfil','BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf" download onclick="directDownload('BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">PDF</span><span class="dl-title">Anexo 3: Consentimiento Informado CEISH / IRB</span></div>
+      <div class="dl-info"><span class="dl-title">Anexo 3: Consentimiento Informado CEISH / IRB</span><span class="dl-meta">PDF · Plantilla ética para tesis y comités</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewPDF('Anexo 3: Consentimiento Informado CEISH / IRB','BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf" download onclick="directDownload('BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
       </div>
     </li>
     <li>
-      <div class="dl-info"><span class="dl-tag">JSON</span><span class="dl-title">Clave de Corrección Estructurada</span></div>
+      <div class="dl-info"><span class="dl-title">Clave de Corrección Estructurada</span><span class="dl-meta">JSON · Integración para Python, R y sistemas web</span></div>
       <div class="dl-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewText('Clave de Corrección JSON','datos/clave_correccion.json')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
         <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json" download onclick="directDownload('datos/clave_correccion.json', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar</span></a>
@@ -381,7 +392,16 @@
     </table>
   </div>
   <div class="equiv-note">
-    <strong>Nota metodológica de equivalencia web–manual (Directrices ITC):</strong> En la aplicación digital interactiva se emplean anclajes breves de autodescripción para reducir la carga cognitiva en lectura móvil, funcionalmente equivalentes punto a punto a la <em>Escala de Exactitud</em> del Manual BF-ES v1.3: <strong>1 = Para nada</strong> (equiv. <em>Muy inexacto</em>) · <strong>2 = Muy poco</strong> (<em>Moderadamente inexacto</em>) · <strong>3 = Neutral</strong> (<em>Ni exacto ni inexacto</em>) · <strong>4 = Bastante</strong> (<em>Moderadamente exacto</em>) · <strong>5 = Totalmente</strong> (<em>Muy exacto</em>). Se conservan idéntica polaridad simétrica de 5 niveles, punto neutro central e inversión de los 55 ítems negativos; esta nota se formalizará en la edición v1.4 del Manual.
+    <p class="equiv-note-head">Equivalencia de escala web–manual (Directrices ITC)</p>
+    <p class="equiv-note-sub">La interfaz web usa anclajes breves para facilitar la lectura en móvil, equivalentes punto a punto a la Escala de Exactitud del Manual BF-ES v1.3:</p>
+    <div class="equiv-grid">
+      <div class="equiv-cell"><span class="eq-w">1 · Para nada</span><span class="eq-m">Muy inexacto</span></div>
+      <div class="equiv-cell"><span class="eq-w">2 · Muy poco</span><span class="eq-m">Mod. inexacto</span></div>
+      <div class="equiv-cell"><span class="eq-w">3 · Neutral</span><span class="eq-m">Ni exacto ni inexacto</span></div>
+      <div class="equiv-cell"><span class="eq-w">4 · Bastante</span><span class="eq-m">Mod. exacto</span></div>
+      <div class="equiv-cell"><span class="eq-w">5 · Totalmente</span><span class="eq-m">Muy exacto</span></div>
+    </div>
+    <p class="equiv-foot">Se conservan idéntica métrica 1–5 e inversión de los 55 ítems negativos. Esta equivalencia formal se incluirá en la edición v1.4 del Manual.</p>
   </div>
   </div>
 

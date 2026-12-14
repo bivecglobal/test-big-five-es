@@ -520,13 +520,16 @@
     .q-text.fading { opacity: 0; transform: translateY(-4px); }
 
     .scale-row {
-      display: grid; grid-template-columns: repeat(5, 1fr); align-items: start;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start;
       gap: 0.45rem; max-width: 480px; margin: 0 auto 2.15rem;
       transition: opacity 0.16s ease;
     }
     .scale-row.cooling { pointer-events: none; opacity: 0.68; }
-    .scale-opt { display:flex; flex-direction:column; align-items:center; gap:0.45rem; }
-    .scale-lbl { font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; }
+    .scale-opt { display:flex; flex-direction:column; align-items:center; gap:0.42rem; min-width:0; }
+    .scale-opt .circle-btn { margin-top: auto; }
+    .scale-opt .circle-btn.sz-md { margin: 4px 0; }
+    .scale-opt .circle-btn.sz-sm { margin: 6px 0; }
+    .scale-lbl { font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; max-width:100%; }
     .scale-opt.is-picked .scale-lbl { color: var(--accent); font-weight: 600; }
     .circle-btn {
       border-radius: 50%;
@@ -568,9 +571,11 @@
     .kbd-hint { font-size: 0.78rem; color: #8c97a8; }
     @media (max-width: 600px) {
       .kbd-hint { display: none; }
-      .circle-btn.sz-lg { width: 54px; height: 54px; }
-      .circle-btn.sz-md { width: 48px; height: 48px; }
-      .circle-btn.sz-sm { width: 44px; height: 44px; }
+      .scale-row { gap: 0.28rem; }
+      .circle-btn.sz-lg { width: 48px; height: 48px; font-size: 0.92rem; }
+      .circle-btn.sz-md { width: 44px; height: 44px; margin: 2px 0; font-size: 0.9rem; }
+      .circle-btn.sz-sm { width: 40px; height: 40px; margin: 4px 0; font-size: 0.88rem; }
+      .scale-lbl { font-size: 0.65rem; line-height: 1.15; letter-spacing: -0.015em; }
     }
 
     /* 3. PASO FINAL OPCIONAL */
