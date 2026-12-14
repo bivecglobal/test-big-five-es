@@ -525,10 +525,11 @@
       transition: opacity 0.16s ease;
     }
     .scale-row.cooling { pointer-events: none; opacity: 0.68; }
-    .scale-opt { display:grid; grid-template-rows: 60px auto; justify-items:center; align-items:center; row-gap:0.42rem; min-width:0; }
+    .scale-opt { display:grid; grid-template-rows: 54px auto; justify-items:center; align-items:center; row-gap:0.42rem; min-width:0; }
     .scale-lbl { align-self:start; font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; max-width:100%; }
     .scale-opt.is-picked .scale-lbl { color: var(--accent); font-weight: 600; }
     .circle-btn {
+      width: 52px; height: 52px;
       border-radius: 50%;
       border: 2px solid #c3cddb;
       background: #ffffff;
@@ -539,9 +540,7 @@
       transition: border-color 0.12s, background-color 0.12s, transform 0.1s, color 0.12s;
       -webkit-tap-highlight-color: transparent;
     }
-    .circle-btn.sz-lg { width: 60px; height: 60px; }
-    .circle-btn.sz-md { width: 52px; height: 52px; }
-    .circle-btn.sz-sm { width: 48px; height: 48px; }
+    .circle-btn.sz-lg, .circle-btn.sz-md, .circle-btn.sz-sm { width: 52px; height: 52px; }
     @media (hover: hover) and (pointer: fine) {
       .circle-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
     }
@@ -569,11 +568,9 @@
     @media (max-width: 600px) {
       .kbd-hint { display: none; }
       .scale-row { gap: 0.28rem; }
-      .scale-opt { grid-template-rows: 50px auto; row-gap: 0.38rem; }
-      .circle-btn.sz-lg { width: 48px; height: 48px; font-size: 0.92rem; }
-      .circle-btn.sz-md { width: 44px; height: 44px; font-size: 0.9rem; }
-      .circle-btn.sz-sm { width: 40px; height: 40px; font-size: 0.88rem; }
-      .scale-lbl { font-size: 0.65rem; line-height: 1.15; letter-spacing: -0.015em; }
+      .scale-opt { grid-template-rows: 48px auto; row-gap: 0.38rem; }
+      .circle-btn, .circle-btn.sz-lg, .circle-btn.sz-md, .circle-btn.sz-sm { width: 46px; height: 46px; font-size: 0.9rem; }
+      .scale-lbl { font-size: 0.66rem; line-height: 1.16; letter-spacing: -0.01em; }
     }
 
     /* 3. PASO FINAL OPCIONAL */
