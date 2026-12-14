@@ -2918,7 +2918,7 @@ function applyQuickEdit(recomputeNorm) {
   if (mc && mcw) { mc.textContent = newClinic; mcw.style.display = newClinic ? "" : "none"; }
 }
 
-function saveQuickEdit() {
+async function saveQuickEdit() {
   const ov = {
     label: (document.getElementById("qeName")?.value || "").trim(),
     evaluator: (document.getElementById("qeEval")?.value || "").trim(),
@@ -2929,7 +2929,8 @@ function saveQuickEdit() {
   applyQuickEdit(false);
   const ovKey = `bfes_rep_ov_${PANEL_CODE || "open"}_${currentProtoId || "self"}`;
   try { localStorage.setItem(ovKey, JSON.stringify(ov)); } catch(e) {}
-  if (document.getElementById("qeSaveDef")?.checked) {
+  const saveAsDef = Boolean(document.getElementById("qeSaveDef")?.checked);
+  if (saveAsDef) {
     try {
       localStorage.setItem("bivec:report_defaults", JSON.stringify({
         evaluator: ov.evaluator, clinic: ov.clinic, includeSig: ov.includeSig, customized: true
@@ -2937,7 +2938,36 @@ function saveQuickEdit() {
     } catch(e) {}
   }
   closeReportSettings();
-  const txt = ov.clinic ? "Ajustes guardados" : "Guardado · Membrete vacío (formato neutro)";
+  const tasks = [];
+  if (PANEL_CODE && PANEL_KEY) {
+    if (currentProtoId && ov.label) {
+      tasks.push(fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/protocols/${encodeURIComponent(currentProtoId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
+        body: JSON.stringify({ participant_code: ov.label })
+      }).catch(() => {}));
+    }
+    if (/^IND-/i.test(PANEL_CODE)) {
+      tasks.push(fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
+        body: JSON.stringify({ institution: ov.clinic, report_evaluator: ov.evaluator, report_include_sig: ov.includeSig })
+      }).catch(() => {}));
+    }
+  }
+  if (saveAsDef) {
+    let sessTok = "";
+    try { sessTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+    if (sessTok) {
+      tasks.push(fetch(`${API_BASE}/api/account/report-defaults`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${sessTok}` },
+        body: JSON.stringify({ evaluator: ov.evaluator, clinic: ov.clinic, includeSig: ov.includeSig })
+      }).catch(() => {}));
+    }
+  }
+  if (tasks.length) await Promise.all(tasks);
+  const txt = ov.clinic ? "Ajustes guardados y sincronizados" : "Guardado · Membrete vacío (formato neutro)";
   showToast(txt);
 }
 
@@ -3424,12 +3454,23 @@ function openPanelSettings() {
   const isIndividual = /^IND-/i.test(st.code);
   const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
   const guestPrivateUrl = `${cleanBasePath()}?panel=${encodeURIComponent(st.code)}#key=${encodeURIComponent(PANEL_KEY)}`;
+  const wsDef = _panelLastData.workspace_defaults || null;
   let gProf = null, gDef = {};
-  try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${st.code}`) || "null"); } catch(e) {}
-  try { gDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
-  const grpEvalVal = (gProf && gProf.evaluator !== undefined) ? gProf.evaluator : (gDef.evaluator || "");
-  const grpInstVal = (gProf && gProf.clinic !== undefined) ? gProf.clinic : (st.institution || (gDef.customized ? (gDef.clinic || "") : ""));
-  const grpSigVal = (gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (gDef.includeSig !== false);
+  if (!wsDef) {
+    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${st.code}`) || "null"); } catch(e) {}
+    try { gDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+  } else {
+    gDef = wsDef;
+  }
+  const grpEvalVal = (st.report_evaluator !== null && st.report_evaluator !== undefined)
+    ? st.report_evaluator
+    : ((gProf && gProf.evaluator !== undefined) ? gProf.evaluator : (gDef.evaluator || ""));
+  const grpInstVal = st.report_clinic_set
+    ? (st.institution || "")
+    : ((gProf && gProf.clinic !== undefined) ? gProf.clinic : (st.institution || (gDef.customized ? (gDef.clinic || "") : "")));
+  const grpSigVal = (st.report_include_sig !== null && st.report_include_sig !== undefined)
+    ? Boolean(st.report_include_sig)
+    : ((gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (gDef.includeSig !== false));
 
   const body = document.getElementById("panelSettingsBody");
   if (!body) return;
@@ -3558,6 +3599,9 @@ async function loadEvaluatorPanel(opts) {
     if (!res.ok || !data.ok) throw new Error(data.error || "No autorizado");
     _panelLastFetchTs = Date.now();
     _panelLastData = data;
+    if (data.workspace_defaults) {
+      try { localStorage.setItem("bivec:report_defaults", JSON.stringify(data.workspace_defaults)); } catch(e) {}
+    }
 
     const st = data.study, k = data.kpi;
     const isIndividual = /^IND-/i.test(st.code);
@@ -4033,13 +4077,19 @@ async function downloadGroupPDF(btn, mode) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const NAVY = [30, 58, 95], INK = [27, 36, 48], MUTED = [92, 104, 120], SOFT = [244, 247, 250], LINE = [218, 225, 234];
-    let rDef = {}, gProf = null;
-    try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
-    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${data.study.code}`) || "null"); } catch(e) {}
-    const defEval = (rDef.evaluator || "").trim().toLowerCase();
-    const rawOrg = (gProf && gProf.clinic !== undefined)
-      ? gProf.clinic.trim()
-      : (rDef.customized ? (rDef.clinic || "").trim() : ((rDef.clinic || data.study.institution || "").trim()));
+    const wsDef = data.workspace_defaults || null;
+    let rDef = wsDef || {}, gProf = null;
+    if (!wsDef) {
+      try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+      try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${data.study.code}`) || "null"); } catch(e) {}
+    }
+    const stInfo = data.study || {};
+    const defEval = (stInfo.report_evaluator || rDef.evaluator || "").trim().toLowerCase();
+    const rawOrg = stInfo.report_clinic_set
+      ? (stInfo.institution || "").trim()
+      : ((gProf && gProf.clinic !== undefined)
+          ? gProf.clinic.trim()
+          : (rDef.customized ? (rDef.clinic || "").trim() : ((stInfo.institution || rDef.clinic || "").trim())));
     const headerOrg = (rawOrg && rawOrg.toLowerCase() !== defEval) ? rawOrg : "";
     const kickerTxt = headerOrg ? `${headerOrg.toUpperCase()} · BF-ES (BIG FIVE 120)` : "INFORME TÉCNICO GRUPAL · BF-ES (BIG FIVE 120)";
     const scopeMap = {
@@ -4370,23 +4420,37 @@ async function openParticipantReport(protoId, btn) {
       educacion: "Educativo / Docencia", docencia: "Educativo / Docencia", educativo: "Educativo / Docencia",
       general: "Evaluación Psicológica", otro: "Evaluación Psicológica"
     };
-    let rDef = {}, gProf = null, ov = null;
-    try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
-    try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${PANEL_CODE}`) || "null"); } catch(e) {}
+    const wsDef = data.workspace_defaults || null;
+    if (wsDef) {
+      try { localStorage.setItem("bivec:report_defaults", JSON.stringify(wsDef)); } catch(e) {}
+    }
+    let rDef = wsDef || {}, gProf = null, ov = null;
+    if (!wsDef) {
+      try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+      try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${PANEL_CODE}`) || "null"); } catch(e) {}
+    }
     try { ov = JSON.parse(localStorage.getItem(`bfes_rep_ov_${PANEL_CODE || "open"}_${protoId}`) || "null"); } catch(e) {}
-    const defEval = (gProf && gProf.evaluator !== undefined) ? gProf.evaluator.trim() : (rDef.evaluator || "").trim();
-    const defClinic = (gProf && gProf.clinic !== undefined)
-      ? gProf.clinic.trim()
-      : (rDef.customized
-          ? (rDef.clinic || "").trim()
-          : ((rDef.clinic || st.institution || "").trim().toLowerCase() === defEval.toLowerCase() ? "" : (rDef.clinic || st.institution || "").trim()));
-    const defSig = (gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (rDef.includeSig !== false);
-    document.getElementById("fName").value = (ov && ov.label) ? ov.label : (p.participant_code || `P-${p.id}`);
-    document.getElementById("fEvaluator").value = (ov && ov.evaluator !== undefined) ? ov.evaluator : defEval;
-    document.getElementById("fClinic").value = (ov && ov.clinic !== undefined) ? ov.clinic : defClinic;
+    const hasCloudEval = st.report_evaluator !== null && st.report_evaluator !== undefined;
+    const hasCloudSig = st.report_include_sig !== null && st.report_include_sig !== undefined;
+    const defEval = hasCloudEval
+      ? st.report_evaluator.trim()
+      : ((gProf && gProf.evaluator !== undefined) ? gProf.evaluator.trim() : (rDef.evaluator || "").trim());
+    const defClinic = st.report_clinic_set
+      ? (st.institution || "").trim()
+      : ((gProf && gProf.clinic !== undefined)
+          ? gProf.clinic.trim()
+          : (rDef.customized
+              ? (rDef.clinic || "").trim()
+              : ((st.institution || rDef.clinic || "").trim().toLowerCase() === defEval.toLowerCase() ? "" : (st.institution || rDef.clinic || "").trim())));
+    const defSig = hasCloudSig
+      ? Boolean(st.report_include_sig)
+      : ((gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (rDef.includeSig !== false));
+    document.getElementById("fName").value = p.participant_code || (ov && ov.label) || `P-${p.id}`;
+    document.getElementById("fEvaluator").value = (hasCloudEval || wsDef) ? defEval : ((ov && ov.evaluator !== undefined) ? ov.evaluator : defEval);
+    document.getElementById("fClinic").value = (st.report_clinic_set || wsDef) ? defClinic : ((ov && ov.clinic !== undefined) ? ov.clinic : defClinic);
     syncCustomSel("fNorm", (ov && ov.normKey) ? ov.normKey : normKey);
     syncCustomSel("fScope", scopeMap[st.purpose] || "Clínico / Evaluación Psicológica");
-    document.getElementById("fIncludeSig").checked = (ov && ov.includeSig !== undefined) ? Boolean(ov.includeSig) : defSig;
+    document.getElementById("fIncludeSig").checked = (hasCloudSig || wsDef) ? defSig : ((ov && ov.includeSig !== undefined) ? Boolean(ov.includeSig) : defSig);
     viewingFromPanel = true;
     renderReport(false);
   } catch (e) {
@@ -4409,11 +4473,17 @@ async function saveGroupReportProfile() {
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
-      body: JSON.stringify({ institution: clinic })
+      body: JSON.stringify({ institution: clinic, report_evaluator: evaluator, report_include_sig: includeSig })
     });
     if (!res.ok) throw new Error();
+    if (_panelLastData && _panelLastData.study) {
+      _panelLastData.study.institution = clinic;
+      _panelLastData.study.report_evaluator = evaluator;
+      _panelLastData.study.report_include_sig = includeSig;
+      _panelLastData.study.report_clinic_set = true;
+    }
   } catch(e) { showToast("No se pudo guardar en el servidor", true); return; }
-  const txt = clinic ? "Guardado para este grupo" : "Guardado · Membrete vacío (formato neutro)";
+  const txt = clinic ? "Guardado y sincronizado para este grupo" : "Guardado · Membrete vacío (formato neutro)";
   closePanelSettings();
   showToast(txt);
 }
