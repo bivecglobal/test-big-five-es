@@ -120,6 +120,11 @@
   </script>
 
   <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
+    }
     :root {
       --bg: #FFFFFF;
       --subtle: #F8FAFC;
@@ -141,7 +146,7 @@
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter","InterFallback",-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
