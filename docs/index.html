@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test de Personalidad Big Five Gratis (120 Ítems) | BIVEC</title>
   <meta name="description" content="Aplica gratis el Test de Personalidad Big Five (BF-ES · IPIP-NEO-120, 30 facetas) en español desde celular o PC. Baremos hispanohablantes (N = 2.518), informe PDF y Excel/SPSS.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://somosbivec.com/test-big-five-es/">
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/test-big-five-es/">
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/test-big-five-es/">
@@ -14,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_LA">
+  <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="BIVEC Open Lab">
   <meta property="og:title" content="Test de Personalidad Big Five Gratis (120 Ítems) | BIVEC">
   <meta property="og:description" content="Evaluación abierta de 5 dimensiones y 30 facetas (IPIP-NEO-120) con baremos hispanohablantes (N = 2.518). Aplicación desde celular o PC sin registro obligatorio.">
@@ -32,7 +33,7 @@
   <meta name="citation_technical_report_institution" content="BIVEC Open Lab">
   <meta name="citation_language" content="es">
   <meta name="citation_doi" content="10.5281/zenodo.25072172">
-  <meta name="citation_pdf_url" content="https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf">
+  <meta name="citation_pdf_url" content="https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -114,9 +115,6 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FFFFFF;
@@ -427,7 +425,7 @@
     .snap-band { position: absolute; left: 41.6%; width: 16.7%; top: 0; bottom: 0; background: #dbe6f4; }
     .snap-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: #94a3b8; }
     .snap-dot { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #fff; }
-    .rep-hero h1 { font-size: clamp(1.3rem, 3vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; margin: 0; color: var(--ink); line-height: 1.2; }
+    .rep-hero h1, .rep-hero h2.rep-h1 { font-size: clamp(1.3rem, 3vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; margin: 0; color: var(--ink); line-height: 1.2; }
     .rep-status-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.45rem; }
     .rep-meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; line-height: 1.5; }
     .rep-meta-line strong { color: #334155; font-weight: 600; }
@@ -642,7 +640,7 @@
       padding-bottom: 1.15rem; margin-bottom: 1.6rem;
       display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
     }
-    .rep-banner h1 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.28rem; color: var(--accent); }
+    .rep-banner h1, .rep-banner h2.rep-h1 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.28rem; color: var(--accent); }
     .rep-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.6rem; }
     .rep-meta-grid {
       display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem;
@@ -926,18 +924,18 @@
   <!-- 2. UNA PREGUNTA POR PANTALLA -->
   <section id="view-quiz" class="stage q-wrap" style="display:none;">
     <div id="qGuide" class="q-guide">
-      <strong>Responde según cómo eres habitualmente, no como te gustaría ser.</strong><br>
+      <strong>Indica qué tan exacto es cada enunciado para describir cómo eres habitualmente</strong> (escala oficial BF-ES: 1 = Muy inexacto · 5 = Muy exacto).<br>
       No hay respuestas correctas ni incorrectas; tu primera impresión suele ser la más precisa.
     </div>
     <div id="qCounter" class="q-counter">Pregunta 1 de 120</div>
     <div id="qText" class="q-text">Me preocupo por las cosas.</div>
 
-    <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Nivel de acuerdo del 1 al 5">
-      <div class="scale-opt" data-v="1"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Para nada">1</button><span class="scale-lbl">Para nada</span></div>
-      <div class="scale-opt" data-v="2"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Muy poco">2</button><span class="scale-lbl">Muy poco</span></div>
-      <div class="scale-opt" data-v="3"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Neutral">3</button><span class="scale-lbl">Neutral</span></div>
-      <div class="scale-opt" data-v="4"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Bastante">4</button><span class="scale-lbl">Bastante</span></div>
-      <div class="scale-opt" data-v="5"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Totalmente">5</button><span class="scale-lbl">Totalmente</span></div>
+    <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Escala de exactitud del 1 al 5">
+      <div class="scale-opt" data-v="1"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Muy inexacto">1</button><span class="scale-lbl">Muy inexacto</span></div>
+      <div class="scale-opt" data-v="2"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Moderadamente inexacto">2</button><span class="scale-lbl">Mod. inexacto</span></div>
+      <div class="scale-opt" data-v="3"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Ni exacto ni inexacto">3</button><span class="scale-lbl">Neutral</span></div>
+      <div class="scale-opt" data-v="4"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Moderadamente exacto">4</button><span class="scale-lbl">Mod. exacto</span></div>
+      <div class="scale-opt" data-v="5"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Muy exacto">5</button><span class="scale-lbl">Muy exacto</span></div>
     </div>
 
     <div class="q-nav">
@@ -1067,7 +1065,7 @@
       <h3 id="ethicModalTitle">Privacidad y Marco Ético Internacional</h3>
       <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;flex-shrink:0;" aria-label="Cerrar" onclick="document.getElementById('ethicModal').classList.remove('open')">×</button>
     </div>
-    <p><strong>1. Privacidad real:</strong> Tus respuestas se calculan directamente en tu dispositivo. Nunca solicitamos ni almacenamos documento de identidad, correo electrónico ni datos personales vinculados a tus resultados.</p>
+    <p><strong>1. Privacidad por modo de uso (cero PII):</strong> En <em>autoevaluación abierta</em> (sin enlace compartido ni cuenta), el cálculo psicométrico se realiza localmente en tu dispositivo. Cuando respondes mediante un <em>enlace de evaluación</em> (1 a 1 o grupo) o guardas una evaluación en <em>BIVEC Suite</em>, el protocolo se transmite cifrado por HTTPS a <code>api.somosbivec.com</code> únicamente para que el evaluador autorizado acceda al informe y a la matriz de datos. En ningún modo solicitamos ni almacenamos documento de identidad, dirección IP ni correo del evaluado vinculados a sus respuestas.</p>
     <p><strong>2. Participación libre:</strong> Puedes pausar o detener el cuestionario en cualquier momento y borrar tus respuestas guardadas localmente cuando lo desees.</p>
     <p><strong>3. Respaldo metodológico (Declaración de Helsinki · CIOMS / OMS):</strong> Este instrumento sigue directrices internacionales de psicometría abierta (AERA / APA / NCME e ITC). Cuando se utiliza en consulta, investigación o docencia, sus resultados se integran junto a la entrevista y el criterio del profesional responsable.</p>
     <p><strong>4. Mejora continua de baremos:</strong> Si en el futuro decides aportar voluntariamente un protocolo anónimo a un estudio normativo, nunca incluirá datos que permitan identificarte.</p>
@@ -1144,11 +1142,11 @@ const ITEMS = [
 ];
 
 const SCALE_LABELS = {
-  1: "1 · No me describe nada",
-  2: "2 · Me describe poco",
-  3: "3 · Neutral (ni sí ni no)",
-  4: "4 · Me describe bastante",
-  5: "5 · Me describe totalmente"
+  1: "1 · Muy inexacto",
+  2: "2 · Moderadamente inexacto",
+  3: "3 · Ni exacto ni inexacto",
+  4: "4 · Moderadamente exacto",
+  5: "5 · Muy exacto"
 };
 
 const NEG_ITEMS = new Set([
@@ -2377,7 +2375,7 @@ function renderReport(useStd, opts = {}) {
 
     <div class="rep-card rep-hero">
       <div style="width:100%;">
-        <h1><span id="metaEvaluado">${esc(heroTitleTxt)}</span></h1>
+        <h2 class="rep-h1"><span id="metaEvaluado">${esc(heroTitleTxt)}</span></h2>
         <div class="rep-status-row">
           ${statusRepHtml}
           <span style="font-size:0.77rem;color:var(--muted);">Test Big Five (BF-ES) · ${fecha}</span>
@@ -2514,7 +2512,7 @@ function renderThanksReceipt(done) {
   el.innerHTML = `
     <div class="receipt-card">
       <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación enviada</div>
-      <h1 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h1>
+      <h2 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h2>
       <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(titleTxt)}</strong>${instTxt ? " · " + esc(instTxt) : ""}. Quien coordina esta evaluación recibirá tu protocolo directamente en su panel.</p>
       <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
       <div class="receipt-code">${esc(code)}</div>
@@ -2551,7 +2549,7 @@ async function finishAssessment(useStd) {
       el.innerHTML = `
         <div class="receipt-card" style="border-left:4px solid #991b1b;">
           <div style="font-size:0.78rem;font-weight:600;color:#991b1b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Envío pendiente</div>
-          <h1 style="font-size:1.35rem;margin:0 0 0.45rem;color:var(--ink);">No se pudo completar el envío</h1>
+          <h2 style="font-size:1.35rem;margin:0 0 0.45rem;color:var(--ink);">No se pudo completar el envío</h2>
           <p style="color:var(--muted);font-size:0.88rem;margin:0 0 1rem;">${esc(resp?.error || "Parece que hubo un corte de internet.")} <strong>Tus 120 respuestas siguen guardadas en este dispositivo.</strong></p>
           <div class="btn-row">
             <button class="btn btn-sm" onclick="finishAssessment(${Boolean(useStd)})">Reintentar envío</button>
@@ -3347,7 +3345,7 @@ async function loadEvaluatorPanel(opts) {
   if (!PANEL_KEY) {
     show("view-panel");
     el.innerHTML = `
-      <div class="rep-banner"><div><h1>Panel de evaluación — ${esc(PANEL_CODE)}</h1><p class="rep-sub">Introduce tu llave privada para acceder a los resultados.</p></div></div>
+      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación — ${esc(PANEL_CODE)}</h2><p class="rep-sub">Introduce tu llave privada para acceder a los resultados.</p></div></div>
       <div class="field" style="max-width:460px;">
         <label for="manualKeyInput">Llave privada</label>
         <input id="manualKeyInput" type="password" placeholder="Pega aquí tu llave privada">
@@ -3447,7 +3445,7 @@ async function loadEvaluatorPanel(opts) {
         ${topBarHtml}
         <div class="rep-banner">
           <div style="width:100%;">
-            <h1>${esc(st.title)}</h1>
+            <h2 class="rep-h1">${esc(st.title)}</h2>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
               <span class="inst-meta-pill">Big Five · BF-ES</span>
               ${statusPillHtml}
@@ -3564,7 +3562,7 @@ async function loadEvaluatorPanel(opts) {
       ${topBarHtml}
       <div class="rep-banner">
         <div style="width:100%;">
-          <h1>${esc(st.title)}</h1>
+          <h2 class="rep-h1">${esc(st.title)}</h2>
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
             <span class="inst-meta-pill">Big Five · BF-ES</span>
             ${statusPillHtml}
