@@ -1386,7 +1386,7 @@ function toggleGroupPanel() {
 
 const K_LAST_STUDY = "bfes_last_study_v1";
 const K_GUEST_LIST = "bfes_guest_studies_v1";
-const SUITE_URL_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "../app/" : "https://bivecglobal.github.io/app/";
+const SUITE_URL_BASE = `${location.origin}/app/`;
 
 function getGuestStudies() {
   try {
