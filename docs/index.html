@@ -4034,7 +4034,6 @@ async function loadEvaluatorPanel(opts) {
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen grupal (PDF)</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel grupal</span></button>
-               <button id="grpZipBtn" class="btn btn-soft btn-sec-act" title="${st.tier === "pro" ? "Descargar todos los informes PDF individuales en un ZIP" : "Muestra de 5 PDFs gratis · Lote completo requiere Pase Estudio ($29)"}" onclick="downloadGroupIndividualZip(this)">${st.tier !== "pro" ? gLockSvg : gPdfSvg}<span>Todos los PDFs (.zip)${st.tier !== "pro" ? " · PRO" : ""}</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
@@ -4052,6 +4051,24 @@ async function loadEvaluatorPanel(opts) {
                <p class="locked-hint">El resumen grupal PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
+        ${k.total_n > 0 ? (st.tier === "pro"
+          ? `<div style="margin-top:0.65rem;width:100%;">
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></button>
+             </div>`
+          : `<div style="margin-top:0.65rem;width:100%;">
+               <button id="grpZipBtn" type="button" onclick="const m=document.getElementById('zipProBox');if(m)m.style.display=m.style.display==='none'?'flex':'none';" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></span>
+                 <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">PRO · $29</span>
+               </button>
+               <div id="zipProBox" style="display:none;margin-top:0.45rem;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.85rem;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
+                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Muestra gratuita: hasta <strong>5 PDFs</strong>. Desbloquea los <strong>${k.total_n}</strong> completos sin marca BIVEC con Pase de Estudio ($29 pago único).</span>
+                 <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                   <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupIndividualZip(this)">Probar 5 gratis</button>
+                   <a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ($29)</a>
+                 </div>
+               </div>
+             </div>`
+        ) : ""}
       </div>
 
       ${k.total_n > 0 ? `
@@ -4084,20 +4101,6 @@ async function loadEvaluatorPanel(opts) {
       </div>
 
       <div id="panelTabResponses" style="display:${_panelMainTab === "responses" ? "block" : "none"};">
-        ${(st.tier !== "pro" && k.total_n > 5) ? `
-        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:0.85rem 1rem;margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-          <div style="display:flex;align-items:flex-start;gap:0.55rem;flex:1 1 240px;">
-            <span style="color:var(--accent);margin-top:0.15rem;flex-shrink:0;">${gLockSvg}</span>
-            <div style="font-size:0.81rem;line-height:1.48;color:var(--ink);">
-              <strong>${k.total_n} informes PDF individuales listos</strong><br>
-              <span style="color:var(--muted);">Descarga los 5 primeros gratis en ZIP o desbloquea el lote completo sin marca BIVEC ($29 pago único).</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-            <button type="button" class="btn btn-soft btn-sm" onclick="downloadGroupIndividualZip(this)">5 gratis (ZIP)</button>
-            <a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear todos</a>
-          </div>
-        </div>` : ""}
         ${k.total_n > data.recent.length ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.65rem;">Mostrando las ${data.recent.length} más recientes; descarga <strong>Excel (.xlsx)</strong> para ver las ${k.total_n}.</div>` : ""}
         ${(showFilters || showSearch) ? `<div class="resp-toolbar">
           ${showFilters ? `<div class="resp-tabs" role="tablist" aria-label="Filtrar respuestas">
