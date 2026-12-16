@@ -2438,7 +2438,7 @@ function renderReport(useStd, opts = {}) {
       <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
         <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas A4" onclick="downloadPDF(true)">${_pdfSvg}<span>PDF (3 págs.)</span></button>
         <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
-        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act" title="Descargar o compartir tarjeta visual anónima 1080×1350 para redes o WhatsApp" onclick="shareVisualCard(this)">${_cardSvg}<span>Tarjeta PNG</span></button>` : ""}
+        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
       </div>
     </div>
@@ -2547,79 +2547,273 @@ function setReportMainTab(tab) {
   });
 }
 
-async function shareVisualCard(btn) {
-  const res = window._lastReportRes;
-  if (!res || !res.domains) return;
-  const orig = btn ? btn.innerHTML : "";
-  if (btn) { btn.disabled = true; btn.textContent = "Creando..."; }
-  try {
-    const W = 1080, H = 1350;
-    const cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    const g = cv.getContext("2d");
-    g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#142B47"; g.fillRect(0, 0, W, 16);
-    g.fillStyle = "#0F172A"; g.font = "700 34px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("BIVEC", 74, 96);
-    g.fillStyle = "#64748B"; g.font = "400 34px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Open Lab", 190, 96);
-    g.fillStyle = "#E6F4F1";
-    g.beginPath(); g.roundRect(74, 134, 420, 44, 22); g.fill();
-    g.fillStyle = "#0F766E"; g.font = "600 22px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Perfil Big Five · IPIP-NEO-120", 98, 163);
-    g.fillStyle = "#0F172A"; g.font = "700 54px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Mis Cinco Grandes", 74, 248);
-    g.fillStyle = "#475569"; g.font = "400 26px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Puntuaciones T normativas (Media 50 · Franja promedio 45–55)", 74, 294);
-    const order = ["O","C","E","A","N"];
-    const colors = { O:"#142B47", C:"#0F766E", E:"#1D4ED8", A:"#B45309", N:"#475569" };
-    const doms = order.map(c => res.domains.find(d => d.code === c)).filter(Boolean);
-    let y = 360;
-    doms.forEach(d => {
-      g.fillStyle = "#F8FAFC";
-      g.beginPath(); g.roundRect(74, y, W - 148, 132, 18); g.fill();
-      g.strokeStyle = "#E2E8F0"; g.lineWidth = 2; g.stroke();
-      g.fillStyle = "#0F172A"; g.font = "700 28px Inter, Segoe UI, Arial, sans-serif";
-      g.fillText(d.name + " (" + d.code + ")", 104, y + 44);
-      g.fillStyle = colors[d.code] || "#142B47"; g.font = "700 28px Inter, Segoe UI, Arial, sans-serif";
-      const valTxt = d.band + " · T " + d.t.toFixed(0);
-      const tw = g.measureText(valTxt).width;
-      g.fillText(valTxt, W - 104 - tw, y + 44);
-      const tx = 104, ty = y + 72, twBar = W - 208, thBar = 18;
-      g.fillStyle = "#E2E8F0"; g.beginPath(); g.roundRect(tx, ty, twBar, thBar, 9); g.fill();
-      g.fillStyle = "#CCFBF1"; g.fillRect(tx + twBar * (25/60), ty, twBar * (10/60), thBar);
-      const pct = Math.max(0.04, Math.min(0.96, (d.t - 20) / 60));
-      g.fillStyle = colors[d.code] || "#142B47";
-      g.beginPath(); g.roundRect(tx, ty, twBar * pct, thBar, 9); g.fill();
-      g.fillStyle = "#64748B"; g.font = "500 19px Inter, Segoe UI, Arial, sans-serif";
-      g.fillText(d.poleLo || "", tx, y + 114);
-      const hiW = g.measureText(d.poleHi || "").width;
-      g.fillText(d.poleHi || "", tx + twBar - hiW, y + 114);
-      y += 152;
-    });
-    g.strokeStyle = "#E2E8F0"; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(74, 1185); g.lineTo(W - 74, 1185); g.stroke();
-    g.fillStyle = "#0F172A"; g.font = "700 28px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Haz el test gratis en somosbivec.com/big-five/", 74, 1244);
-    g.fillStyle = "#64748B"; g.font = "400 22px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("30 facetas · Baremos en 15 países · Informe PDF sin registro ni datos personales", 74, 1284);
-    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
-    if (!blob) return;
-    const file = new File([blob], "Mi_Perfil_Big_Five_BIVEC.png", { type: "image/png" });
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ title: "Mi perfil Big Five (BF-ES)", text: "Mi perfil de los Cinco Grandes en BIVEC Open Lab · somosbivec.com/big-five/", files: [file] });
-        return;
-      } catch (e) {}
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "Mi_Perfil_Big_Five_BIVEC.png";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+const _CARD_STATE = { format: "9x16", theme: "dark" };
+
+function _computeCardProfile(res) {
+  const byCode = {};
+  (res.domains || []).forEach(d => { byCode[d.code] = d; });
+  const nDom = byCode["N"];
+  const eeT = nDom ? Math.max(20, Math.min(80, 100 - nDom.t)) : 50;
+  const eeBand = eeT < 35 ? "Muy reactivo" : eeT < 45 ? "Sensible" : eeT <= 55 ? "Equilibrado" : eeT <= 65 ? "Sereno" : "Muy sereno";
+  const rows = [
+    { code: "O", name: "Apertura", t: byCode["O"] ? byCode["O"].t : 50, band: byCode["O"] ? byCode["O"].band : "Promedio", lo: "Práctico", hi: "Explorador", col: "#3B82F6", colL: "#142B47" },
+    { code: "C", name: "Responsabilidad", t: byCode["C"] ? byCode["C"].t : 50, band: byCode["C"] ? byCode["C"].band : "Promedio", lo: "Flexible", hi: "Metódico", col: "#14B8A6", colL: "#0F766E" },
+    { code: "E", name: "Extraversión", t: byCode["E"] ? byCode["E"].t : 50, band: byCode["E"] ? byCode["E"].band : "Promedio", lo: "Reflexivo", hi: "Expresivo", col: "#60A5FA", colL: "#1D4ED8" },
+    { code: "A", name: "Amabilidad", t: byCode["A"] ? byCode["A"].t : 50, band: byCode["A"] ? byCode["A"].band : "Promedio", lo: "Directo", hi: "Cooperativo", col: "#F59E0B", colL: "#B45309" },
+    { code: "EE", name: "Estabilidad Emocional", t: eeT, band: eeBand, lo: "Alta sensibilidad", hi: "Alta serenidad", col: "#94A3B8", colL: "#475569" }
+  ];
+  const sorted = rows.slice().sort((a, b) => b.t - a.t);
+  const top1 = sorted[0], top2 = sorted[1];
+  const nouns = { O: "Explorador", C: "Constructor", E: "Catalizador", A: "Mediador", EE: "Estratega" };
+  const adjsHi = { O: "Creativo", C: "Metódico", E: "Expresivo", A: "Empático", EE: "Sereno" };
+  const adjsLo = { O: "Práctico", C: "Flexible", E: "Reflexivo", A: "Directo", EE: "Sensible" };
+  const title = top1.t <= 55
+    ? "Perfil Dimensional Equilibrado"
+    : ("Perfil " + nouns[top1.code] + " " + (top2.t >= 48 ? adjsHi[top2.code] : adjsLo[top2.code]));
+  const sig = rows.map(r => r.code + " " + r.t.toFixed(0)).join(" · ");
+
+  // Top 3 real facets from non-N domains (strengths-oriented VIA style)
+  const candFacets = [];
+  (res.domains || []).forEach(d => {
+    if (d.code === "N") return;
+    (d.facets || []).forEach(f => candFacets.push({ name: f.name, pd: f.pd }));
+  });
+  candFacets.sort((a, b) => b.pd - a.pd);
+  const topFacets = candFacets.slice(0, 3).map(f => f.name);
+  return { rows, title, sig, topFacets };
+}
+
+function _renderShareCanvas(res, format, theme) {
+  const dims = format === "9x16" ? { W: 1080, H: 1920 } : (format === "1x1" ? { W: 1080, H: 1080 } : { W: 1080, H: 1350 });
+  const W = dims.W, H = dims.H;
+  const dark = theme === "dark";
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const prof = _computeCardProfile(res);
+
+  // Background
+  if (dark) {
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#0B172A");
+    grad.addColorStop(0.55, "#142B47");
+    grad.addColorStop(1, "#0E2238");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(20, 184, 166, 0.10)";
+    g.beginPath(); g.arc(W - 110, 180, 290, 0, Math.PI * 2); g.fill();
+  } else {
+    g.fillStyle = "#FFFFFF";
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = "#142B47";
+    g.fillRect(0, 0, W, 16);
   }
+
+  const ink = dark ? "#F8FAFC" : "#0F172A";
+  const muted = dark ? "#94A3B8" : "#64748B";
+  const cardBg = dark ? "rgba(255,255,255,0.06)" : "#F8FAFC";
+  const cardBd = dark ? "rgba(255,255,255,0.12)" : "#E2E8F0";
+  const pillBg = dark ? "rgba(20,184,166,0.16)" : "#E6F4F1";
+  const pillFg = dark ? "#5EEAD4" : "#0F766E";
+  const trackBg = dark ? "rgba(255,255,255,0.14)" : "#E2E8F0";
+  const avgBand = dark ? "rgba(94,234,212,0.22)" : "#CCFBF1";
+
+  const isSq = format === "1x1";
+  const isStory = format === "9x16";
+  const padX = 72;
+  let y = isStory ? 170 : (isSq ? 62 : 84);
+
+  // Brand header
+  g.fillStyle = ink; g.font = "700 32px Inter, Segoe UI, Arial, sans-serif";
+  g.fillText("BIVEC", padX, y);
+  g.fillStyle = muted; g.font = "400 32px Inter, Segoe UI, Arial, sans-serif";
+  g.fillText("Open Lab", padX + 112, y);
+
+  // Right badge
+  const bTxt = "IPIP-NEO-120 · 30 facetas";
+  g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
+  const bw = g.measureText(bTxt).width + 38;
+  g.fillStyle = pillBg;
+  g.beginPath(); g.roundRect(W - padX - bw, y - 30, bw, 40, 20); g.fill();
+  g.fillStyle = pillFg;
+  g.fillText(bTxt, W - padX - bw + 19, y - 3);
+
+  // Profile Title + Signature
+  y += isStory ? 115 : (isSq ? 74 : 92);
+  g.fillStyle = pillFg; g.font = "600 21px Inter, Segoe UI, Arial, sans-serif";
+  g.fillText("PERFIL DIMENSIONAL BIG FIVE", padX, y);
+
+  y += isSq ? 58 : 66;
+  g.fillStyle = ink; g.font = `700 ${isSq ? 46 : 54}px Inter, Segoe UI, Arial, sans-serif`;
+  g.fillText(prof.title, padX, y);
+
+  y += isSq ? 38 : 44;
+  g.fillStyle = muted; g.font = "500 23px ui-monospace, Menlo, Consolas, monospace";
+  g.fillText(prof.sig, padX, y);
+
+  // 5 Trait Bars
+  y += isStory ? 72 : (isSq ? 38 : 50);
+  const rowH = isStory ? 156 : (isSq ? 104 : 126);
+  const rowGap = isStory ? 24 : (isSq ? 14 : 18);
+  prof.rows.forEach(d => {
+    g.fillStyle = cardBg;
+    g.beginPath(); g.roundRect(padX, y, W - padX * 2, rowH, 18); g.fill();
+    g.strokeStyle = cardBd; g.lineWidth = 2; g.stroke();
+
+    const col = dark ? d.col : d.colL;
+    g.fillStyle = ink; g.font = `700 ${isSq ? 24 : 27}px Inter, Segoe UI, Arial, sans-serif`;
+    g.fillText(d.name, padX + 28, y + (isSq ? 36 : 44));
+
+    const valTxt = d.band + " · T " + d.t.toFixed(0);
+    g.fillStyle = col; g.font = `700 ${isSq ? 23 : 26}px Inter, Segoe UI, Arial, sans-serif`;
+    const tw = g.measureText(valTxt).width;
+    g.fillText(valTxt, W - padX - 28 - tw, y + (isSq ? 36 : 44));
+
+    const tx = padX + 28, ty = y + (isSq ? 54 : (isStory ? 74 : 66)), twBar = W - (padX + 28) * 2, thBar = isSq ? 14 : 18;
+    g.fillStyle = trackBg; g.beginPath(); g.roundRect(tx, ty, twBar, thBar, thBar / 2); g.fill();
+    g.fillStyle = avgBand; g.fillRect(tx + twBar * (25 / 60), ty, twBar * (10 / 60), thBar);
+    const pct = Math.max(0.05, Math.min(0.96, (d.t - 20) / 60));
+    g.fillStyle = col; g.beginPath(); g.roundRect(tx, ty, twBar * pct, thBar, thBar / 2); g.fill();
+
+    g.fillStyle = muted; g.font = `500 ${isSq ? 17 : 19}px Inter, Segoe UI, Arial, sans-serif`;
+    const poleY = y + rowH - (isSq ? 14 : (isStory ? 22 : 16));
+    g.fillText(d.lo, tx, poleY);
+    const hiW = g.measureText(d.hi).width;
+    g.fillText(d.hi, tx + twBar - hiW, poleY);
+
+    y += rowH + rowGap;
+  });
+
+  // Top 3 Facets pills
+  y += isStory ? 34 : (isSq ? 12 : 18);
+  g.fillStyle = muted; g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
+  g.fillText("FACETAS MÁS DESTACADAS", padX, y);
+  y += 18;
+  let px = padX;
+  g.font = "600 22px Inter, Segoe UI, Arial, sans-serif";
+  prof.topFacets.forEach(fn => {
+    const lbl = "# " + fn;
+    const w = g.measureText(lbl).width + 36;
+    if (px + w > W - padX) { px = padX; y += 52; }
+    g.fillStyle = pillBg;
+    g.beginPath(); g.roundRect(px, y, w, 42, 21); g.fill();
+    g.fillStyle = pillFg;
+    g.fillText(lbl, px + 18, y + 29);
+    px += w + 14;
+  });
+
+  // Footer
+  const fy = H - (isStory ? 185 : (isSq ? 86 : 112));
+  g.strokeStyle = cardBd; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(padX, fy - 34); g.lineTo(W - padX, fy - 34); g.stroke();
+  g.fillStyle = ink; g.font = `700 ${isSq ? 24 : 28}px Inter, Segoe UI, Arial, sans-serif`;
+  g.fillText("Haz el test gratis en somosbivec.com/big-five/", padX, fy + 8);
+  g.fillStyle = muted; g.font = `400 ${isSq ? 19 : 21}px Inter, Segoe UI, Arial, sans-serif`;
+  g.fillText("Baremos hispanos (15 países) · Informe PDF · Sin registro ni datos personales", padX, fy + 44);
+  return cv;
+}
+
+function _ensureShareCardModal() {
+  if (document.getElementById("bivecCardModal")) return;
+  const st = document.createElement("style");
+  st.textContent =
+    "#bivecCardModal{position:fixed;inset:0;z-index:210;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;padding:1rem;}" +
+    "#bivecCardModal.open{display:flex;}" +
+    ".bc-box{background:#fff;width:min(460px,100%);max-height:92dvh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.28);}" +
+    ".bc-head{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;border-bottom:1px solid #E2E8F0;}" +
+    ".bc-head h3{margin:0;font-size:0.98rem;font-weight:600;color:#0F172A;}" +
+    ".bc-x{width:32px;height:32px;border-radius:8px;border:1px solid #E2E8F0;background:#fff;color:#475569;cursor:pointer;font-size:1rem;}" +
+    ".bc-ctrl{display:flex;flex-wrap:wrap;gap:0.4rem;padding:0.75rem 1.1rem 0.55rem;background:#F8FAFC;border-bottom:1px solid #E2E8F0;justify-content:space-between;align-items:center;}" +
+    ".bc-pills{display:inline-flex;gap:0.3rem;flex-wrap:wrap;}" +
+    ".bc-pill{height:30px;padding:0 0.68rem;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#475569;font:inherit;font-size:0.76rem;font-weight:600;cursor:pointer;}" +
+    ".bc-pill.active{background:#142B47;border-color:#142B47;color:#fff;}" +
+    ".bc-prev{flex:1;min-height:0;overflow:auto;background:#E2E8F0;padding:0.9rem;display:flex;align-items:center;justify-content:center;}" +
+    ".bc-prev img{max-width:100%;max-height:54dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.22);display:block;}" +
+    ".bc-foot{padding:0.85rem 1.1rem;border-top:1px solid #E2E8F0;display:flex;gap:0.55rem;flex-wrap:wrap;}" +
+    ".bc-foot button{flex:1 1 140px;}";
+  document.head.appendChild(st);
+
+  const m = document.createElement("div");
+  m.id = "bivecCardModal";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.innerHTML =
+    '<div class="bc-box">' +
+      '<div class="bc-head"><h3>Tarjeta visual para compartir</h3><button type="button" class="bc-x" id="bcClose" aria-label="Cerrar">✕</button></div>' +
+      '<div class="bc-ctrl">' +
+        '<div class="bc-pills" role="group" aria-label="Formato">' +
+          '<button type="button" class="bc-pill active" data-bfmt="9x16">Story 9:16</button>' +
+          '<button type="button" class="bc-pill" data-bfmt="4x5">Post 4:5</button>' +
+          '<button type="button" class="bc-pill" data-bfmt="1x1">Cuadrada 1:1</button>' +
+        '</div>' +
+        '<div class="bc-pills" role="group" aria-label="Estilo">' +
+          '<button type="button" class="bc-pill active" data-bthm="dark">Noche</button>' +
+          '<button type="button" class="bc-pill" data-bthm="light">Claro</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-prev"><img id="bcPreviewImg" alt="Vista previa de tarjeta Big Five" /></div>' +
+      '<div class="bc-foot">' +
+        '<button type="button" id="bcShareBtn" class="btn">Compartir ahora</button>' +
+        '<button type="button" id="bcDlBtn" class="btn btn-soft">Descargar PNG</button>' +
+      '</div>' +
+    '</div>';
+  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+  document.body.appendChild(m);
+  m.querySelector("#bcClose").onclick = () => m.classList.remove("open");
+  m.querySelectorAll("[data-bfmt]").forEach(b => b.onclick = () => {
+    _CARD_STATE.format = b.getAttribute("data-bfmt");
+    _refreshShareCardPreview();
+  });
+  m.querySelectorAll("[data-bthm]").forEach(b => b.onclick = () => {
+    _CARD_STATE.theme = b.getAttribute("data-bthm");
+    _refreshShareCardPreview();
+  });
+  m.querySelector("#bcShareBtn").onclick = () => _exportShareCard(true);
+  m.querySelector("#bcDlBtn").onclick = () => _exportShareCard(false);
+}
+
+function _refreshShareCardPreview() {
+  const res = window._lastReportRes;
+  const m = document.getElementById("bivecCardModal");
+  if (!res || !m) return;
+  m.querySelectorAll("[data-bfmt]").forEach(b => b.classList.toggle("active", b.getAttribute("data-bfmt") === _CARD_STATE.format));
+  m.querySelectorAll("[data-bthm]").forEach(b => b.classList.toggle("active", b.getAttribute("data-bthm") === _CARD_STATE.theme));
+  const cv = _renderShareCanvas(res, _CARD_STATE.format, _CARD_STATE.theme);
+  window._lastShareCanvas = cv;
+  document.getElementById("bcPreviewImg").src = cv.toDataURL("image/png");
+}
+
+async function _exportShareCard(useShare) {
+  const cv = window._lastShareCanvas || _renderShareCanvas(window._lastReportRes, _CARD_STATE.format, _CARD_STATE.theme);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  if (!blob) return;
+  const fname = `BIVEC_BigFive_${_CARD_STATE.format}.png`;
+  if (useShare && navigator.share && navigator.canShare) {
+    const file = new File([blob], fname, { type: "image/png" });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: "Mi perfil Big Five · BIVEC Open Lab",
+          text: "Mi perfil de los Cinco Grandes (IPIP-NEO-120 · 30 facetas) en BIVEC Open Lab · somosbivec.com/big-five/",
+          files: [file]
+        });
+        return;
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (typeof showToast === "function") showToast("Tarjeta PNG descargada (" + _CARD_STATE.format.replace("x", ":") + ")");
+}
+
+async function shareVisualCard() {
+  if (!window._lastReportRes || !window._lastReportRes.domains) return;
+  _ensureShareCardModal();
+  _refreshShareCardPreview();
+  document.getElementById("bivecCardModal").classList.add("open");
 }
 
 function renderThanksReceipt(done) {
