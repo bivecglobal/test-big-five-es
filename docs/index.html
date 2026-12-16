@@ -734,6 +734,7 @@
   @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
+  <script src="../shared/bivec-apa-citation.js" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -3812,6 +3813,7 @@ async function loadEvaluatorPanel(opts) {
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
                    ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel</button>
+                   <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
                </details>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
@@ -3845,7 +3847,10 @@ async function loadEvaluatorPanel(opts) {
           <summary>Nota metodológica y ética para tesis (APA · CONSORT)</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>
-            <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0.65rem;" onclick="copyTextValue('consortText', this)">Copiar párrafo APA</button>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Abrir asistente APA 7 (3 bloques + .RIS)</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+            </div>` : ""}
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal y el Excel incluyen constancia verificable de consentimiento informado (100 % aceptado, cero nombres ni documentos de identidad en servidor).</div>
           </div>
         </details>
@@ -4539,6 +4544,22 @@ async function deleteStudy() {
   } catch (e) { showToast("Error de conexión", true); }
 }
 
+function openPanelApaDrawer() {
+  if (!window.BivecApaCitation) { showToast("Cargando módulo de citas...", true); return; }
+  const d = PANEL_DATA || {};
+  const st = d.study || {};
+  const k = d.kpis || {};
+  const rec = d.recent || [];
+  const tsList = rec.map(x => Number(x.created_at || 0)).filter(Boolean);
+  window.BivecApaCitation.openDrawer("bf-es", {
+    totalN: Number(k.total_n || 0),
+    flaggedK: Number(k.flagged_n || 0),
+    validN: Number(k.valid_n !== undefined ? k.valid_n : Math.max(0, (k.total_n || 0) - (k.flagged_n || 0))),
+    startTs: tsList.length ? Math.min.apply(null, tsList) : (st.created_at || null),
+    endTs: tsList.length ? Math.max.apply(null, tsList) : null
+  });
+}
+
 async function downloadGroupExcel(btn, shareMode, onlyValid) {
   const orig = btn.innerHTML;
   btn.disabled = true; if (!shareMode) btn.textContent = "Generando Excel...";
@@ -4654,6 +4675,30 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
       row.eachCell(c => { c.fill = softFill; c.border = thinBorder; c.alignment = { vertical:"middle", wrapText:true }; });
     });
 
+    // HOJA 4: NOTA METODOLÓGICA Y REFERENCIAS APA 7 (LISTA PARA COPIAR A WORD)
+    if (window.BivecApaCitation) {
+      const ws4 = wb.addWorksheet("Nota_APA7");
+      ws4.columns = [{width:34},{width:96}];
+      const tsList = data.rows.map(r => Number(r.created_at || 0)).filter(Boolean);
+      const apaRows = window.BivecApaCitation.buildExcelRows("bf-es", {
+        totalN: data.rows.length,
+        flaggedK: flagCount,
+        validN: validCount,
+        startTs: tsList.length ? Math.min.apply(null, tsList) : null,
+        endTs: tsList.length ? Math.max.apply(null, tsList) : null
+      });
+      apaRows.forEach((ar, idx) => {
+        const row = ws4.addRow(ar);
+        if (idx === 0) {
+          row.eachCell(c => { c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; c.border = thinBorder; });
+        } else {
+          row.getCell(1).font = { name:"Calibri", size:10, bold:true, color:{argb:"FF1E3A5F"} };
+          row.getCell(2).font = { name:"Calibri", size:10 };
+          row.eachCell(c => { c.fill = softFill; c.border = thinBorder; c.alignment = { vertical:"top", wrapText:true }; });
+        }
+      });
+    }
+
     const buf = await wb.xlsx.writeBuffer();
     const fname = onlyValid ? `BF-ES_Grupo_${data.study.code}_Validas.xlsx` : `BF-ES_Grupo_${data.study.code}.xlsx`;
     const mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -4673,6 +4718,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     a.download = fname;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast("Excel descargado (incluye hoja Nota_APA7 con cita y depuración)");
   } catch (e) {
     showToast(e.message || "Error al exportar el Excel grupal.", true);
   } finally {
