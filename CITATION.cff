@@ -18,9 +18,9 @@ identifiers:
     value: "10.5281/zenodo.25072171"
     description: "Zenodo Concept DOI (resuelve siempre a la última versión)"
   - type: url
-    value: "https://bivecglobal.github.io/test-big-five-es/"
+    value: "https://somosbivec.com/test-big-five-es/"
     description: "Portal y herramienta web oficial del BF-ES"
-url: "https://bivecglobal.github.io/test-big-five-es/"
+url: "https://somosbivec.com/test-big-five-es/"
 repository-code: "https://github.com/bivecglobal/test-big-five-es"
 license: "CC-BY-SA-4.0"
 keywords:
