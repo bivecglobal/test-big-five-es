@@ -4033,15 +4033,15 @@ async function loadEvaluatorPanel(opts) {
         <div class="panel-actions pair-equal">
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>PDF grupal</span></button>
-               <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel (.xlsx)</span></button>
+               <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel grupal</span></button>
+               <button id="grpZipBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupIndividualZip(this)">${(st.tier !== "pro" && k.total_n > 5) ? gLockSvg : gPdfSvg}<span>ZIP PDFs${(st.tier !== "pro" && k.total_n > 5) ? " · PRO" : ""}</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF grupal</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "5 gratis · PRO 🔒"})</button>
                    ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel grupal</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
                </details>`
@@ -4049,7 +4049,7 @@ async function loadEvaluatorPanel(opts) {
                <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
                  <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>PDF grupal</span></button>
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Excel (.xlsx)</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Excel grupal</span></button>
                </div>
                <p class="locked-hint">El PDF grupal y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
@@ -4086,6 +4086,20 @@ async function loadEvaluatorPanel(opts) {
       </div>
 
       <div id="panelTabResponses" style="display:${_panelMainTab === "responses" ? "block" : "none"};">
+        ${(st.tier !== "pro" && k.total_n > 5) ? `
+        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:0.85rem 1rem;margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:flex-start;gap:0.55rem;flex:1 1 240px;">
+            <span style="color:var(--accent);margin-top:0.15rem;flex-shrink:0;">${gLockSvg}</span>
+            <div style="font-size:0.81rem;line-height:1.48;color:var(--ink);">
+              <strong>${k.total_n} informes PDF individuales listos</strong><br>
+              <span style="color:var(--muted);">Descarga los 5 primeros gratis en ZIP o desbloquea el lote completo sin marca BIVEC ($29 pago único).</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="downloadGroupIndividualZip(this)">5 gratis (ZIP)</button>
+            <a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear todos</a>
+          </div>
+        </div>` : ""}
         ${k.total_n > data.recent.length ? `<div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.65rem;">Mostrando las ${data.recent.length} más recientes; descarga <strong>Excel (.xlsx)</strong> para ver las ${k.total_n}.</div>` : ""}
         ${(showFilters || showSearch) ? `<div class="resp-toolbar">
           ${showFilters ? `<div class="resp-tabs" role="tablist" aria-label="Filtrar respuestas">
@@ -4734,7 +4748,7 @@ async function downloadGroupIndividualZip(btn) {
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }
-      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>5 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase de Estudio ($29 pago único)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ZIP completo 🔒</a>`;
+      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>5 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase de Estudio ($29 pago único)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ZIP completo</a>`;
     } else {
       showToast(`ZIP descargado (${subset.length} informes PDF)`);
     }
