@@ -914,7 +914,7 @@
         </table>
       </div>
       <div class="bf-v2-note">
-        <strong>Consorcio normativo abierto (Manual BF-ES v2.0):</strong> El baremo v1.3.0 (N = 2.518 en 15 países) es una norma operativa provisional con fiabilidad documentada (α = 0,78–0,89; ω = 0,79–0,89; DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25072172</a>). Si utilizas BF-ES en tu tesis o investigación con consentimiento informado (Anexo 3 CEISH/IRB), puedes aportar tu matriz anonimizada en <a href="../colaborar/">Colaborar</a> para construir baremos nativos por país, recibir un comprobante verificable para tus anexos y figurar con crédito nominativo e institucional en la <strong>Edición v2.0 del Manual en Zenodo</strong>.
+        <strong>Consorcio normativo abierto (Manual BF-ES v2.0):</strong> El baremo v1.3.0 (N = 2.518 en 15 países) es una norma operativa panhispánica de referencia (archivo internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada) y fiabilidad documentada (α = 0,78–0,89; ω = 0,79–0,89; DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25072172</a>). Si utilizas BF-ES en tu tesis o investigación con consentimiento informado (Anexo 3 CEISH/IRB), puedes aportar tu matriz anonimizada en <a href="../colaborar/">Colaborar</a> para construir baremos nativos por país, recibir un comprobante verificable para tus anexos y figurar con crédito nominativo e institucional en la <strong>Edición v2.0 del Manual en Zenodo</strong>.
       </div>
 
       <h3>Preguntas frecuentes y ficha técnica</h3>
@@ -2415,6 +2415,14 @@ function renderReport(useStd, opts = {}) {
 
   let html = `
     <div id="syncStatusSlot" class="no-print">${opts.doneMeta?.receipt_code ? `<div class="sync-pill">Respuesta ya registrada en <strong>${esc(STUDY_CODE)}</strong> · Comprobante: <strong>${esc(opts.doneMeta.receipt_code)}</strong></div>` : ""}</div>
+    ${(STUDY_CODE && !viewingFromPanel && buildBatteryNextUrl(label)) ? `
+    <div class="no-print" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:0.95rem 1.1rem;margin-bottom:0.95rem;display:flex;justify-content:space-between;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+      <div style="flex:1 1 260px;">
+        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1e3a8a;margin-bottom:0.2rem;">Etapa 1 completada · Siguiente paso de la batería</div>
+        <div style="font-size:0.84rem;color:#1e293b;">Continúa con la Etapa 2 (tamizaje breve · 1–3 min) conservando tu mismo código de participante.</div>
+      </div>
+      <a class="btn btn-sm" href="${buildBatteryNextUrl(label)}">Continuar a Etapa 2 (Tamizaje breve · 1–3 min) →</a>
+    </div>` : ""}
     <div class="panel-top-bar no-print">
       ${repBackLeft}
       <div class="panel-top-icons">
@@ -2816,6 +2824,23 @@ async function shareVisualCard() {
   document.getElementById("bivecCardModal").classList.add("open");
 }
 
+function buildBatteryNextUrl(labelTxt) {
+  const nextCode = typeof STUDY_META !== "undefined" && STUDY_META && STUDY_META.next_study_code;
+  if (!nextCode) return "";
+  const nextInst = String(STUDY_META.next_instrument_id || "phq-gad-es-1.0");
+  const modeMap = {
+    "phq9-es-1.0": "phq9",
+    "gad7-es-1.0": "gad7",
+    "phq8-gad7-es-1.0": "phq8-gad7",
+    "phq-gad-es-1.0": "phq-gad"
+  };
+  const m = modeMap[nextInst] || "phq-gad";
+  const pidClean = (labelTxt && labelTxt !== "Anónimo") ? labelTxt : (typeof URL_PID !== "undefined" ? URL_PID : "");
+  const pidParam = pidClean ? `&pid=${encodeURIComponent(pidClean)}` : "";
+  const dirParam = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&direct=1" : "";
+  return `../test-phq-gad-es/?estudio=${encodeURIComponent(nextCode)}&mode=${m}${pidParam}${dirParam}`;
+}
+
 function renderThanksReceipt(done) {
   const el = document.getElementById("view-thanks");
   const code = done.receipt_code || "OK";
@@ -2839,6 +2864,12 @@ function renderThanksReceipt(done) {
       <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
       <div class="receipt-code">${esc(code)}</div>
       <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(labelTxt)}</strong> · ${esc(nowTxt)}</div>
+      ${buildBatteryNextUrl(labelTxt) ? `
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:0.9rem 1rem;margin:0.85rem 0 1rem;text-align:left;">
+        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1e3a8a;margin-bottom:0.25rem;">Etapa 1 completada · Siguiente paso de la batería</div>
+        <div style="font-size:0.84rem;color:#1e293b;margin-bottom:0.7rem;">Tu respuesta de personalidad quedó guardada. Continúa ahora con el tamizaje breve manteniendo tu código vinculado.</div>
+        <a class="btn btn-sm" href="${buildBatteryNextUrl(labelTxt)}">Continuar a Etapa 2 (Tamizaje breve · 1–3 min) →</a>
+      </div>` : ""}
       <div class="btn-row">
         ${_canOpenDirect ? `<a class="btn btn-sm" href="${_directPanelUrl}">Abrir informe completo (PDF y Excel)</a>` : ""}
         ${(_canOpenDirect && _hasSuiteNow) ? `<a class="btn btn-ghost btn-sm" href="${SUITE_URL_BASE}">← Volver a Mi cuenta</a>` : ""}
@@ -3397,6 +3428,9 @@ async function downloadPDF(previewOnly) {
     drawHeaderFooter(p, totalPages);
   }
   const fname = `BF-ES_Informe_${safeId}.pdf`;
+  if (previewOnly === "arraybuffer") {
+    return { fileName: fname, buffer: doc.output("arraybuffer") };
+  }
   if (previewOnly === "share") {
     shareOrSavePdfDoc(doc, fname, "Informe Big Five (BF-ES)");
     return;
@@ -4005,6 +4039,7 @@ async function loadEvaluatorPanel(opts) {
                  <div class="more-drop-menu">
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "hasta 15 gratis"})</button>
                    ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
@@ -4581,6 +4616,136 @@ async function downloadGroupPDF(btn, mode) {
     showToast(e.message || "Error al generar el resumen grupal PDF.", true);
   } finally {
     btn.disabled = false; btn.innerHTML = orig;
+  }
+}
+
+async function downloadGroupIndividualZip(btn) {
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Preparando ZIP..."; }
+  const prevAnswers = answers;
+  const prevElapsed = elapsedSec;
+  const prevRt = hydratedRtStats;
+  const prevLastReport = lastReportData;
+  try {
+    await Promise.all([
+      loadScriptOnce("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"),
+      ensurePdfLibs(false)
+    ]);
+    if (!window.JSZip) throw new Error("No se pudo cargar el compresor ZIP.");
+    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
+      headers: { "Authorization": `Bearer ${PANEL_KEY}` }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo cargar el estudio.");
+    const rows = data.rows || [];
+    if (!rows.length) { showToast("Aún no hay respuestas para exportar.", true); return; }
+
+    const st = data.study || {};
+    const isPro = Boolean(st.tier === "pro");
+    const limit = isPro ? rows.length : Math.min(15, rows.length);
+    const subset = rows.slice(0, limit);
+    const zip = new window.JSZip();
+    const wsDef = data.workspace_defaults || null;
+    let rDef = wsDef || {}, gProf = null;
+    if (!wsDef) {
+      try { rDef = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}") || {}; } catch(e) {}
+      try { gProf = JSON.parse(localStorage.getItem(`bfes_study_rep_${PANEL_CODE}`) || "null"); } catch(e) {}
+    }
+    const hasCloudEval = st.report_evaluator !== null && st.report_evaluator !== undefined;
+    const hasCloudSig = st.report_include_sig !== null && st.report_include_sig !== undefined;
+    const defEval = hasCloudEval
+      ? st.report_evaluator.trim()
+      : ((gProf && gProf.evaluator !== undefined) ? gProf.evaluator.trim() : (rDef.evaluator || "").trim());
+    const defClinic = st.report_clinic_set
+      ? (st.institution || "").trim()
+      : ((gProf && gProf.clinic !== undefined) ? gProf.clinic.trim() : (rDef.clinic || "").trim());
+    const defSig = hasCloudSig
+      ? Boolean(st.report_include_sig)
+      : ((gProf && gProf.includeSig !== undefined) ? Boolean(gProf.includeSig) : (rDef.includeSig !== false));
+    const scopeMap = {
+      investigacion: "Académico / Investigación", tesis: "Académico / Investigación",
+      clinica: "Clínico / Evaluación Psicológica",
+      organizaciones: "Organizacional / Desarrollo", org: "Organizacional / Desarrollo", rrhh: "Organizacional / Desarrollo",
+      educacion: "Educativo / Docencia", docencia: "Educativo / Docencia", educativo: "Educativo / Docencia",
+      general: "Evaluación Psicológica", otro: "Evaluación Psicológica"
+    };
+    const usedNames = new Map();
+
+    for (let idx = 0; idx < subset.length; idx++) {
+      if (btn) btn.textContent = `PDF ${idx + 1}/${subset.length}...`;
+      const p = subset[idx];
+      answers = String(p.responses_120 || "").split("").map(Number);
+      elapsedSec = p.duration_sec || 0;
+      hydratedRtStats = {
+        activeSec: p.duration_sec || 0,
+        medianMs: p.rt_median_ms || 0,
+        fastPct: p.rt_fast_pct || 0,
+        fastStreak: 0
+      };
+      const normKey = p.sex_code === "M" ? "varones" : (p.sex_code === "F" ? "mujeres" : "general");
+      const scRes = score(answers, normKey);
+      const fecha = p.created_at ? new Date(p.created_at * 1000).toLocaleDateString("es-EC") : new Date().toLocaleDateString("es-EC");
+      lastReportData = {
+        res: scRes,
+        normKey,
+        label: p.participant_code || (`P-${p.id}`),
+        evaluator: defEval || "Autoadministrado",
+        clinic: defClinic || "",
+        includeSig: defSig,
+        scope: scopeMap[st.purpose] || "Clínico / Evaluación Psicológica",
+        fecha,
+        dur: scRes.effSec ? fmtDur(scRes.effSec) : "No registrada"
+      };
+      const out = await downloadPDF("arraybuffer");
+      if (out && out.buffer) {
+        const cnt = (usedNames.get(out.fileName) || 0) + 1;
+        usedNames.set(out.fileName, cnt);
+        const zipName = cnt > 1 ? out.fileName.replace(/\.pdf$/i, `_${p.id}.pdf`) : out.fileName;
+        zip.file(zipName, out.buffer);
+      }
+    }
+
+    if (!isPro && rows.length > 15) {
+      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}`;
+      zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
+        `BIVEC Open Lab — Muestra gratuita de PDFs individuales BF-ES\r\n` +
+        `Estudio: ${PANEL_CODE}\r\n` +
+        `Este archivo ZIP incluye los primeros 15 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
+        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 1.500 respuestas) con Pase Evento Pro:\r\n` +
+        `${upUrl}\r\n`
+      );
+    }
+
+    const blob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `BF-ES_Informes_Individuales_${PANEL_CODE}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+
+    if (!isPro && rows.length > 15) {
+      showToast(`ZIP con 15 PDFs gratis descargado. Activa Pase Pro para los ${rows.length} completos.`);
+      let ban = document.getElementById("zipProUpgradeBanner");
+      if (!ban) {
+        ban = document.createElement("div");
+        ban.id = "zipProUpgradeBanner";
+        ban.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
+        const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
+        if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
+      }
+      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>15 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase Evento Pro ($39)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}">Desbloquear ZIP completo →</a>`;
+    } else {
+      showToast(`ZIP descargado (${subset.length} informes PDF)`);
+    }
+  } catch (e) {
+    showToast(e.message || "Error al generar el ZIP de informes.", true);
+  } finally {
+    answers = prevAnswers;
+    elapsedSec = prevElapsed;
+    hydratedRtStats = prevRt;
+    lastReportData = prevLastReport;
+    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
   }
 }
 
