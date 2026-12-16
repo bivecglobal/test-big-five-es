@@ -4039,7 +4039,7 @@ async function loadEvaluatorPanel(opts) {
                  <div class="more-drop-menu">
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "hasta 15 gratis"})</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "5 gratis · PRO 🔒"})</button>
                    ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
@@ -4642,7 +4642,7 @@ async function downloadGroupIndividualZip(btn) {
 
     const st = data.study || {};
     const isPro = Boolean(st.tier === "pro");
-    const limit = isPro ? rows.length : Math.min(15, rows.length);
+    const limit = isPro ? rows.length : Math.min(5, rows.length);
     const subset = rows.slice(0, limit);
     const zip = new window.JSZip();
     const wsDef = data.workspace_defaults || null;
@@ -4705,13 +4705,13 @@ async function downloadGroupIndividualZip(btn) {
       }
     }
 
-    if (!isPro && rows.length > 15) {
-      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}`;
+    if (!isPro && rows.length > 5) {
+      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes`;
       zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
         `BIVEC Open Lab — Muestra gratuita de PDFs individuales BF-ES\r\n` +
         `Estudio: ${PANEL_CODE}\r\n` +
-        `Este archivo ZIP incluye los primeros 15 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
-        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 1.500 respuestas) con Pase Evento Pro:\r\n` +
+        `Este archivo ZIP incluye los primeros 5 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
+        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 500 respuestas) con Pase de Estudio ($29 pago único):\r\n` +
         `${upUrl}\r\n`
       );
     }
@@ -4724,8 +4724,8 @@ async function downloadGroupIndividualZip(btn) {
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
 
-    if (!isPro && rows.length > 15) {
-      showToast(`ZIP con 15 PDFs gratis descargado. Activa Pase Pro para los ${rows.length} completos.`);
+    if (!isPro && rows.length > 5) {
+      showToast(`ZIP con 5 PDFs gratis descargado. Desbloquea los ${rows.length} con Pase Estudio ($29).`);
       let ban = document.getElementById("zipProUpgradeBanner");
       if (!ban) {
         ban = document.createElement("div");
@@ -4734,7 +4734,7 @@ async function downloadGroupIndividualZip(btn) {
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }
-      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>15 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase Evento Pro ($39)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}">Desbloquear ZIP completo →</a>`;
+      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>5 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase de Estudio ($29 pago único)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ZIP completo 🔒</a>`;
     } else {
       showToast(`ZIP descargado (${subset.length} informes PDF)`);
     }
