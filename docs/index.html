@@ -4032,14 +4032,12 @@ async function loadEvaluatorPanel(opts) {
         </div>
         <div class="panel-actions pair-equal">
           ${k.total_n > 0
-            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>PDF grupal</span></button>
+            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen grupal (PDF)</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel grupal</span></button>
-               <button id="grpZipBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupIndividualZip(this)">${(st.tier !== "pro" && k.total_n > 5) ? gLockSvg : gPdfSvg}<span>ZIP PDFs${(st.tier !== "pro" && k.total_n > 5) ? " · PRO" : ""}</span></button>
+               <button id="grpZipBtn" class="btn btn-soft btn-sec-act" title="${st.tier === "pro" ? "Descargar todos los informes PDF individuales en un ZIP" : "Muestra de 5 PDFs gratis · Lote completo requiere Pase Estudio ($29)"}" onclick="downloadGroupIndividualZip(this)">${st.tier !== "pro" ? gLockSvg : gPdfSvg}<span>Todos los PDFs (.zip)${st.tier !== "pro" ? " · PRO" : ""}</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
                    ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel grupal</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
@@ -4048,10 +4046,10 @@ async function loadEvaluatorPanel(opts) {
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
                <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>PDF grupal</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Resumen grupal (PDF)</span></button>
                  <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Excel grupal</span></button>
                </div>
-               <p class="locked-hint">El PDF grupal y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
+               <p class="locked-hint">El resumen grupal PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
       </div>
