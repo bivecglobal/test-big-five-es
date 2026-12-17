@@ -257,8 +257,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
-  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -319,8 +319,30 @@
         </div>
       </div>
 
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
+          <a class="bvc-dd-a" href="/herramientas/">
+            <strong>Todas las herramientas</strong>
+            <span>Utilidades 100 % gratuitas en tu navegador</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
+            <strong>Tamaño de muestra (APA 7)</strong>
+            <span>Fórmula de Cochran + ajuste por pérdida</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
+            <strong>Calculadora V de Aiken (IC 95 %)</strong>
+            <span>Validez por jueces expertos + tabla APA 7</span>
+          </a>
+          <a class="bvc-dd-a" href="/colaborar/">
+            <strong>Auditor Excel gratis (α y ω)</strong>
+            <span>Cronbach, McDonald y limpieza SPSS/Jamovi</span>
+          </a>
+        </div>
+      </div>
+
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -365,9 +387,18 @@
       </div>
     </details>
 
+    <details class="bvc-mob-acc" name="bvc-mob">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditor Excel (α y ω)</a>
+      </div>
+    </details>
+
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
-    <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
 
     <details class="bvc-mob-acc">
       <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -600,8 +631,9 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/instituciones/">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
 

@@ -291,7 +291,15 @@
       .demo-grid { grid-template-columns:1fr; gap:0.9rem; }
       .demo-grid #fAge { max-width:145px; }
     }
-    @media (max-width: 600px) { .swipe-hint { display:inline; } }
+    @media (max-width: 600px) {
+      .swipe-hint { display:inline; }
+      #scaleRow.scale-row { display:flex; flex-direction:column; gap:0.52rem; align-items:stretch; max-width:100%; margin:1.1rem 0 1.25rem; }
+      #scaleRow .scale-opt { display:flex; flex-direction:row; align-items:center; gap:0.8rem; width:100%; min-height:50px; padding:0.55rem 0.9rem; background:#fff; border:1px solid #cbd5e1; border-radius:11px; cursor:pointer; text-align:left; transition:border-color 0.14s, background 0.14s; }
+      #scaleRow .scale-opt:active { background:var(--accent-soft); border-color:var(--accent); transform:scale(0.985); }
+      #scaleRow .scale-opt.selected { background:var(--accent-soft); border-color:var(--accent); }
+      #scaleRow .scale-opt .circle-btn { width:32px !important; height:32px !important; min-width:32px; font-size:0.88rem; flex-shrink:0; }
+      #scaleRow .scale-opt .scale-lbl { font-size:0.93rem; font-weight:500; color:var(--ink); text-align:left; max-width:none; line-height:1.25; }
+    }
 
     .start-foot { margin-top: 1.65rem; font-size: 0.83rem; color: var(--muted); }
     .start-foot a { text-decoration: underline; text-underline-offset: 2px; color: var(--accent); }
@@ -764,8 +772,8 @@
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261217p0" defer></script>
 </head>
 <body>
@@ -1002,11 +1010,11 @@
     <div id="qText" class="q-text">Me preocupo por las cosas.</div>
 
     <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Nivel de identificación del 1 al 5 (equivalente a Escala de Exactitud BF-ES)">
-      <div class="scale-opt" data-v="1"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Para nada (equiv. Muy inexacto)">1</button><span class="scale-lbl">Para nada</span></div>
-      <div class="scale-opt" data-v="2"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Muy poco (equiv. Moderadamente inexacto)">2</button><span class="scale-lbl">Muy poco</span></div>
-      <div class="scale-opt" data-v="3"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Neutral (equiv. Ni exacto ni inexacto)">3</button><span class="scale-lbl">Neutral</span></div>
-      <div class="scale-opt" data-v="4"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Bastante (equiv. Moderadamente exacto)">4</button><span class="scale-lbl">Bastante</span></div>
-      <div class="scale-opt" data-v="5"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Totalmente (equiv. Muy exacto)">5</button><span class="scale-lbl">Totalmente</span></div>
+      <div class="scale-opt" data-v="1" onclick="if(event.target.tagName!=='BUTTON')answer(1)"><button class="circle-btn sz-lg" data-v="1" onclick="answer(1)" aria-label="1 - Para nada (equiv. Muy inexacto)">1</button><span class="scale-lbl">Para nada</span></div>
+      <div class="scale-opt" data-v="2" onclick="if(event.target.tagName!=='BUTTON')answer(2)"><button class="circle-btn sz-md" data-v="2" onclick="answer(2)" aria-label="2 - Muy poco (equiv. Moderadamente inexacto)">2</button><span class="scale-lbl">Muy poco</span></div>
+      <div class="scale-opt" data-v="3" onclick="if(event.target.tagName!=='BUTTON')answer(3)"><button class="circle-btn sz-sm" data-v="3" onclick="answer(3)" aria-label="3 - Neutral (equiv. Ni exacto ni inexacto)">3</button><span class="scale-lbl">Neutral</span></div>
+      <div class="scale-opt" data-v="4" onclick="if(event.target.tagName!=='BUTTON')answer(4)"><button class="circle-btn sz-md" data-v="4" onclick="answer(4)" aria-label="4 - Bastante (equiv. Moderadamente exacto)">4</button><span class="scale-lbl">Bastante</span></div>
+      <div class="scale-opt" data-v="5" onclick="if(event.target.tagName!=='BUTTON')answer(5)"><button class="circle-btn sz-lg" data-v="5" onclick="answer(5)" aria-label="5 - Totalmente (equiv. Muy exacto)">5</button><span class="scale-lbl">Totalmente</span></div>
     </div>
 
     <div class="q-nav">
@@ -1722,8 +1730,13 @@ function _bfHasNonPdfModal() {
   });
 })();
 window.addEventListener("popstate", () => {
+  if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
+    window.BivecPaywall.close(true);
+    return;
+  }
   if (bfOverlayHistIgnore) { bfOverlayHistIgnore = false; return; }
   if (document.getElementById("pdfModal").classList.contains("open")) {
+    if (history.state && history.state.pdfModal) return;
     closePdfPreview(true);
     return;
   }
@@ -3918,7 +3931,7 @@ function openPdfDocInModal(doc, fname, titleTxt) {
     const showEvalBar = Boolean(viewingFromPanel || (PANEL_CODE && !STUDY_CODE) || (!STUDY_CODE && _hasSessNow));
     if (showEvalBar && !isPanelPro()) {
       proBar.style.display = "flex";
-      proBar.innerHTML = `<span><strong>Personaliza tus PDFs:</strong> pon tu logo y quita la marca BIVEC en este informe.</span><button type="button" class="btn btn-soft btn-sm" onclick="closePdfPreview();openStudyPaywall('report_logo');">Ver opciones Pro ›</button>`;
+      proBar.innerHTML = `<span><strong>Personaliza tus PDFs:</strong> pon tu logo y quita la marca BIVEC en este informe.</span><button type="button" class="btn btn-soft btn-sm" onclick="openStudyPaywall('report_logo');">Poner tu logo ($29 / Pro) ›</button>`;
     } else {
       proBar.style.display = "none";
       proBar.innerHTML = "";
@@ -4605,15 +4618,17 @@ async function loadEvaluatorPanel(opts) {
       <div id="panelTabSummary" style="display:${_panelMainTab === "summary" ? "block" : "none"};">
         ${k.total_n > 0 ? `<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>${k.total_n}</strong> completaron</span><span>·</span><span><strong>${k.valid_n}</strong> válidas (${validPct} %)</span></div>` : ""}
         ${snapHtml}
-        <details class="adv-disc" style="margin-top:0.75rem;padding:0.7rem 0.9rem;">
-          <summary>Anexos éticos, Nómina Local (200 nombres) y cita APA 7</summary>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PNG / PDF)</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
+          ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
+        </div>
+        <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
+          <summary>Resumen metodológico (CONSORT) y opciones avanzadas</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PDF / PNG)</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
-              ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+              ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
               ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}` : ""}
             </div>
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal, el Anexo verificable con QR y el Excel incluyen constancia de consentimiento informado (${esc(data.consent_audit?.legal_framework || "Marco ético internacional")}) y cero nombres ni documentos de identidad en servidor.</div>
@@ -5910,5 +5925,6 @@ if (PANEL_CODE) {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
+<script src="../shared/bivec-download.js?v=20261217p1" defer></script>
 </body>
 </html>
