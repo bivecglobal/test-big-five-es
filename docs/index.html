@@ -3220,15 +3220,26 @@ async function downloadPDF(previewOnly) {
   const safeId = (label || "PART-001").replace(/[^a-zA-Z0-9\-_]/g, "_");
   const NAVY = [30, 58, 95], INK = [27, 36, 48], MUTED = [92, 104, 120], SOFT = [244, 247, 250], LINE = [218, 225, 234];
 
+  let _proLogoUrl = "";
+  try {
+    const isProStudy = Boolean(typeof STUDY_META !== "undefined" && STUDY_META && STUDY_META.tier === "pro");
+    if (isProStudy) _proLogoUrl = localStorage.getItem("bivec:report_logo_dataurl") || "";
+  } catch(e) {}
+
   function drawHeaderFooter(pageNum, totalPages) {
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
-    doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · TEST BIG FIVE (BF-ES · IPIP-NEO-120 · v1.3.0)", 14, 10);
+    if (_proLogoUrl) {
+      try { doc.addImage(_proLogoUrl, "PNG", 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
+      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)", 39, 9.5);
+    } else {
+      doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · TEST BIG FIVE (BF-ES · IPIP-NEO-120 · v1.3.0)", 14, 10);
+    }
     doc.text(`Página ${pageNum} de ${totalPages}`, 196, 10, { align: "right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
 
     doc.line(14, 283, 196, 283);
     doc.setFontSize(7.2); doc.setTextColor(...MUTED);
-    doc.text("Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
+    doc.text(_proLogoUrl ? (clinic || "Informe psicométrico Big Five (BF-ES) · Uso profesional") : "Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align: "right" });
   }
 
@@ -4034,14 +4045,7 @@ async function loadEvaluatorPanel(opts) {
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen grupal (PDF)</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel grupal</span></button>
-               <details class="more-drop">
-                 <summary>Más ▾</summary>
-                 <div class="more-drop-menu">
-                   ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupExcel(document.getElementById('grpXlsBtn'), true)">Compartir Excel grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
-                 </div>
-               </details>`
+               <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel grupal" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
                <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
@@ -4053,15 +4057,15 @@ async function loadEvaluatorPanel(opts) {
         </div>
         ${k.total_n > 0 ? (st.tier === "pro"
           ? `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>Descargar todos los informes juntos (.zip)</span></button>
              </div>`
           : `<div style="margin-top:0.65rem;width:100%;">
                <button id="grpZipBtn" type="button" onclick="const m=document.getElementById('zipProBox');if(m)m.style.display=m.style.display==='none'?'flex':'none';" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
-                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></span>
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>Descargar todos los informes juntos (.zip)</span></span>
                  <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">PRO · $29</span>
                </button>
                <div id="zipProBox" style="display:none;margin-top:0.45rem;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.85rem;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Muestra gratuita: hasta <strong>5 PDFs</strong>. Desbloquea los <strong>${k.total_n}</strong> completos sin marca BIVEC con Pase de Estudio ($29 pago único).</span>
+                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Para descargar los <strong>${k.total_n}</strong> informes individuales juntos en 1 clic (sin marca BIVEC).</span>
                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                    <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupIndividualZip(this)">Probar 5 gratis</button>
                    <a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ($29)</a>
@@ -4094,6 +4098,7 @@ async function loadEvaluatorPanel(opts) {
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
               <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Abrir asistente APA 7 (3 bloques + .RIS)</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+              ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
             </div>` : ""}
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal y el Excel incluyen constancia verificable de consentimiento informado (100 % aceptado, cero nombres ni documentos de identidad en servidor).</div>
           </div>
