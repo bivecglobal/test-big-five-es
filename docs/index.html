@@ -764,6 +764,8 @@
 </style>
   <script src="../shared/bivec-apa-citation.js" defer></script>
   <script src="../shared/bivec-paywall.js" defer></script>
+  <script src="../shared/bivec-consent-legal.js" defer></script>
+  <script src="../shared/bivec-local-roster.js" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -784,7 +786,7 @@
     </div>
     <div id="headerCounter" class="h-mid"></div>
     <div class="h-right">
-      <a id="headerSuiteBtn" class="h-suite-pill" href="../app/?mode=register">Mi cuenta</a>
+      <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Iniciar sesión</a>
     </div>
   </div>
 </header>
@@ -816,8 +818,9 @@
     <div id="consentBox" class="consent-row">
       <input type="checkbox" id="chkConsent" onchange="onConsentChange(this)">
       <label for="chkConsent" style="cursor:pointer;">
-        <strong>Participo voluntariamente y me comprometo a leer cada afirmación con atención.</strong> Mis respuestas se procesan de forma anónima (sin nombre completo ni correo) para generar resultados precisos.
-        <button type="button" onclick="document.getElementById('ethicModal').classList.add('open')">Privacidad y marco ético</button>
+        <strong>Participo voluntariamente y me comprometo a leer cada afirmación con atención.</strong>
+        <span id="consentLegalTxt">Mis respuestas se procesan sin datos personales (sin nombre completo ni correo) para generar resultados precisos.</span>
+        <button type="button" onclick="openStudyConsentSheet()">Leer hoja de consentimiento</button>
       </label>
     </div>
 
@@ -1133,7 +1136,7 @@
       <h3 id="ethicModalTitle">Privacidad y Marco Ético Internacional</h3>
       <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;flex-shrink:0;" aria-label="Cerrar" onclick="document.getElementById('ethicModal').classList.remove('open')">×</button>
     </div>
-    <p><strong>1. Privacidad por modo de uso (cero PII):</strong> En <em>autoevaluación abierta</em> (sin enlace compartido ni cuenta), el cálculo psicométrico se realiza localmente en tu dispositivo. Cuando respondes mediante un <em>enlace de evaluación</em> (1 a 1 o grupo) o guardas una evaluación en <em>BIVEC Suite</em>, el protocolo se transmite cifrado por HTTPS a <code>api.somosbivec.com</code> únicamente para que el evaluador autorizado acceda al informe y a la matriz de datos. En ningún modo solicitamos ni almacenamos documento de identidad, dirección IP ni correo del evaluado vinculados a sus respuestas.</p>
+    <p><strong>1. Privacidad por modo de uso (cero PII):</strong> En <em>autoevaluación abierta</em> (sin enlace compartido ni cuenta), el cálculo psicométrico se realiza localmente en tu dispositivo. Cuando respondes mediante un <em>enlace de evaluación</em> (1 a 1 o grupo) o guardas una evaluación en <em>Mi cuenta</em>, el protocolo se transmite cifrado por HTTPS a <code>api.somosbivec.com</code> únicamente para que el evaluador autorizado acceda al informe y a la matriz de datos. En ningún modo solicitamos ni almacenamos documento de identidad, dirección IP ni correo del evaluado vinculados a sus respuestas.</p>
     <p><strong>2. Participación libre:</strong> Puedes pausar o detener el cuestionario en cualquier momento y borrar tus respuestas guardadas localmente cuando lo desees.</p>
     <p><strong>3. Respaldo metodológico (Declaración de Helsinki · CIOMS / OMS):</strong> Este instrumento sigue directrices internacionales de psicometría abierta (AERA / APA / NCME e ITC). Cuando se utiliza en consulta, investigación o docencia, sus resultados se integran junto a la entrevista y el criterio del profesional responsable.</p>
     <p><strong>4. Mejora continua de baremos:</strong> Si en el futuro decides aportar voluntariamente un protocolo anónimo a un estudio normativo, nunca incluirá datos que permitan identificarte.</p>
@@ -1555,6 +1558,14 @@ if (STUDY_CODE) {
         document.getElementById("startTitle").textContent = meta.title || STUDY_CODE;
         document.getElementById("startSub").textContent =
           `Te invitamos a participar en esta evaluación${meta.institution ? " (" + meta.institution + ")" : ""}. Tómate unos segundos para leer cada afirmación con honestidad; tus respuestas son anónimas y no hay respuestas correctas ni incorrectas.`;
+        const clt = document.getElementById("consentLegalTxt");
+        if (clt && window.BivecConsent) {
+          clt.textContent = window.BivecConsent.buildShortSummary({
+            jurisdiction: meta.jurisdiction || "INT",
+            purpose: meta.purpose || "investigacion",
+            institution: meta.institution || ""
+          });
+        }
         if (!meta.is_open && !SAVED_DONE) {
           const box = document.getElementById("studyMetaBanner");
           box.style.display = "block";
@@ -1573,17 +1584,36 @@ const K_SEC = `bfes_elapsed_v15_${STUDY_CODE || "open"}`;
 const K_RTS = `bfes_rts_v15_${STUDY_CODE || "open"}`;
 const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
 const K_CON = `bfes_consent_v15_${STUDY_CODE || "open"}`;
+let consentTs = null;
+let consentVer = "";
 
 function onConsentChange(el) {
   document.getElementById("consentBox").classList.remove("need");
-  try { localStorage.setItem(K_CON, el.checked ? "1" : "0"); } catch(e) {}
-}
-try {
-  if (localStorage.getItem(K_CON) === "1") {
-    const chk = document.getElementById("chkConsent");
-    if (chk) chk.checked = true;
+  if (el.checked) {
+    consentTs = Math.floor(Date.now() / 1000);
+    const jur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
+    consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
   }
-} catch(e) {}
+}
+function openStudyConsentSheet() {
+  if (window.BivecConsent) {
+    const st = STUDY_META || {};
+    window.BivecConsent.openFullSheet({
+      title: st.title || "Consentimiento informado · Test Big Five (BF-ES)",
+      institution: st.institution || "",
+      purpose: st.purpose || "investigacion",
+      jurisdiction: st.jurisdiction || "INT",
+      instrument_id: "bf-es-1.3",
+      ceish_ref: st.ceish_ref || "",
+      ethics_contact: st.ethics_contact || "",
+      is_clinical: false
+    });
+    return;
+  }
+  document.getElementById("ethicModal")?.classList.add("open");
+}
+// Shared-PC safety: never persist consent across distinct participants; clear any legacy cached flag
+try { localStorage.removeItem(K_CON); } catch(e) {}
 let answers = new Array(120).fill(null);
 let itemRts = new Array(120).fill(null);
 let itemActiveMs = 0;
@@ -2068,8 +2098,16 @@ function startQuiz() {
   const n = answers.filter(v => v !== null).length;
   const chk = document.getElementById("chkConsent");
   if (n === 0 && chk && !chk.checked) {
-    document.getElementById("consentBox").classList.add("need");
+    const box = document.getElementById("consentBox");
+    if (box) { box.classList.add("need"); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    chk.focus();
+    showToast("Marca la casilla de consentimiento informado para empezar.", true);
     return;
+  }
+  if (!consentTs) {
+    consentTs = Math.floor(Date.now() / 1000);
+    const jur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
+    consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
   }
   const nextEmpty = answers.findIndex(v => v === null);
   if (nextEmpty === -1) { show("view-finish"); return; }
@@ -2114,8 +2152,10 @@ async function resetQuiz() {
   itemActiveMs = 0; hydratedRtStats = null;
   speedNudgeCount = 0; speedLastNudgeIdx = -25; speedModalOpen = false;
   elapsedSec = 0; startTs = null; isAdvancing = false; submittedSignature = null;
+  consentTs = null; consentVer = "";
+  const _chkRst = document.getElementById("chkConsent"); if (_chkRst) _chkRst.checked = false;
   try {
-    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
+    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS); localStorage.removeItem(K_CON);
     submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
     localStorage.setItem(K_SUB, submissionId);
   } catch(e) {}
@@ -3075,6 +3115,10 @@ async function submitProtocolToDB(normKey, label, useStd) {
   const isPractice = !STUDY_CODE && document.getElementById("fPractice") && document.getElementById("fPractice").checked;
 
   try {
+    const effJur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
+    const effConsentVer = consentVer || (window.BivecConsent ? window.BivecConsent.getConsentVersion(effJur) : `2.0-${effJur}`);
+    // Anti-pollution: group/paid studies default to norm_consent=0 unless study explicitly opted into open norms
+    const effNormConsent = STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in ? 1 : 0) : 1;
     const res = await fetch(`${API_BASE}/api/submit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -3084,7 +3128,10 @@ async function submitProtocolToDB(normKey, label, useStd) {
         rt_median_ms: rtSt.medianMs,
         rt_fast_pct: rtSt.fastPct,
         rt_fast_streak: rtSt.fastStreak,
-        norm_consent: 1,
+        consent_accepted: true,
+        consent_ver: effConsentVer,
+        consent_ts: consentTs || Math.floor(Date.now() / 1000),
+        norm_consent: effNormConsent,
         intent_flag: isPractice ? "practice" : (STUDY_CODE ? "study" : "self"),
         age_yr: ageYr,
         sex_code: sexCode,
@@ -3165,7 +3212,11 @@ async function saveSelfToSuite(btn) {
         sex_code: lastReportData?.sexCode || "N",
         study_code: stData.code,
         participant_code: rawLbl.slice(0, 32),
-        norm_consent: 1,
+        consent_accepted: true,
+        consent_ver: consentVer || "2.0-INT",
+        consent_ts: consentTs || Math.floor(Date.now() / 1000),
+        norm_consent: 0,
+        skip_norm_rollup: true,
         intent_flag: "study",
         submission_id: `self_${Date.now()}_${rnd}`,
         norm_key: lastReportData?.normKey || "general"
@@ -3182,7 +3233,7 @@ async function saveSelfToSuite(btn) {
       a.textContent = "✓ En tu cuenta";
       btn.replaceWith(a);
     }
-    showToast("Guardado en tu cuenta de BIVEC Suite");
+    showToast("Guardado en Mi cuenta");
   } catch (e) {
     if (btn) { btn.disabled = false; btn.innerHTML = "<span>Guardar en cuenta</span>"; }
     showToast(e.message || "No se pudo guardar en tu cuenta.", true);
@@ -4395,7 +4446,8 @@ async function loadEvaluatorPanel(opts) {
         const hReason = ok ? "" : humanReason(r.reasons, r.duration_sec);
         const techTitle = `LongString: ${r.longstring} · Consistencia: ${(r.r_pers_x100/100).toFixed(2)}`;
         const rawPid = (r.participant_code || "").trim();
-        const pLabel = esc(rawPid || "Anónimo");
+        const rosterNm = window.BivecLocalRoster ? window.BivecLocalRoster.getName(rawPid) : "";
+        const pLabel = rosterNm ? `${esc(rosterNm)} <span style="font-weight:500;color:var(--muted);font-size:0.78rem;">(${esc(rawPid)})</span>` : esc(rawPid || "Anónimo");
         const normPid = rawPid.toLowerCase();
         const partnerMatch = (batPartnerCode && normPid && normPid !== "anónimo") ? (batMatches[normPid] || null) : null;
         const batDone = Boolean(partnerMatch);
@@ -4404,7 +4456,7 @@ async function loadEvaluatorPanel(opts) {
               ? ` <a class="resp-bat-pill" style="text-decoration:none;" href="../test-phq-gad-es/?panel=${encodeURIComponent(batPartnerCode)}&proto=${encodeURIComponent(partnerMatch.id)}&tab=responses" onclick="event.stopPropagation()">${batIsStage2 ? "Parte 1 ✓" : "Parte 2 ✓"}${partnerMatch.item9 ? " · ⚠" : ""}</a>`
               : ` <span style="font-size:0.71rem;color:var(--muted);">· ${batIsStage2 ? "Falta parte 1" : "Falta parte 2"}</span>`)
           : "";
-        const qSearch = esc((`${r.participant_code || "Anónimo"} ${hReason}`).toLowerCase());
+        const qSearch = esc((`${rosterNm} ${r.participant_code || "Anónimo"} ${hReason}`).toLowerCase());
         const pidSort = esc((r.participant_code || "zzzz").toLowerCase());
         rowsHtml += `
           <tr class="resp-item-row" data-valid="${ok ? "1" : "0"}" data-q="${qSearch}" data-ts="${r.created_at || 0}" data-pid="${pidSort}" data-dur="${r.duration_sec || 0}">
@@ -4540,15 +4592,17 @@ async function loadEvaluatorPanel(opts) {
         ${k.total_n > 0 ? `<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>${k.total_n}</strong> completaron</span><span>·</span><span><strong>${k.valid_n}</strong> válidas (${validPct} %)</span></div>` : ""}
         ${snapHtml}
         <details class="adv-disc" style="margin-top:0.75rem;padding:0.7rem 0.9rem;">
-          <summary>Nota metodológica y ética para tesis (APA · CONSORT)</summary>
+          <summary>Anexos éticos, Nómina Local (200 nombres) y cita APA 7</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
-            ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>
+            ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PDF / PNG)</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
+              ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
-              ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
-            </div>` : ""}
-            <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal y el Excel incluyen constancia verificable de consentimiento informado (100 % aceptado, cero nombres ni documentos de identidad en servidor).</div>
+              ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}` : ""}
+            </div>
+            <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal, el Anexo verificable con QR y el Excel incluyen constancia de consentimiento informado (${esc(data.consent_audit?.legal_framework || "Marco ético internacional")}) y cero nombres ni documentos de identidad en servidor.</div>
           </div>
         </details>
       </div>
@@ -5245,7 +5299,8 @@ async function downloadGroupIndividualZip(btn) {
       general: "Evaluación Psicológica", otro: "Evaluación Psicológica"
     };
     const usedNames = new Map();
-    const csvRows = [["Codigo_Participante","Fecha","Validez","T_Neuroticismo","T_Extraversion","T_Apertura","T_Amabilidad","T_Responsabilidad","Archivo_PDF"].join(",")];
+    const hasRosterZ = Boolean(window.BivecLocalRoster && window.BivecLocalRoster.count() > 0);
+    const csvRows = [[...(hasRosterZ ? ["Nombre_Local"] : []), "Codigo_Participante","Fecha","Validez","T_Neuroticismo","T_Extraversion","T_Apertura","T_Amabilidad","T_Responsabilidad","Archivo_PDF"].join(",")];
 
     for (let idx = 0; idx < subset.length; idx++) {
       if (btn) btn.textContent = `PDF ${idx + 1}/${subset.length}...`;
@@ -5261,10 +5316,12 @@ async function downloadGroupIndividualZip(btn) {
       const normKey = p.sex_code === "M" ? "varones" : (p.sex_code === "F" ? "mujeres" : "general");
       const scRes = score(answers, normKey);
       const fecha = p.created_at ? new Date(p.created_at * 1000).toLocaleDateString("es-EC") : new Date().toLocaleDateString("es-EC");
+      const rawPidZ = p.participant_code || (`P-${p.id}`);
+      const realNmZ = hasRosterZ ? window.BivecLocalRoster.getName(rawPidZ) : "";
       lastReportData = {
         res: scRes,
         normKey,
-        label: p.participant_code || (`P-${p.id}`),
+        label: realNmZ ? `${realNmZ} (${rawPidZ})` : rawPidZ,
         evaluator: defEval || "Autoadministrado",
         clinic: defClinic || "",
         includeSig: defSig,
@@ -5275,15 +5332,16 @@ async function downloadGroupIndividualZip(btn) {
       const out = await downloadPDF("arraybuffer");
       let zipName = "";
       if (out && out.buffer) {
-        const cnt = (usedNames.get(out.fileName) || 0) + 1;
-        usedNames.set(out.fileName, cnt);
-        zipName = cnt > 1 ? out.fileName.replace(/\.pdf$/i, `_${p.id}.pdf`) : out.fileName;
+        const baseFn = realNmZ && window.BivecLocalRoster ? window.BivecLocalRoster.formatPdfFilename(rawPidZ, "BigFive") : out.fileName;
+        const cnt = (usedNames.get(baseFn) || 0) + 1;
+        usedNames.set(baseFn, cnt);
+        zipName = cnt > 1 ? baseFn.replace(/\.pdf$/i, `_${p.id}.pdf`) : baseFn;
         zip.file(zipName, out.buffer);
       }
       const dMap = Object.fromEntries(scRes.domains.map(x => [x.code, Math.round(x.t)]));
       const isoD = p.created_at ? new Date(p.created_at * 1000).toISOString().slice(0, 10) : "";
       const cEsc = v => /[",\r\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
-      csvRows.push([p.participant_code || `P-${p.id}`, isoD, scRes.valid ? "Conforme" : "Revisar", dMap.N, dMap.E, dMap.O, dMap.A, dMap.C, zipName].map(cEsc).join(","));
+      csvRows.push([...(hasRosterZ ? [realNmZ || ""] : []), rawPidZ, isoD, scRes.valid ? "Conforme" : "Revisar", dMap.N, dMap.E, dMap.O, dMap.A, dMap.C, zipName].map(cEsc).join(","));
     }
     zip.file("00_Resumen_Grupo.csv", "\uFEFF" + csvRows.join("\r\n"));
 
@@ -5543,6 +5601,46 @@ async function deleteStudy() {
   } catch (e) { showToast("Error de conexión", true); }
 }
 
+function openPanelConsentAnexo() {
+  if (!window.BivecConsent) { showToast("Cargando módulo de consentimiento...", true); return; }
+  const d = _panelLastData || {};
+  const st = d.study || {};
+  const wsDef = d.workspace_defaults || {};
+  ensurePdfLibs().catch(() => {}).finally(() => {
+    window.BivecConsent.openAnexoModal({
+      study: st,
+      consentAudit: d.consent_audit || {},
+      clinic: st.institution || wsDef.clinic || "",
+      evaluator: st.report_evaluator || wsDef.evaluator || "",
+      totalN: Number(d.kpi?.total_n || 0)
+    });
+  });
+}
+
+function openPanelLocalRoster() {
+  if (!window.BivecLocalRoster) { showToast("Cargando módulo de Nómina Local...", true); return; }
+  const st = _panelLastData?.study || {};
+  const runModal = () => {
+    const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
+    fn({
+      studyCode: PANEL_CODE,
+      studyTitle: st.title || PANEL_CODE,
+      baseUrl: `${location.origin}${location.pathname}`,
+      modeParam: "",
+      onLoaded: () => {
+        showToast(window.BivecLocalRoster.count() > 0 ? `Nómina local activa (${window.BivecLocalRoster.count()} nombres en RAM)` : "Nómina local limpiada");
+        loadEvaluatorPanel({ silent: true });
+      }
+    });
+  };
+  if (typeof window.XLSX !== "undefined") { runModal(); return; }
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+  s.onload = runModal;
+  s.onerror = runModal;
+  document.head.appendChild(s);
+}
+
 function openPanelApaDrawer() {
   if (!window.BivecApaCitation) { showToast("Cargando módulo de citas...", true); return; }
   const d = _panelLastData || {};
@@ -5595,11 +5693,14 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     h1.height = 24;
     h1.eachCell(c => { c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; c.alignment = { vertical:"middle", horizontal:"center" }; c.border = thinBorder; });
 
+    const hasRosterX = Boolean(window.BivecLocalRoster && window.BivecLocalRoster.count() > 0);
     exportRows.forEach(r => {
       const ok = r.normative_tier !== "quarantine";
       const status = ok ? "Valido" : `Revisar (${(r.reasons||[]).join("; ")})`;
+      const pidX = r.participant_code || `P-${r.id}`;
+      const dispX = hasRosterX && window.BivecLocalRoster.getName(pidX) ? `${window.BivecLocalRoster.getName(pidX)} (${pidX})` : pidX;
       const row = ws1.addRow([
-        r.participant_code || `P-${r.id}`,
+        dispX,
         new Date(r.created_at * 1000).toISOString().slice(0,19).replace("T"," "),
         r.duration_sec,
         Number((r.t_n/10).toFixed(1)), Number((r.t_e/10).toFixed(1)), Number((r.t_o/10).toFixed(1)), Number((r.t_a/10).toFixed(1)), Number((r.t_c/10).toFixed(1)),
@@ -5652,13 +5753,17 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     ws3.columns = [{width:34},{width:64}];
     const validCount = data.rows.filter(r => r.normative_tier !== "quarantine").length;
     const flagCount = data.rows.length - validCount;
+    const caXls = data.consent_audit || _panelLastData?.consent_audit || {};
     const ethicsRows = [
       ["Instrumento aplicado", "Test de Personalidad Big Five (BF-ES · IPIP-NEO-120 · v1.3.0)"],
       ["Referencia oficial (DOI)", "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172"],
       ["Código de estudio", data.study.code],
       ["Institución", data.study.institution || "No especificada"],
-      ["Marco ético aplicado", "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (cero datos personales identificables)"],
-      ["Versión de consentimiento aceptada", "v1.3 (100 % de los registros exportados aceptaron consentimiento informado previo)"],
+      ["Marco ético y legal aplicado", caXls.legal_framework || "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (0 PII)"],
+      ["Código comité de ética (CEISH/IRB)", caXls.ceish_ref || data.study.ceish_ref || "No especificado"],
+      ["Cobertura de consentimiento", `${caXls.consented_n ?? data.rows.length} / ${data.rows.length} protocolos con aceptación electrónica previa al Ítem 1`],
+      ["Sello criptográfico verificable", caXls.verify_seal || "—"],
+      ["Enlace público de verificación (0 PII)", caXls.verify_url || ""],
       ["Total de protocolos recibidos", data.rows.length],
       ["Protocolos psicométricamente válidos", validCount],
       ["Protocolos marcados para revisión (CONSORT)", flagCount],
@@ -5752,11 +5857,36 @@ if (PANEL_CODE) {
     renderThanksReceipt(SAVED_DONE);
   }
 } else if (STUDY_CODE && DIRECT_MODE) {
-  const chk = document.getElementById("chkConsent");
-  if (chk) chk.checked = true;
-  try { localStorage.setItem(K_CON, "1"); } catch(e) {}
   syncStartUI();
-  startQuiz();
+  (async function runDirectConsentGate() {
+    try {
+      const mr = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STUDY_CODE)}/meta`);
+      const md = await mr.json().catch(() => null);
+      if (md && md.found) STUDY_META = md;
+    } catch (e) {}
+    document.body.classList.remove("boot-hide");
+    const bl = document.getElementById("bootLoader"); if (bl) bl.style.display = "none";
+    if (window.BivecConsent) {
+      const st = STUDY_META || {};
+      const gate = await window.BivecConsent.requireConsentGate({
+        title: st.title || "Test de Personalidad Big Five (BF-ES)",
+        institution: st.institution || "",
+        purpose: st.purpose || "investigacion",
+        jurisdiction: st.jurisdiction || "INT",
+        instrument_id: "bf-es-1.3",
+        ceish_ref: st.ceish_ref || "",
+        ethics_contact: st.ethics_contact || "",
+        is_clinical: false
+      });
+      if (gate && gate.accepted) {
+        const chk = document.getElementById("chkConsent");
+        if (chk) chk.checked = true;
+        consentVer = gate.consent_ver;
+        consentTs = gate.consent_ts;
+        startQuiz();
+      }
+    }
+  })();
 } else {
   syncStartUI();
 }
