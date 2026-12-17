@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://somosbivec.com/test-big-five-es/sitemap.xml

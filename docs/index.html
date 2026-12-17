@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Test de Personalidad Big Five Gratis (120 Ítems) | BIVEC</title>
   <meta name="description" content="Aplica gratis el Test de Personalidad Big Five (BF-ES · IPIP-NEO-120, 30 facetas) en español desde celular o PC. Baremos hispanohablantes (N = 2.518), informe PDF y Excel/SPSS.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -761,11 +761,12 @@
   .pdf-pro-bar strong { color:var(--ink); }
   .btn-pro-zip { width:100%; min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:0.55rem; padding:0.45rem 0.85rem; border-radius:10px; border:1px dashed #CBD5E1; background:#F8FAFC; color:#334155; font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; text-align:left; transition:border-color 0.14s, background 0.14s; }
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
+  @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js" defer></script>
-  <script src="../shared/bivec-paywall.js" defer></script>
-  <script src="../shared/bivec-consent-legal.js" defer></script>
-  <script src="../shared/bivec-local-roster.js" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261217p0" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -1362,10 +1363,13 @@ function fallbackCopy(txt, cb) {
   } catch(e) {}
 }
 
-// Detectar navegador interno de WhatsApp / Instagram
-if (/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || "")) {
-  const wb = document.getElementById("webviewBar");
-  if (wb) wb.style.display = "block";
+// Detectar navegador interno (WhatsApp, Instagram, TikTok, LinkedIn, Android WebView) solo cuando hay descargas
+if (/FBAN|FBAV|Instagram|WhatsApp|BytedanceWebview|musical_ly|TikTok|LinkedInApp|Reddit|Line\/|; wv\)/i.test(navigator.userAgent || "")) {
+  const _wvSp = new URLSearchParams(window.location.search);
+  if (!(_wvSp.get("estudio") && !_wvSp.get("panel"))) {
+    const wb = document.getElementById("webviewBar");
+    if (wb) wb.style.display = "block";
+  }
 }
 
 function pickPill(groupId, btn) {
@@ -1458,11 +1462,14 @@ function fmtDateTime(unixSec) {
 }
 
 const DIRECT_MODE = URL_PARAMS.get("directo") === "1";
+const QUIZ_STORE = STUDY_CODE ? sessionStorage : localStorage;
 let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
 const K_DONE = STUDY_CODE ? `bfes_done_${STUDY_CODE}` : "";
 let SAVED_DONE = null;
 if (K_DONE) {
-  try { SAVED_DONE = JSON.parse(localStorage.getItem(K_DONE) || "null"); } catch(e) {}
+  // Shared-PC privacy: purge any legacy persistent localStorage copy for invited studies and keep only sessionStorage
+  try { localStorage.removeItem(K_DONE); } catch(e) {}
+  try { SAVED_DONE = JSON.parse(QUIZ_STORE.getItem(K_DONE) || "null"); } catch(e) {}
 }
 
 let PANEL_KEY = "";
@@ -1628,15 +1635,19 @@ let submissionId = "";
 let isCreatingStudy = false;
 
 try {
-  const s = JSON.parse(localStorage.getItem(K_ANS) || "null");
+  if (STUDY_CODE) {
+    // Shared-PC safety: remove any legacy localStorage items from earlier visits
+    try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_RTS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_SUB); } catch(_) {}
+  }
+  const s = JSON.parse(QUIZ_STORE.getItem(K_ANS) || "null");
   if (Array.isArray(s) && s.length === 120) answers = s;
-  const sr = JSON.parse(localStorage.getItem(K_RTS) || "null");
+  const sr = JSON.parse(QUIZ_STORE.getItem(K_RTS) || "null");
   if (Array.isArray(sr) && sr.length === 120) itemRts = sr;
-  elapsedSec = parseInt(localStorage.getItem(K_SEC) || "0", 10) || 0;
-  submissionId = localStorage.getItem(K_SUB) || "";
+  elapsedSec = parseInt(QUIZ_STORE.getItem(K_SEC) || "0", 10) || 0;
+  submissionId = QUIZ_STORE.getItem(K_SUB) || "";
   if (!submissionId) {
     submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
-    localStorage.setItem(K_SUB, submissionId);
+    QUIZ_STORE.setItem(K_SUB, submissionId);
   }
 } catch(e) {}
 
@@ -1746,8 +1757,11 @@ let touchStartX = 0, touchStartY = 0, touchTracking = false;
 const quizSectionEl = document.getElementById("view-quiz");
 if (quizSectionEl) {
   quizSectionEl.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) { touchTracking = true; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
-    else { touchTracking = false; }
+    const x0 = e.touches.length === 1 ? e.touches[0].clientX : -1;
+    // Ignore edge touches (<28px from screen edges) so iOS/Android native Back swipe is never hijacked
+    if (e.touches.length === 1 && x0 >= 28 && x0 <= window.innerWidth - 28) {
+      touchTracking = true; touchStartX = x0; touchStartY = e.touches[0].clientY;
+    } else { touchTracking = false; }
   }, { passive: true });
   quizSectionEl.addEventListener("touchcancel", () => { touchTracking = false; }, { passive: true });
   quizSectionEl.addEventListener("touchend", e => {
@@ -2090,7 +2104,7 @@ function saveClock() {
   if (startTs) {
     elapsedSec += Math.round((Date.now() - startTs) / 1000);
     startTs = null;
-    try { localStorage.setItem(K_SEC, String(elapsedSec)); } catch(e) {}
+    try { QUIZ_STORE.setItem(K_SEC, String(elapsedSec)); } catch(e) {}
   }
 }
 
@@ -2155,9 +2169,9 @@ async function resetQuiz() {
   consentTs = null; consentVer = "";
   const _chkRst = document.getElementById("chkConsent"); if (_chkRst) _chkRst.checked = false;
   try {
-    localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS); localStorage.removeItem(K_CON);
+    QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); localStorage.removeItem(K_CON);
     submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
-    localStorage.setItem(K_SUB, submissionId);
+    QUIZ_STORE.setItem(K_SUB, submissionId);
   } catch(e) {}
   syncStartUI(); show("view-start");
 }
@@ -2264,10 +2278,10 @@ function answer(val) {
     // Al editar hacia atrás preservamos tiempo previo leído para no falsear ítem rápido
     itemRts[idx] = itemRts[idx] ? Math.min(60000, itemRts[idx] + rt) : rt;
     itemActiveMs = 0;
-    try { localStorage.setItem(K_RTS, JSON.stringify(itemRts)); } catch(e) {}
+    try { QUIZ_STORE.setItem(K_RTS, JSON.stringify(itemRts)); } catch(e) {}
   }
   answers[idx] = val;
-  try { localStorage.setItem(K_ANS, JSON.stringify(answers)); } catch(e) {}
+  try { QUIZ_STORE.setItem(K_ANS, JSON.stringify(answers)); } catch(e) {}
   document.querySelectorAll(".scale-opt").forEach(opt => {
     const isSel = Number(opt.dataset.v) === val;
     opt.classList.toggle("is-picked", isSel);
@@ -3091,8 +3105,8 @@ async function finishAssessment(useStd) {
     };
     SAVED_DONE = doneObj;
     try {
-      if (K_DONE) localStorage.setItem(K_DONE, JSON.stringify(doneObj));
-      localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
+      if (K_DONE) QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
+      QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS);
     } catch(e) {}
     renderThanksReceipt(doneObj);
     return;
@@ -3158,8 +3172,8 @@ async function submitProtocolToDB(normKey, label, useStd) {
         };
         SAVED_DONE = doneObj;
         try {
-          localStorage.setItem(K_DONE, JSON.stringify(doneObj));
-          localStorage.removeItem(K_ANS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_RTS);
+          QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
+          QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS);
         } catch(e) {}
       }
     }
@@ -4567,9 +4581,9 @@ async function loadEvaluatorPanel(opts) {
                  <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>${batPartnerCode ? `PDFs unidos de ambos tests (${k.total_n} · .zip)` : `1 PDF por persona en 1 clic (${k.total_n} archivos .zip)`}</span></span>
                  <span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>
                </button>
-               <div style="display:flex;justify-content:flex-end;margin-top:0.32rem;">
+               ${k.total_n > 5 ? `<div style="display:flex;justify-content:flex-end;margin-top:0.32rem;">
                  <button type="button" class="link-btn" style="font-size:0.75rem;text-decoration:underline;color:var(--muted);" onclick="downloadGroupIndividualZip(this)">Probar con 5 PDFs gratis</button>
-               </div>
+               </div>` : ""}
              </div>`
         ) : ""}
       </div>
@@ -4578,7 +4592,7 @@ async function loadEvaluatorPanel(opts) {
       <div id="panelLinkStrip" class="link-strip" style="display:${st.is_open ? "flex" : "none"};">
         <div class="link-strip-txt">Enlace del test<span class="link-strip-sub">${hasSuite ? "Guardado en tu cuenta" : "Sin cuenta · activo 12 meses"}</span></div>
         <div class="link-strip-acts">
-          <button type="button" class="btn btn-ghost" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar</span></button>
+          <button type="button" class="btn btn-ghost" data-copy-url="${esc(partUrl)}" onclick="copySafe(this.dataset.copyUrl, this, 'Enlace copiado')">${gCopySvg}<span>Copiar</span></button>
           <a class="btn btn-soft" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
         </div>
       </div>` : ""}
