@@ -3222,8 +3222,9 @@ async function downloadPDF(previewOnly) {
 
   let _proLogoUrl = "";
   try {
-    const isProStudy = Boolean(typeof STUDY_META !== "undefined" && STUDY_META && STUDY_META.tier === "pro");
-    if (isProStudy) _proLogoUrl = localStorage.getItem("bivec:report_logo_dataurl") || "";
+    const wsDef = window._bfesPanelWsDefaults || null;
+    const isProStudy = Boolean((typeof STUDY_META !== "undefined" && STUDY_META && STUDY_META.tier === "pro") || (wsDef && wsDef.plan === "pro"));
+    if (isProStudy) _proLogoUrl = (wsDef && wsDef.logo) || localStorage.getItem("bivec:report_logo_dataurl") || "";
   } catch(e) {}
 
   function drawHeaderFooter(pageNum, totalPages) {
@@ -4041,31 +4042,31 @@ async function loadEvaluatorPanel(opts) {
             ${k.flagged_n > 0 ? `<button type="button" class="hero-flag-chip" onclick="setPanelMainTab('responses','flagged')">${k.flagged_n} por revisar ›</button>` : ""}
           </div>
         </div>
-        <div class="panel-actions pair-equal">
+        <div class="panel-actions ${k.total_n > 0 ? "rep-bar" : "pair-equal"}">
           ${k.total_n > 0
-            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen grupal (PDF)</span></button>
+            ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen PDF</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel grupal</span></button>
                <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel grupal" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${gSendSvg}<span>WhatsApp</span></a>
                <button class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${gCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Resumen grupal (PDF)</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Resumen PDF</span></button>
                  <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${gLockSvg}<span>Excel grupal</span></button>
                </div>
-               <p class="locked-hint">El resumen grupal PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
+               <p class="locked-hint">El resumen PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
-        ${k.total_n > 0 ? (st.tier === "pro"
+        ${k.total_n >= 2 ? (st.tier === "pro"
           ? `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>Descargar todos los informes juntos (.zip)</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>Descargar los ${k.total_n} informes PDF juntos (.zip)</span></button>
              </div>`
           : `<div style="margin-top:0.65rem;width:100%;">
                <button id="grpZipBtn" type="button" onclick="const m=document.getElementById('zipProBox');if(m)m.style.display=m.style.display==='none'?'flex':'none';" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
-                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>Descargar todos los informes juntos (.zip)</span></span>
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>Descargar los ${k.total_n} informes PDF juntos (.zip)</span></span>
                  <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">PRO · $29</span>
                </button>
                <div id="zipProBox" style="display:none;margin-top:0.45rem;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.85rem;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Para descargar los <strong>${k.total_n}</strong> informes individuales juntos en 1 clic (sin marca BIVEC).</span>
+                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Descarga los <strong>${k.total_n} PDFs individuales</strong> en 1 clic sin marca BIVEC.</span>
                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                    <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupIndividualZip(this)">Probar 5 gratis</button>
                    <a class="btn btn-sm" href="https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes">Desbloquear ($29)</a>
@@ -4096,7 +4097,7 @@ async function loadEvaluatorPanel(opts) {
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Abrir asistente APA 7 (3 bloques + .RIS)</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
               ${k.valid_n > 0 && k.flagged_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), false, true)">Excel solo consistentes (${k.valid_n})</button>` : ""}
             </div>` : ""}
@@ -4804,6 +4805,7 @@ async function openParticipantReport(protoId, btn) {
       general: "Evaluación Psicológica", otro: "Evaluación Psicológica"
     };
     const wsDef = data.workspace_defaults || null;
+    window._bfesPanelWsDefaults = wsDef;
     if (wsDef) {
       try { localStorage.setItem("bivec:report_defaults", JSON.stringify(wsDef)); } catch(e) {}
     }
