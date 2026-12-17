@@ -1425,6 +1425,11 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
   }
 }
+async function ensureBatteryZipLib() {
+  if (!window.BivecBatteryZip) {
+    await loadScriptOnce("../shared/bivec-battery-zip.js");
+  }
+}
 async function ensureExcelLib() {
   if (typeof ExcelJS === "undefined") {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
@@ -2519,6 +2524,7 @@ function renderReport(useStd, opts = {}) {
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
         <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. Depresión / Ansiedad</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : "Abrir grupo ›"}</span>`}</a>
+        ${bat.partner_protocol_id ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
       </div>`;
     })() : ""}
     ${(STUDY_CODE && !viewingFromPanel && buildBatteryNextUrl(label)) ? `
@@ -2555,6 +2561,11 @@ function renderReport(useStd, opts = {}) {
         ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
       </div>
+      ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
+      <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres evaluar también <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong> en esta persona?</span>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar PHQ-9 / GAD-7 (Gratis)</button>
+      </div>` : ""}
     </div>
 
     ${(!_hasSuite && !STUDY_CODE && !viewingFromPanel) ? `
@@ -2952,8 +2963,8 @@ function buildBatteryNextUrl(labelTxt) {
   const m = modeMap[nextInst] || "combined";
   const pidClean = (labelTxt && labelTxt !== "Anónimo") ? labelTxt : (typeof URL_PID !== "undefined" ? URL_PID : "");
   const pidParam = pidClean ? `&pid=${encodeURIComponent(pidClean)}` : "";
-  const dirParam = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1" : "";
-  return `../test-phq-gad-es/?estudio=${encodeURIComponent(nextCode)}&mode=${m}${pidParam}${dirParam}&applyHere=1`;
+  const dirParam = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1&applyHere=1" : "";
+  return `../test-phq-gad-es/?estudio=${encodeURIComponent(nextCode)}&mode=${m}${pidParam}${dirParam}`;
 }
 
 function renderThanksReceipt(done) {
@@ -4306,7 +4317,9 @@ async function loadEvaluatorPanel(opts) {
         await openParticipantReport(firstProtoId, { textContent: "", disabled: false });
         return;
       }
-      const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+      const indBat = data.battery || null;
+      const indPartnerCode = indBat ? (indBat.partner_code || indBat.partner_study_code || "") : "";
+      const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación ${indPartnerCode ? "Big Five + Depresión y Ansiedad" : "Big Five (BF-ES)"}: ${partUrl}`)}`;
       const directIndUrl = `${partUrl}&directo=1`;
       const iPlaySvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
       const iSendSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
@@ -4314,11 +4327,12 @@ async function loadEvaluatorPanel(opts) {
       const iDocSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
       el.innerHTML = `
         ${topBarHtml}
+        ${indPartnerCode ? `<div class="bat-stage-bar"><span class="bat-stage-btn active"><span>1. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span><a class="bat-stage-btn" href="../test-phq-gad-es/?panel=${encodeURIComponent(indPartnerCode)}"><span>2. Depresión / Ansiedad</span><span class="bat-stage-tag">${Number(indBat.partner_total_n || 0)}</span></a></div>` : ""}
         <div class="rep-banner">
           <div style="width:100%;">
             <h2 class="rep-h1">${esc(st.title)}</h2>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
-              <span class="inst-meta-pill">Big Five · BF-ES</span>
+              <span class="inst-meta-pill">${indPartnerCode ? "2 tests unidos · BF-ES + PHQ/GAD" : "Big Five · BF-ES"}</span>
               ${statusPillHtml}
               <span style="font-size:0.8rem;color:${k.total_n > 0 ? "var(--ok)" : "var(--muted)"};font-weight:600;">${k.total_n > 0 ? "● Completada" : "Pendiente"}</span>
             </div>
@@ -4331,11 +4345,16 @@ async function loadEvaluatorPanel(opts) {
                  <button class="btn btn-ghost btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${iCopySvg}<span>Copiar enlace</span></button>`
             }
           </div>
+          ${!indPartnerCode ? `
+          <div style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;width:100%;">
+            <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong> a esta persona?</span>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar otro test (Gratis)</button>
+          </div>` : ""}
         </div>
         <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
           ${k.total_n > 0
             ? `<strong style="color:var(--ink);">Respuestas listas.</strong> Abre el informe para ver el PDF de 3 páginas, descargar el Excel o editar encabezado y firma.`
-            : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`
+            : (indPartnerCode ? `Este enlace ya une ambos tests seguidos: al terminar Big Five, la persona pasa directo a PHQ-9 / GAD-7 con el mismo código.` : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`)
           }
         </div>
       `;
@@ -4489,11 +4508,11 @@ async function loadEvaluatorPanel(opts) {
         </div>
         ${k.total_n >= 2 ? (isProPanel
           ? `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:42px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>1 PDF por persona en 1 clic (${k.total_n} · .zip)</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:42px;" onclick="downloadGroupIndividualZip(this)">${gPdfSvg}<span>${batPartnerCode ? `Descargar PDFs de ambos tests (.zip · ${k.total_n})` : `1 PDF por persona en 1 clic (${k.total_n} · .zip)`}</span></button>
              </div>`
           : `<div style="margin-top:0.65rem;width:100%;">
                <button id="grpZipBtn" type="button" class="btn-pro-zip" onclick="openStudyPaywall('study_zip')">
-                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>1 PDF por persona en 1 clic (${k.total_n} archivos .zip)</span></span>
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${gLockSvg}<span>${batPartnerCode ? `PDFs unidos de ambos tests (${k.total_n} · .zip)` : `1 PDF por persona en 1 clic (${k.total_n} archivos .zip)`}</span></span>
                  <span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>
                </button>
                <div style="display:flex;justify-content:flex-end;margin-top:0.32rem;">
@@ -5080,7 +5099,98 @@ async function downloadGroupPDF(btn, mode) {
   }
 }
 
+async function attachPhqToIndividualBf(btn) {
+  if (!PANEL_CODE || !PANEL_KEY) return;
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Vinculando PHQ-9 / GAD-7..."; }
+  try {
+    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/attach-next`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${PANEL_KEY}` },
+      body: JSON.stringify({ next_instrument_id: "phq-gad-es-1.0" })
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.ok) throw new Error(d.error || "No se pudo agregar el segundo test.");
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+    const pid = (lastReportData?.label && lastReportData.label !== "Anónimo")
+      ? lastReportData.label
+      : PANEL_CODE.replace(/^IND-/i, "");
+    const stage1Done = Boolean(viewingFromPanel || (_panelLastData?.kpi?.total_n || 0) > 0);
+    const basePhq = `${location.origin}/test-phq-gad-es/`;
+    const part2Url = `${basePhq}?estudio=${encodeURIComponent(d.next_study_code)}&pid=${encodeURIComponent(pid)}&mode=combined`;
+    const direct2Url = `${part2Url}&applyHere=1`;
+    const wa2Url = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto la segunda parte de tu evaluación (Depresión y Ansiedad PHQ-9 / GAD-7, 2–3 min, confidencial): ${part2Url}`)}`;
+    await loadEvaluatorPanel({ silent: true });
+    if (window._bfesProtoBattery === null && viewingFromPanel) {
+      window._bfesProtoBattery = { role: "stage1", partner_code: d.next_study_code, partner_instrument_id: d.next_instrument_id, partner_protocol_id: null };
+    }
+    if (stage1Done) {
+      const body = document.getElementById("panelSettingsBody");
+      if (body) {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <strong style="font-size:1rem;color:var(--ink);">Depresión y Ansiedad agregado (Gratis)</strong>
+            <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closePanelSettings()">×</button>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;margin:0 0 0.9rem;">Como el Big Five ya está respondido, comparte o aplica este enlace directo de la <strong>Parte 2 (PHQ-9 / GAD-7)</strong>. Ambos informes quedarán unidos bajo el mismo código.</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <a class="btn" style="width:100%;min-height:44px;" href="${direct2Url}">Aplicar PHQ-9 / GAD-7 aquí ahora</a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <a class="btn btn-soft" style="min-height:42px;" href="${wa2Url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <button type="button" class="btn btn-ghost" style="min-height:42px;" onclick="copySafe('${esc(part2Url)}', this, 'Enlace copiado')">Copiar enlace</button>
+            </div>
+          </div>`;
+        document.getElementById("panelSettingsModal")?.classList.add("open");
+      }
+      if (viewingFromPanel && currentProtoId) openParticipantReport(currentProtoId);
+    } else {
+      showToast("¡Listo! Tu enlace original ya incluye Big Five + PHQ-9 / GAD-7 seguidos");
+    }
+  } catch (e) {
+    showToast(e.message || "No se pudo agregar el segundo test.", true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+
+async function downloadCombinedSinglePdfBf(btn) {
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Uniendo PDF..."; }
+  try {
+    await ensureBatteryZipLib();
+    await window.BivecBatteryZip.downloadSingleCombinedPdf({
+      apiBase: API_BASE,
+      studyCode: PANEL_CODE,
+      authToken: PANEL_KEY,
+      participantCode: lastReportData?.label || "",
+      onToast: (m, isErr) => showToast(m, isErr)
+    });
+  } catch (e) {
+    showToast(e.message || "No se pudo generar el PDF unido.", true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+  }
+}
+
 async function downloadGroupIndividualZip(btn) {
+  const batPartner = _panelLastData?.battery?.partner_code || _panelLastData?.battery?.partner_study_code || "";
+  if (batPartner) {
+    try {
+      await ensureBatteryZipLib();
+      window.BivecBatteryZip.openBatteryZipModal({
+        apiBase: API_BASE,
+        studyCode: PANEL_CODE,
+        authToken: PANEL_KEY,
+        isPro: isPanelPro(_panelLastData),
+        totalN: Number(_panelLastData?.kpi?.total_n || 0),
+        onUpgrade: () => openStudyPaywall("study_zip"),
+        onToast: (m, isErr) => showToast(m, isErr)
+      });
+    } catch (e) {
+      showToast(e.message || "No se pudo abrir el generador ZIP.", true);
+    }
+    return;
+  }
   const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Preparando ZIP..."; }
   const prevAnswers = answers;
@@ -5094,7 +5204,8 @@ async function downloadGroupIndividualZip(btn) {
     ]);
     if (!window.JSZip) throw new Error("No se pudo cargar el compresor ZIP.");
     const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
-      headers: { "Authorization": `Bearer ${PANEL_KEY}` }
+      headers: { "Authorization": `Bearer ${PANEL_KEY}` },
+      cache: "no-store"
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo cargar el estudio.");
@@ -5134,6 +5245,7 @@ async function downloadGroupIndividualZip(btn) {
       general: "Evaluación Psicológica", otro: "Evaluación Psicológica"
     };
     const usedNames = new Map();
+    const csvRows = [["Codigo_Participante","Fecha","Validez","T_Neuroticismo","T_Extraversion","T_Apertura","T_Amabilidad","T_Responsabilidad","Archivo_PDF"].join(",")];
 
     for (let idx = 0; idx < subset.length; idx++) {
       if (btn) btn.textContent = `PDF ${idx + 1}/${subset.length}...`;
@@ -5161,13 +5273,19 @@ async function downloadGroupIndividualZip(btn) {
         dur: scRes.effSec ? fmtDur(scRes.effSec) : "No registrada"
       };
       const out = await downloadPDF("arraybuffer");
+      let zipName = "";
       if (out && out.buffer) {
         const cnt = (usedNames.get(out.fileName) || 0) + 1;
         usedNames.set(out.fileName, cnt);
-        const zipName = cnt > 1 ? out.fileName.replace(/\.pdf$/i, `_${p.id}.pdf`) : out.fileName;
+        zipName = cnt > 1 ? out.fileName.replace(/\.pdf$/i, `_${p.id}.pdf`) : out.fileName;
         zip.file(zipName, out.buffer);
       }
+      const dMap = Object.fromEntries(scRes.domains.map(x => [x.code, Math.round(x.t)]));
+      const isoD = p.created_at ? new Date(p.created_at * 1000).toISOString().slice(0, 10) : "";
+      const cEsc = v => /[",\r\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+      csvRows.push([p.participant_code || `P-${p.id}`, isoD, scRes.valid ? "Conforme" : "Revisar", dMap.N, dMap.E, dMap.O, dMap.A, dMap.C, zipName].map(cEsc).join(","));
     }
+    zip.file("00_Resumen_Grupo.csv", "\uFEFF" + csvRows.join("\r\n"));
 
     if (!isPro && rows.length > 5) {
       const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes`;
