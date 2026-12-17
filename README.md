@@ -24,7 +24,7 @@ Incluye la armonización lingüística panhispánica (`items_v1.0`), baremos his
 
 El uso del manual, el cuadernillo, los baremos y las herramientas digitales es gratuito y legalmente autorizado para:
 
-* **Psicólogos clínicos, educativos y organizacionales** en consulta privada, orientación vocacional y evaluación dimensional no pericial.
+* **Psicólogos clínicos, educativos y organizacionales** en consulta privada (formulación de caso), orientación vocacional, selección y desarrollo de talento (integrados con entrevista estructurada y juicio profesional).
 * **Estudiantes y tesistas de grado y posgrado**, con autorización expresa para anexar el cuadernillo y tablas en repositorios universitarios (DSpace).
 * **Investigadores y equipos académicos** en artículos científicos indexados, congresos y protocolos sometidos a comités de ética (CEISH / IRB).
 * **Docentes y facultades de psicología** para enseñanza de psicometría, evaluación psicológica y prácticas supervisadas.

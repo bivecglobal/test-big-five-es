@@ -100,10 +100,10 @@
           },
           {
             "@type": "Question",
-            "name": "¿Este test entrega un diagnóstico psicológico o clínico?",
+            "name": "¿Pueden psicólogos clínicos, equipos de RR. HH. y colegios usar el BF-ES profesionalmente?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Describe rasgos dimensionales de personalidad mediante autoinforme estandarizado y no sustituye la evaluación clínica, psiquiátrica ni pericial realizada por un profesional habilitado."
+              "text": "Sí. El BF-ES (IPIP-NEO-120) es una herramienta psicométrica de apoyo profesional para formulación clínica, selección y desarrollo laboral, orientación vocacional e investigación académica. Como todo inventario Big Five (abierto o comercial), describe rasgos normales de personalidad —no diagnósticos psiquiátricos— y debe interpretarse junto con entrevista y criterio profesional."
             }
           }
         ]
@@ -448,6 +448,8 @@
     .panel-actions .btn-primary-act { min-height: 44px; padding: 0 1.05rem; font-size: 0.86rem; }
     .panel-actions .btn-sec-act { min-height: 44px; padding: 0 0.95rem; font-size: 0.84rem; }
     .panel-actions .btn-icon { width: 44px; height: 44px; min-height: 44px; padding: 0; flex-shrink: 0; }
+    .panel-actions.grp-bar { display: flex; flex-wrap: nowrap; gap: 0.5rem; align-items: center; }
+    .panel-actions.grp-bar .btn-primary-act, .panel-actions.grp-bar .btn-sec-act { flex: 1 1 0; min-width: 0; }
     .locked-acts-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     .btn-locked { height: 40px; min-height: 40px; padding: 0 0.85rem; font-size: 0.81rem; opacity: 0.56; background: var(--subtle) !important; border: 1px dashed #cbd5e1 !important; color: var(--muted) !important; cursor: not-allowed !important; }
     .locked-hint { width: 100%; font-size: 0.76rem; color: var(--muted); margin: 0.15rem 0 0; }
@@ -464,18 +466,24 @@
       #headerManualLink { display: none; }
       main { padding: 1.25rem 0.9rem 3.5rem; }
       .rep-card { padding: 1rem; border-radius: 11px; }
+      body.panel-mode .rep-banner { padding: 1rem; }
       .panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .panel-actions .btn-primary-act { grid-column: 1 / -1; min-height: 46px; width: 100%; }
       .panel-actions.pair-equal .btn-primary-act,
       .panel-actions.pair-equal .btn-sec-act { grid-column: auto; min-height: 44px; width: 100%; padding: 0 0.65rem; font-size: 0.82rem; }
       .panel-actions .btn-sec-act { width: 100%; min-height: 44px; }
-      .panel-actions .locked-acts-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
-      .panel-actions .locked-acts-row .btn-locked { width: 100%; padding: 0 0.55rem; font-size: 0.79rem; }
+      .panel-actions .locked-acts-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
+      .panel-actions .locked-acts-row .btn-locked { width: 100%; height: auto; min-height: 40px; padding: 0.42rem 0.55rem; font-size: 0.77rem; white-space: normal; line-height: 1.2; text-align: center; }
       .panel-actions .locked-hint { grid-column: 1 / -1; }
       .panel-actions .more-drop { grid-column: 1 / -1; }
       .panel-actions .more-drop summary { width: 100%; justify-content: center; min-height: 44px; }
-      .panel-actions.rep-bar { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 0.45rem; }
-      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-height: 44px; width: 100%; padding: 0 0.5rem; }
+      .panel-actions.grp-bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0.5rem; }
+      .panel-actions.grp-bar .btn-primary-act { grid-column: 1 / -1; width: 100%; min-height: 46px; }
+      .panel-actions.grp-bar .btn-sec-act { grid-column: 1; width: 100%; min-width: 0; min-height: 44px; padding: 0 0.75rem; }
+      .panel-actions.grp-bar .btn-icon { grid-column: 2; width: 44px; height: 44px; min-height: 44px; padding: 0; }
+      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 0.45rem; }
+      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-width: 0; min-height: 44px; width: 100%; padding: 0 0.5rem; font-size: 0.81rem; }
+      .panel-actions.rep-bar .btn-card-share { grid-column: 1 / -1; order: 4; }
       .panel-actions.rep-bar .btn-icon { width: 44px; min-height: 44px; padding: 0; }
       .more-drop-menu { left: 0; right: 0; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
@@ -952,8 +960,8 @@
           <div class="faq-a">Las puntuaciones T tienen media 50 y desviación estándar 10 respecto al baremo hispanohablante (N = 2.518). Entre 45 y 55 indica rango promedio; por debajo de 45 tendencia baja y por encima de 55 tendencia alta.</div>
         </details>
         <details>
-          <summary>¿Este test entrega un diagnóstico psicológico o clínico?</summary>
-          <div class="faq-a">No. Describe rasgos dimensionales de personalidad mediante autoinforme estandarizado y no sustituye la evaluación clínica, psiquiátrica ni pericial realizada por un profesional habilitado.</div>
+          <summary>¿Sirve el BF-ES para consulta clínica, RR. HH. y orientación profesional?</summary>
+          <div class="faq-a">Sí. Es un instrumento profesional de apoyo para formulación clínica, selección y desarrollo de talento, orientación educativa e investigación. Como todo inventario Big Five (abierto o comercial), evalúa rasgos normales de personalidad —no diagnósticos psiquiátricos DSM-5/CIE-11— y debe integrarse con entrevista y criterio del profesional responsable.</div>
         </details>
         <details>
           <summary>Ver ficha técnica, fiabilidad (α/ω), DOI y respaldo científico</summary>
@@ -2540,7 +2548,7 @@ function renderReport(useStd, opts = {}) {
       <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
         <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(true)">${_pdfSvg}<span>PDF (3 págs.)</span></button>
         <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
-        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
+        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
       </div>
     </div>
@@ -3185,6 +3193,20 @@ function isPanelPro(data) {
   return Boolean(ent.custom_logo || ent.zip_bulk || tier === "pro" || tier === "study_pass" || ws.plan === "pro" || (!STUDY_CODE && !PANEL_CODE && loc.plan === "pro"));
 }
 
+function drawPdfHeaderLogo(doc, dataUrl) {
+  try {
+    const fmt = _pdfImgFmt(dataUrl);
+    const props = doc.getImageProperties(dataUrl);
+    const ratio = (props && props.width && props.height) ? (props.width / props.height) : 2.5;
+    const maxW = 24, maxH = 6.5;
+    let w = maxH * ratio, h = maxH;
+    if (w > maxW) { w = maxW; h = maxW / ratio; }
+    const yTop = 4.2 + (maxH - h) / 2;
+    doc.addImage(dataUrl, fmt, 14, yTop, w, h, undefined, "FAST");
+    return 14 + w + 3;
+  } catch(e) { return 14; }
+}
+
 function openStudyPaywall(trigger) {
   if (!window.BivecPaywall || typeof window.BivecPaywall.open !== "function") {
     showToast("Cargando opciones de ampliación...", true);
@@ -3193,11 +3215,24 @@ function openStudyPaywall(trigger) {
   const d = _panelLastData || {};
   const st = d.study || {};
   const k = d.kpi || {};
+  const ws = d.workspace_defaults || window._bfesPanelWsDefaults || {};
+  const bc = d.billing_context || {};
+  let tok = PANEL_CODE ? PANEL_KEY : "";
+  if (!tok) { try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {} }
   window.BivecPaywall.open({
     trigger: trigger || "study_zip",
     studyCode: PANEL_CODE || st.code || "",
     studyTitle: st.title || "",
-    responseCount: Number(k.total_n || 0),
+    totalN: Number(k.total_n || 0),
+    maxRows: Number(st.max_export_rows || 200),
+    workspaceId: bc.workspace_id || st.workspace_id || "",
+    workspaceName: bc.workspace_name || ws.clinic || "Mi espacio",
+    workspacePlan: ws.plan || (isPanelPro(d) ? "pro" : "free"),
+    userEmail: bc.user_email || "",
+    authToken: tok,
+    onSampleZip: (trigger === "study_zip" && Number(k.total_n || 0) > 5)
+      ? () => downloadGroupIndividualZip(document.getElementById("grpZipBtn"))
+      : null,
     onUnlocked: () => {
       try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
       if (PANEL_CODE) loadEvaluatorPanel({ userTriggered: true });
@@ -3242,31 +3277,43 @@ function buildInlineLogoRowHtml(triggerKey) {
 async function handleInlineLogoPick(inp) {
   const file = inp?.files?.[0];
   if (!file) return;
-  if (file.size > 400 * 1024) { showToast("El logo debe pesar menos de 400 KB.", true); inp.value = ""; return; }
   const sessTok = (() => { try { return localStorage.getItem("bivec:session") || ""; } catch(e) { return ""; } })();
   if (!sessTok) { showToast("Inicia sesión en Mi cuenta para guardar tu logo.", true); return; }
   const reader = new FileReader();
-  reader.onload = async () => {
-    const dataUrl = String(reader.result || "");
-    try {
-      const res = await fetch(`${API_BASE}/api/account/report-defaults`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${sessTok}` },
-        body: JSON.stringify({ logo: dataUrl })
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || "No se pudo guardar el logo.");
-      const cur = getReportDefaultsLocal();
-      cur.logo = dataUrl;
-      try { localStorage.setItem("bivec:report_defaults", JSON.stringify(cur)); sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
-      if (window._bfesPanelWsDefaults) window._bfesPanelWsDefaults.logo = dataUrl;
-      if (_panelLastData?.workspace_defaults) _panelLastData.workspace_defaults.logo = dataUrl;
-      showToast("Logo actualizado para tus PDFs");
-      if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
-      if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
-    } catch (e) {
-      showToast(e.message || "Error al subir el logo.", true);
-    }
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      try {
+        const maxH = 64, maxW = 220;
+        const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+        const cw = Math.max(1, Math.round(img.width * scale));
+        const ch = Math.max(1, Math.round(img.height * scale));
+        const cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        cv.getContext("2d").drawImage(img, 0, 0, cw, ch);
+        const dataUrl = cv.toDataURL("image/png");
+        if (dataUrl.length > 32000) throw new Error("El logo es muy complejo; usa una imagen más sencilla.");
+        const res = await fetch(`${API_BASE}/api/account/report-defaults`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${sessTok}` },
+          body: JSON.stringify({ report_logo: dataUrl })
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || "No se pudo guardar el logo.");
+        const cur = getReportDefaultsLocal();
+        cur.logo = dataUrl;
+        try { localStorage.setItem("bivec:report_defaults", JSON.stringify(cur)); sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+        if (window._bfesPanelWsDefaults) window._bfesPanelWsDefaults.logo = dataUrl;
+        if (_panelLastData?.workspace_defaults) _panelLastData.workspace_defaults.logo = dataUrl;
+        showToast("Logo actualizado para tus PDFs");
+        if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
+        if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
+      } catch (e) {
+        showToast(e.message || "Error al subir el logo.", true);
+      }
+    };
+    img.onerror = () => showToast("Imagen no válida.", true);
+    img.src = String(reader.result || "");
   };
   reader.readAsDataURL(file);
 }
@@ -3476,17 +3523,17 @@ async function downloadPDF(previewOnly) {
   function drawHeaderFooter(pageNum, totalPages) {
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
     if (_proLogoUrl) {
-      try { doc.addImage(_proLogoUrl, _pdfImgFmt(_proLogoUrl), 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
-      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)", 39, 9.5);
+      const tx = drawPdfHeaderLogo(doc, _proLogoUrl);
+      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)", tx, 9.5);
     } else {
-      doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · TEST BIG FIVE (BF-ES · IPIP-NEO-120 · v1.3.0)", 14, 10);
+      doc.text(clinic ? clinic.toUpperCase() : (_isProPdf ? "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)" : "PROTOCOLO ESTANDARIZADO · TEST BIG FIVE (BF-ES · IPIP-NEO-120 · v1.3.0)"), 14, 10);
     }
     doc.text(`Página ${pageNum} de ${totalPages}`, 196, 10, { align: "right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
 
     doc.line(14, 283, 196, 283);
     doc.setFontSize(7.2); doc.setTextColor(...MUTED);
-    doc.text(_isProPdf ? (clinic || "Informe psicométrico Big Five (BF-ES) · Uso profesional") : "Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
+    doc.text(_isProPdf ? (clinic || "Informe psicométrico Big Five (BF-ES) · Uso profesional") : "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI: 10.5281/zenodo.25072172", 14, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align: "right" });
   }
 
@@ -4336,7 +4383,7 @@ async function loadEvaluatorPanel(opts) {
             ${k.flagged_n > 0 ? `<button type="button" class="hero-flag-chip" onclick="setPanelMainTab('responses','flagged')">${k.flagged_n} por revisar ›</button>` : ""}
           </div>
         </div>
-        <div class="panel-actions ${k.total_n > 0 ? "rep-bar" : "pair-equal"}">
+        <div class="panel-actions ${k.total_n > 0 ? "grp-bar" : "pair-equal"}">
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${gPdfSvg}<span>Resumen del grupo (PDF)</span></button>
                <button id="grpXlsBtn" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${gXlsSvg}<span>Excel del grupo</span></button>
@@ -4862,7 +4909,8 @@ async function downloadGroupPDF(btn, mode) {
     let hashAcc = 2166136261;
     const hashSeed = `${data.study.code}|${rows.length}|${tsList[tsList.length - 1] || 0}`;
     for (let i = 0; i < hashSeed.length; i++) { hashAcc ^= hashSeed.charCodeAt(i); hashAcc = Math.imul(hashAcc, 16777619); }
-    const verifyCode = `BIVEC-${(hashAcc >>> 0).toString(16).toUpperCase().padStart(8, "0")}`;
+    const isProGrp = isPanelPro(data);
+    const verifyCode = `${isProGrp ? "CERT" : "BIVEC"}-${(hashAcc >>> 0).toString(16).toUpperCase().padStart(8, "0")}`;
 
     const certH = 34;
     doc.setFillColor(255, 255, 255); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
@@ -4905,14 +4953,13 @@ async function downloadGroupPDF(btn, mode) {
     doc.text(disc, 18, y + 9.8);
 
     const totalPages = doc.internal.getNumberOfPages();
-    const isProGrp = isPanelPro(data);
     const _grpLogoUrl = isProGrp ? ((wsDef && wsDef.logo) || getReportDefaultsLocal().logo || "") : "";
     for (let p = 1; p <= totalPages; p++) {
       doc.setPage(p);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(...MUTED);
       if (_grpLogoUrl) {
-        try { doc.addImage(_grpLogoUrl, _pdfImgFmt(_grpLogoUrl), 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
-        doc.text(kickerTxt, 39, 9.5);
+        const tx = drawPdfHeaderLogo(doc, _grpLogoUrl);
+        doc.text(kickerTxt, tx, 9.5);
       } else {
         doc.text(kickerTxt, 14, 10);
       }
@@ -4920,7 +4967,7 @@ async function downloadGroupPDF(btn, mode) {
       doc.setDrawColor(...LINE); doc.line(14, 12, 196, 12);
       doc.line(14, 283, 196, 283);
       doc.setFontSize(7.2);
-      doc.text(isProGrp ? (headerOrg || "Resumen grupal Big Five (BF-ES) · Uso profesional") : "Instrumento: BF-ES v1.3.0 (IPIP-NEO-120) · BIVEC Open Lab · DOI: 10.5281/zenodo.25072172", 14, 287.5);
+      doc.text(isProGrp ? (headerOrg || "Resumen grupal Big Five (BF-ES) · Uso profesional") : "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI: 10.5281/zenodo.25072172", 14, 287.5);
       doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align: "right" });
     }
     const gFname = `BF-ES_Resumen_Grupal_${data.study.code}.pdf`;
