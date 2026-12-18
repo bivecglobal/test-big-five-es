@@ -1,0 +1,16 @@
+stratum,domain_code,domain_name,total_sample_n,mean,sd,cronbach_alpha,mcdonald_omega,sem,sample_provenance
+general,N,Neuroticismo,2518,64.27,14.42,0.879,0.881,5.02,convenience_hispanic_15_countries_Johnson2014
+general,E,Extraversion,2518,83.42,13.09,0.868,0.875,4.76,convenience_hispanic_15_countries_Johnson2014
+general,O,Apertura,2518,86.62,11.17,0.783,0.788,5.2,convenience_hispanic_15_countries_Johnson2014
+general,A,Amabilidad,2518,87.25,11.65,0.835,0.842,4.74,convenience_hispanic_15_countries_Johnson2014
+general,C,Responsabilidad,2518,88.23,13.73,0.888,0.893,4.59,convenience_hispanic_15_countries_Johnson2014
+varones,N,Neuroticismo,2518,61.91,13.79,,,,convenience_hispanic_15_countries_Johnson2014
+varones,E,Extraversion,2518,83.07,13.08,,,,convenience_hispanic_15_countries_Johnson2014
+varones,O,Apertura,2518,85.55,11.24,,,,convenience_hispanic_15_countries_Johnson2014
+varones,A,Amabilidad,2518,85.37,11.57,,,,convenience_hispanic_15_countries_Johnson2014
+varones,C,Responsabilidad,2518,87.77,13.84,,,,convenience_hispanic_15_countries_Johnson2014
+mujeres,N,Neuroticismo,2518,67.03,14.67,,,,convenience_hispanic_15_countries_Johnson2014
+mujeres,E,Extraversion,2518,83.82,13.1,,,,convenience_hispanic_15_countries_Johnson2014
+mujeres,O,Apertura,2518,87.87,10.96,,,,convenience_hispanic_15_countries_Johnson2014
+mujeres,A,Amabilidad,2518,89.44,11.35,,,,convenience_hispanic_15_countries_Johnson2014
+mujeres,C,Responsabilidad,2518,88.77,13.58,,,,convenience_hispanic_15_countries_Johnson2014
