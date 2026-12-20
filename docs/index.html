@@ -956,7 +956,8 @@
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p3" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261217p3" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261220v2" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261217p3" defer></script>
 </head>
 <body>
@@ -4900,7 +4901,8 @@ async function loadEvaluatorPanel(opts) {
         ${k.total_n > 0 ? `<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>${k.total_n}</strong> completaron</span><span>·</span><span><strong>${k.valid_n}</strong> válidas (${validPct} %)</span></div>` : ""}
         ${snapHtml}
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
-          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PNG / PDF)</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo 1 · Consentimiento Informado</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelVerificationAnexo()">Anexo 2 · Constancia de Aplicación</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
           ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
         </div>
@@ -5920,9 +5922,28 @@ function openPanelConsentAnexo() {
     window.BivecConsent.openAnexoModal({
       study: st,
       consentAudit: d.consent_audit || {},
+      kpi: d.kpi || {},
       clinic: st.institution || wsDef.clinic || "",
       evaluator: st.report_evaluator || wsDef.evaluator || "",
       totalN: Number(d.kpi?.total_n || 0)
+    });
+  });
+}
+
+function openPanelVerificationAnexo() {
+  if (!window.BivecConsent || !window.BivecConsent.openVerificationAnnexModal) { showToast("Cargando módulo de verificación...", true); return; }
+  const d = _panelLastData || {};
+  const st = d.study || {};
+  const wsDef = d.workspace_defaults || {};
+  ensurePdfLibs().catch(() => {}).finally(() => {
+    window.BivecConsent.openVerificationAnnexModal({
+      study: st,
+      consentAudit: d.consent_audit || {},
+      kpi: d.kpi || {},
+      clinic: st.institution || wsDef.clinic || "",
+      evaluator: st.report_evaluator || wsDef.evaluator || "",
+      totalN: Number(d.kpi?.total_n || 0),
+      validN: Number(d.kpi?.valid_n || 0)
     });
   });
 }
