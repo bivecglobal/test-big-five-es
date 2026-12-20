@@ -956,9 +956,9 @@
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p3" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261220v3" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261220v4"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261217p3" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -1785,6 +1785,19 @@ if (STUDY_CODE) {
             institution: meta.institution || ""
           });
         }
+        try {
+          const rawC = sessionStorage.getItem("bivec:bat_cons_" + STUDY_CODE);
+          if (rawC) {
+            const pc = JSON.parse(rawC);
+            if (pc && pc.ts && (Date.now() - Number(pc.at || 0)) < 3600000) {
+              const chk = document.getElementById("chkConsent");
+              if (chk) chk.checked = true;
+              consentVer = pc.ver || (window.BivecConsent ? window.BivecConsent.getConsentVersion(meta.jurisdiction || "INT") : "2.0-INT");
+              consentTs = pc.ts;
+              if (clt) clt.textContent = "Consentimiento ya aceptado en la Parte 1 de esta evaluación (se mantiene vigente en esta sesión).";
+            }
+          }
+        } catch (e) {}
         if (!meta.is_open && !SAVED_DONE) {
           const box = document.getElementById("studyMetaBanner");
           box.style.display = "block";
@@ -1828,9 +1841,10 @@ function openStudyConsentSheet() {
       purpose: st.purpose || "investigacion",
       jurisdiction: st.jurisdiction || "INT",
       instrument_id: "bf-es-1.3",
+      partner_instrument_id: st.next_instrument_id || "",
       ceish_ref: st.ceish_ref || "",
       ethics_contact: st.ethics_contact || "",
-      is_clinical: false
+      is_clinical: /phq|gad/i.test(String(st.next_instrument_id || ""))
     });
     return;
   }
@@ -2199,7 +2213,7 @@ async function createQuickSingle() {
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ code: codeSeed, title: `Evaluación ${alias}`, institution: clinic, purpose: "clinica", show_results: false, website_url: hp })
+      body: JSON.stringify({ code: codeSeed, title: `Evaluación ${alias}`, institution: clinic, purpose: "clinica", show_results: false, jurisdiction: window.BivecConsent ? window.BivecConsent.resolveDefaultJurisdiction() : "INT", website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar el enlace.");
@@ -2232,7 +2246,7 @@ async function createRealStudy() {
   const errEl = document.getElementById("groupErr");
   const btn = document.getElementById("btnCreateStudy");
   errEl.textContent = "";
-  if (raw.length < 3) { errEl.textContent = "Escribe un nombre o código de al menos 3 caracteres (ej. Tesis-UCE-2026)."; return; }
+  if (raw.length < 3) { errEl.textContent = "Escribe un nombre o código de al menos 3 caracteres (ej. Tesis-2026-01)."; return; }
 
   isCreatingStudy = true;
   btn.disabled = true; btn.textContent = "Creando estudio...";
@@ -2243,7 +2257,7 @@ async function createRealStudy() {
     const res = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose, show_results, website_url: hp })
+      body: JSON.stringify({ code: raw, title: raw, institution: inst, purpose, show_results, jurisdiction: window.BivecConsent ? window.BivecConsent.resolveDefaultJurisdiction() : "INT", website_url: hp })
     });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo crear el estudio.");
@@ -2865,8 +2879,9 @@ function renderReport(useStd, opts = {}) {
       return `
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
-        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. Depresión / Ansiedad</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : "Abrir grupo ›"}</span>`}</a>
+        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. Depresión / Ansiedad</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
         ${bat.partner_protocol_id ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
+        ${/^IND-/i.test(PANEL_CODE || "") ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : ""}
       </div>`;
     })() : ""}
     ${(STUDY_CODE && !viewingFromPanel && buildBatteryNextUrl(label)) ? `
@@ -2906,7 +2921,10 @@ function renderReport(useStd, opts = {}) {
       ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
       <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
         <span style="font-size:0.78rem;color:var(--muted);">¿Quieres evaluar también <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong> en esta persona?</span>
-        <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar PHQ-9 / GAD-7 (Gratis)</button>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar PHQ-9 / GAD-7 (Gratis)</button>
+        </div>
       </div>` : ""}
     </div>
 
@@ -3321,7 +3339,17 @@ function renderThanksReceipt(done) {
   const _hasSuiteNow = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
   const _guestMatch = getGuestStudies().find(x => x.code === STUDY_CODE);
   const _guestKey = _guestMatch?.adminKey || (() => { try { return sessionStorage.getItem(`bfes_key_${STUDY_CODE}`) || ""; } catch(e) { return ""; } })();
-  const _canOpenDirect = DIRECT_MODE && (_hasSuiteNow || Boolean(_guestKey));
+  const _batNextUrl = buildBatteryNextUrl(labelTxt);
+  if (_batNextUrl && STUDY_META && STUDY_META.next_study_code) {
+    try {
+      sessionStorage.setItem("bivec:bat_cons_" + STUDY_META.next_study_code, JSON.stringify({
+        ver: consentVer || (window.BivecConsent ? window.BivecConsent.getConsentVersion(STUDY_META.jurisdiction || "INT") : "2.0-INT"),
+        ts: consentTs || Math.floor(Date.now() / 1000),
+        at: Date.now()
+      }));
+    } catch (e) {}
+  }
+  const _canOpenDirect = DIRECT_MODE && !_batNextUrl && (_hasSuiteNow || Boolean(_guestKey));
   const _directPanelUrl = _hasSuiteNow
     ? `${window.location.pathname}?panel=${encodeURIComponent(STUDY_CODE)}`
     : `${window.location.pathname}?panel=${encodeURIComponent(STUDY_CODE)}#key=${encodeURIComponent(_guestKey)}`;
@@ -4481,6 +4509,15 @@ function openPanelSettings() {
       </label>
       <button type="button" class="btn btn-sm" style="width:100%;min-height:40px;" onclick="saveGroupReportProfile()">Guardar encabezado y firma</button>
     </div>` : buildInlineLogoRowHtml("report_logo")}
+    <div style="margin-bottom:0.9rem;padding:0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;">
+      <div style="font-weight:600;font-size:0.82rem;color:var(--accent);margin-bottom:0.45rem;">País y marco legal del consentimiento</div>
+      <select id="editStudyJur" style="width:100%;height:38px;padding:0 0.6rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit;font-size:0.82rem;margin-bottom:0.45rem;"></select>
+      <div class="qe-grid" style="margin-top:0;margin-bottom:0.55rem;">
+        <div><label>Código comité de ética (opcional)</label><input id="editStudyCeish" value="${esc(st.ceish_ref || "")}" placeholder="Ej. CEI-2026-014"></div>
+        <div><label>Correo / contacto ético (opcional)</label><input id="editStudyContact" value="${esc(st.ethics_contact || "")}" placeholder="contacto@institucion.edu"></div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:36px;" onclick="saveStudyLegalProfile()">Guardar país y marco legal</button>
+    </div>
     <div style="margin-bottom:0.9rem;padding:0.8rem 0.9rem;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
       <div>
         <div style="font-size:0.84rem;font-weight:600;color:var(--ink);">¿Ven sus resultados al terminar?</div>
@@ -4498,7 +4535,16 @@ function openPanelSettings() {
       <button type="button" class="btn btn-ghost btn-sm" style="color:#991b1b;border-color:#fecaca;min-height:38px;" onclick="closePanelSettings();deleteStudy();">Eliminar evaluación</button>
     </div>
   `;
+  const jSel = document.getElementById("editStudyJur");
+  if (jSel && window.BivecConsent) window.BivecConsent.populateJurisdictionSelect(jSel, st.jurisdiction || "INT", { includeLaw: true });
   document.getElementById("panelSettingsModal").classList.add("open");
+}
+async function saveStudyLegalProfile() {
+  const jurisdiction = document.getElementById("editStudyJur")?.value || "INT";
+  const ceish_ref = (document.getElementById("editStudyCeish")?.value || "").trim();
+  const ethics_contact = (document.getElementById("editStudyContact")?.value || "").trim();
+  const ok = await updateStudyField({ jurisdiction, ceish_ref, ethics_contact }, "País y marco legal actualizados");
+  if (ok) closePanelSettings();
 }
 
 async function toggleStudyOpenPill(btn) {
@@ -4620,9 +4666,12 @@ async function loadEvaluatorPanel(opts) {
     const isIndividual = /^IND-/i.test(st.code);
     const indPid = isIndividual ? st.code.replace(/^IND-/i, "") : "";
     const baseClean = cleanBasePath();
+    const _batShare = data.battery || null;
+    const _shareCode = (_batShare && _batShare.role === "stage2" && (_batShare.partner_code || _batShare.partner_study_code)) ? (_batShare.partner_code || _batShare.partner_study_code) : st.code;
+    const _shareBase = (_batShare && _batShare.role === "stage2" && /phq|gad/i.test(String(_batShare.partner_instrument_id || ""))) ? `${location.origin}/test-phq-gad-es/` : baseClean;
     const partUrl = isIndividual
-      ? `${baseClean}?estudio=${encodeURIComponent(st.code)}&pid=${encodeURIComponent(indPid)}`
-      : `${baseClean}?estudio=${encodeURIComponent(st.code)}`;
+      ? `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}&pid=${encodeURIComponent(indPid)}`
+      : `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}`;
     const hasSuite = Boolean((() => { try { return localStorage.getItem("bivec:session"); } catch(e) { return ""; } })());
     const hBrand = document.getElementById("headerBrandLink");
     if (hBrand) {
@@ -4687,7 +4736,7 @@ async function loadEvaluatorPanel(opts) {
       const iDocSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
       el.innerHTML = `
         ${topBarHtml}
-        ${indPartnerCode ? `<div class="bat-stage-bar"><span class="bat-stage-btn active"><span>1. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span><a class="bat-stage-btn" href="../test-phq-gad-es/?panel=${encodeURIComponent(indPartnerCode)}"><span>2. Depresión / Ansiedad</span><span class="bat-stage-tag">${Number(indBat.partner_total_n || 0)}</span></a></div>` : ""}
+        ${indPartnerCode ? `<div class="bat-stage-bar"><span class="bat-stage-btn active"><span>${indBat.role === "stage2" ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span><a class="bat-stage-btn" href="../test-phq-gad-es/?panel=${encodeURIComponent(indPartnerCode)}"><span>${indBat.role === "stage2" ? "1" : "2"}. Depresión / Ansiedad</span><span class="bat-stage-tag">${Number(indBat.partner_total_n || 0)}</span></a></div>` : ""}
         <div class="rep-banner">
           <div style="width:100%;">
             <h2 class="rep-h1">${esc(st.title)}</h2>
@@ -4797,9 +4846,11 @@ async function loadEvaluatorPanel(opts) {
       const snapNote = validPool.length && k.flagged_n > 0
         ? `Promedio de ${validPool.length} respuestas consistentes`
         : (!validPool.length ? `Vista preliminar (${snapPool.length})` : `${validPool.length} respuestas`);
+      const srvMeans = (k && k.means_t && typeof k.means_t === "object") ? k.means_t : null;
       const snapRows = DOMAINS.map(d => {
         const key = `t_${d.code.toLowerCase()}`;
-        const meanT = snapPool.reduce((acc, r) => acc + ((r[key] || 500) / 10), 0) / snapPool.length;
+        const srvVal = srvMeans ? Number(srvMeans[d.code]) : NaN;
+        const meanT = (Number.isFinite(srvVal) && srvVal > 0) ? srvVal : (snapPool.reduce((acc, r) => acc + ((r[key] || 500) / 10), 0) / snapPool.length);
         const leftPct = Math.max(4, Math.min(96, ((meanT - 20) / 60) * 100));
         const lvl = meanT < 44.8 ? "Bajo" : (meanT > 55.2 ? "Alto" : "Promedio");
         return `
@@ -4901,13 +4952,13 @@ async function loadEvaluatorPanel(opts) {
         ${k.total_n > 0 ? `<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>${k.total_n}</strong> completaron</span><span>·</span><span><strong>${k.valid_n}</strong> válidas (${validPct} %)</span></div>` : ""}
         ${snapHtml}
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
-          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo 1 · Consentimiento Informado</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelVerificationAnexo()">Anexo 2 · Constancia de Aplicación</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
+          <button type="button" class="btn btn-soft btn-sm" ${k.total_n === 0 ? `disabled style="opacity:0.5;cursor:not-allowed;" title="Disponible al recibir la primera respuesta"` : `onclick="openPanelVerificationAnexo()"`}>Certificado de aplicación</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
           ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
         </div>
         <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
-          <summary>Resumen metodológico (CONSORT) y opciones avanzadas</summary>
+          <summary>Texto para tesis y descargas extra</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
@@ -5384,11 +5435,11 @@ async function downloadGroupPDF(btn, mode) {
     const tsList = rows.map(r => r.created_at || 0).filter(Boolean).sort((a, b) => a - b);
     const firstUtc = tsList.length ? new Date(tsList[0] * 1000).toISOString().slice(0, 10) : fecha;
     const lastUtc = tsList.length ? new Date(tsList[tsList.length - 1] * 1000).toISOString().slice(0, 10) : fecha;
-    let hashAcc = 2166136261;
-    const hashSeed = `${data.study.code}|${rows.length}|${tsList[tsList.length - 1] || 0}`;
-    for (let i = 0; i < hashSeed.length; i++) { hashAcc ^= hashSeed.charCodeAt(i); hashAcc = Math.imul(hashAcc, 16777619); }
     const isProGrp = isPanelPro(data);
-    const verifyCode = `${isProGrp ? "CERT" : "BIVEC"}-${(hashAcc >>> 0).toString(16).toUpperCase().padStart(8, "0")}`;
+    const caGrpPdf = data.consent_audit || _panelLastData?.consent_audit || {};
+    const verifyCode = caGrpPdf.verify_seal || "VERIFICACION-EN-LINEA";
+    const consPdfCount = Number(caGrpPdf.consented_n ?? rows.length);
+    const consPdfPct = rows.length ? Math.round((consPdfCount / rows.length) * 100) : 100;
 
     const certH = 34;
     doc.setFillColor(255, 255, 255); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.35);
@@ -5400,23 +5451,23 @@ async function downloadGroupPDF(btn, mode) {
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(...NAVY);
     doc.text("ANEXO DE TRAZABILIDAD ÉTICA · CONSENTIMIENTO INFORMADO DIGITAL", 19, y + 5.2);
     doc.setTextColor(22, 101, 52);
-    doc.text(`COBERTURA: 100 % (${rows.length}/${rows.length})`, 193, y + 5.2, { align: "right" });
+    doc.text(`COBERTURA: ${consPdfPct} % (${consPdfCount}/${rows.length})`, 193, y + 5.2, { align: "right" });
     doc.setDrawColor(...LINE); doc.line(16.2, y + 7.8, 196, y + 7.8);
     doc.line(114, y + 9.5, 114, y + certH - 2);
 
     doc.setFont("helvetica", "normal"); doc.setFontSize(7.3); doc.setTextColor(...INK);
-    const certLeft = doc.splitTextToSize("Protocolo: Aceptación activa indispensable previa al ítem 1.\nEstándar: Declaración de Helsinki (AMM), Pautas CIOMS / OMS y minimización de datos (cero nombres completos, documentos de identidad ni IP).\nFinalidad: Uso técnico para investigación, docencia, gestión o apoyo profesional bajo el estudio autorizado.", 92);
+    const certLeft = doc.splitTextToSize(`Protocolo: Aceptación obligatoria previa al ítem 1.\nMarco legal: ${caGrpPdf.legal_framework || "Declaración de Helsinki (AMM) y Pautas CIOMS / OMS"} (sin nombres completos ni documento de identidad en servidor).\nVerificación: somosbivec.com/v/?c=${data.study.code}`, 92);
     doc.text(certLeft, 19, y + 12.2);
 
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.3); doc.setTextColor(...MUTED);
     doc.text("ID de estudio:", 118, y + 12.2);
     doc.text("Ventana (UTC):", 118, y + 17);
     doc.text("Consentimientos:", 118, y + 21.8);
-    doc.text("Código verificador:", 118, y + 26.6);
+    doc.text("Sello oficial:", 118, y + 26.6);
     doc.setFont("helvetica", "normal"); doc.setTextColor(...INK);
     doc.text(String(data.study.code), 144, y + 12.2);
     doc.text(`${firstUtc} a ${lastUtc}`, 144, y + 17);
-    doc.text(`${rows.length} de ${rows.length} (100 %)`, 144, y + 21.8);
+    doc.text(`${consPdfCount} de ${rows.length} (${consPdfPct} %)`, 144, y + 21.8);
     doc.setFont("courier", "bold"); doc.setTextColor(...NAVY);
     doc.text(verifyCode, 144, y + 26.6);
     y += certH + 5;
@@ -5923,6 +5974,7 @@ function openPanelConsentAnexo() {
       study: st,
       consentAudit: d.consent_audit || {},
       kpi: d.kpi || {},
+      battery: d.battery || null,
       clinic: st.institution || wsDef.clinic || "",
       evaluator: st.report_evaluator || wsDef.evaluator || "",
       totalN: Number(d.kpi?.total_n || 0)
@@ -5940,6 +5992,7 @@ function openPanelVerificationAnexo() {
       study: st,
       consentAudit: d.consent_audit || {},
       kpi: d.kpi || {},
+      battery: d.battery || null,
       clinic: st.institution || wsDef.clinic || "",
       evaluator: st.report_evaluator || wsDef.evaluator || "",
       totalN: Number(d.kpi?.total_n || 0),
@@ -5949,7 +6002,7 @@ function openPanelVerificationAnexo() {
 }
 
 function openPanelLocalRoster() {
-  if (!window.BivecLocalRoster) { showToast("Cargando módulo de Nómina Local...", true); return; }
+  if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = _panelLastData?.study || {};
   const runModal = () => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
@@ -5959,7 +6012,7 @@ function openPanelLocalRoster() {
       baseUrl: `${location.origin}${location.pathname}`,
       modeParam: "",
       onLoaded: () => {
-        showToast(window.BivecLocalRoster.count() > 0 ? `Nómina local activa (${window.BivecLocalRoster.count()} nombres en RAM)` : "Nómina local limpiada");
+        showToast(window.BivecLocalRoster.count() > 0 ? `Lista activa (${window.BivecLocalRoster.count()} nombres en esta pestaña)` : "Lista de nombres quitada");
         loadEvaluatorPanel({ silent: true });
       }
     });
@@ -5977,14 +6030,15 @@ function openPanelApaDrawer() {
   const d = _panelLastData || {};
   const st = d.study || {};
   const k = d.kpi || {};
+  const ca = d.consent_audit || {};
   const rec = d.recent || [];
   const tsList = rec.map(x => Number(x.created_at || 0)).filter(Boolean);
   window.BivecApaCitation.openDrawer("bf-es", {
     totalN: Number(k.total_n || 0),
     flaggedK: Number(k.flagged_n || 0),
     validN: Number(k.valid_n !== undefined ? k.valid_n : Math.max(0, (k.total_n || 0) - (k.flagged_n || 0))),
-    startTs: tsList.length ? Math.min.apply(null, tsList) : (st.created_at || null),
-    endTs: tsList.length ? Math.max.apply(null, tsList) : null
+    startTs: ca.first_response_ts || (tsList.length ? Math.min.apply(null, tsList) : (st.created_at || null)),
+    endTs: ca.last_response_ts || (tsList.length ? Math.max.apply(null, tsList) : null)
   });
 }
 
@@ -5994,7 +6048,8 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
   try {
     await ensureExcelLib();
     if (typeof ExcelJS === "undefined") throw new Error("No se pudo cargar el módulo de Excel.");
-    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`, {
+    const hasBatExp = Boolean(_panelLastData?.battery?.partner_code || _panelLastData?.battery?.partner_study_code);
+    const res = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export${hasBatExp ? "?include_partner=1" : ""}`, {
       headers: { "Authorization": `Bearer ${PANEL_KEY}` }
     });
     const data = await res.json();
@@ -6079,6 +6134,40 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
         ...domVals, ...facVals, ...nums
       ]);
     });
+
+    // HOJA 2B (SI BATERÍA 2 TESTS): BASE COMBINADA EMPAREJADA PARA SPSS / JAMOVI / R
+    if (data.partner_export && Array.isArray(data.partner_export.rows) && data.partner_export.rows.length) {
+      const wsComb = wb.addWorksheet("Base_Combinada_SPSS");
+      const combHdr = [
+        "Codigo_Participante", ...(hasRosterX ? ["Nombre_Local"] : []),
+        "BF_T_N","BF_T_E","BF_T_O","BF_T_A","BF_T_C","Validez_BigFive",
+        "Emparejado_PHQ_GAD","PHQ_Total","GAD7_Total","PHQ_ADS","Alerta_Item9","Validez_PHQ_GAD"
+      ];
+      const hc = wsComb.addRow(combHdr);
+      hc.eachCell(c => { c.font = { name:"Calibri", size:9, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = navyFill; });
+      const pMap = new Map();
+      data.partner_export.rows.forEach(pr => {
+        const kp = String(pr.participant_code || "").trim().toLowerCase();
+        if (kp && !pMap.has(kp)) pMap.set(kp, pr);
+      });
+      exportRows.forEach(r => {
+        const pidX = r.participant_code || `P-${r.id}`;
+        const kp = String(r.participant_code || "").trim().toLowerCase();
+        const pr = kp ? pMap.get(kp) : null;
+        wsComb.addRow([
+          safeExcelCell(pidX),
+          ...(hasRosterX ? [safeExcelCell(window.BivecLocalRoster.getName(pidX) || "")] : []),
+          Number((r.t_n / 10).toFixed(1)), Number((r.t_e / 10).toFixed(1)), Number((r.t_o / 10).toFixed(1)), Number((r.t_a / 10).toFixed(1)), Number((r.t_c / 10).toFixed(1)),
+          r.normative_tier === "quarantine" ? "REVISAR" : "VALIDO",
+          pr ? "SI" : "PENDIENTE",
+          pr && pr.t_n >= 0 ? pr.t_n / 10 : "",
+          pr && pr.t_e >= 0 ? pr.t_e / 10 : "",
+          pr && pr.t_o >= 0 ? pr.t_o / 10 : "",
+          pr ? ((pr.validity_flags & 16) ? 1 : 0) : "",
+          pr ? (pr.normative_tier === "quarantine" ? "REVISAR" : "VALIDO") : ""
+        ]);
+      });
+    }
 
     // HOJA 3: ANEXO DE TRAZABILIDAD ÉTICA (CEISH / IRB / CONSORT)
     const ws3 = wb.addWorksheet("Anexo_Trazabilidad_Etica");
@@ -6199,17 +6288,38 @@ if (PANEL_CODE) {
     } catch (e) {}
     document.body.classList.remove("boot-hide");
     const bl = document.getElementById("bootLoader"); if (bl) bl.style.display = "none";
+    const st = STUDY_META || {};
+    if (st.is_open === false || st.is_open === 0) {
+      const b1 = document.getElementById("btnStart");
+      if (b1) { b1.disabled = true; b1.innerHTML = "<span>Enlace cerrado</span>"; }
+      showToast("Este enlace ya está cerrado y no recibe más respuestas.", true);
+      return;
+    }
+    try {
+      const rawC = sessionStorage.getItem("bivec:bat_cons_" + STUDY_CODE);
+      if (rawC) {
+        const pc = JSON.parse(rawC);
+        if (pc && pc.ts && (Date.now() - Number(pc.at || 0)) < 3600000) {
+          const chk = document.getElementById("chkConsent");
+          if (chk) chk.checked = true;
+          consentVer = pc.ver || (window.BivecConsent ? window.BivecConsent.getConsentVersion(st.jurisdiction || "INT") : "2.0-INT");
+          consentTs = pc.ts;
+          startQuiz();
+          return;
+        }
+      }
+    } catch (e) {}
     if (window.BivecConsent) {
-      const st = STUDY_META || {};
       const gate = await window.BivecConsent.requireConsentGate({
         title: st.title || "Test de Personalidad Big Five (BF-ES)",
         institution: st.institution || "",
         purpose: st.purpose || "investigacion",
         jurisdiction: st.jurisdiction || "INT",
         instrument_id: "bf-es-1.3",
+        partner_instrument_id: st.next_instrument_id || "",
         ceish_ref: st.ceish_ref || "",
         ethics_contact: st.ethics_contact || "",
-        is_clinical: false
+        is_clinical: /phq|gad/i.test(String(st.next_instrument_id || ""))
       });
       if (gate && gate.accepted) {
         const chk = document.getElementById("chkConsent");
