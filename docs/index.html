@@ -1646,7 +1646,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261221s0");
   }
 }
 async function ensureExcelLib() {
@@ -1692,8 +1692,18 @@ if (!STUDY_CODE) {
       fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${_st}` } })
         .then(r => r.ok ? r.json() : null)
         .then(me => {
-          if (me && me.ok && me.report_defaults) {
-            try { localStorage.setItem("bivec:report_defaults", JSON.stringify(me.report_defaults)); } catch(e) {}
+          const _aw = me && me.ok && (me.active_workspace || (me.workspaces && me.workspaces[0]));
+          if (_aw) {
+            const _rd = _aw.report_defaults || {};
+            try {
+              localStorage.setItem("bivec:report_defaults", JSON.stringify({
+                plan: _aw.plan || "free",
+                logo: _aw.report_logo || _rd.logo || "",
+                evaluator: _rd.evaluator || "",
+                clinic: _rd.clinic || "",
+                includeSig: Boolean(_rd.includeSig)
+              }));
+            } catch(e) {}
           }
         }).catch(() => {});
     }
@@ -1959,12 +1969,12 @@ function _bfHasNonPdfModal() {
     if (el) obs.observe(el, { attributes: true, attributeFilter: ["class"] });
   });
 })();
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", (ev) => {
   if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
     window.BivecPaywall.close(true);
     return;
   }
-  if (bfOverlayHistIgnore) { bfOverlayHistIgnore = false; return; }
+  if (bfOverlayHistIgnore) { bfOverlayHistIgnore = false; ev.stopImmediatePropagation(); return; }
   if (document.getElementById("pdfModal").classList.contains("open")) {
     if (history.state && history.state.pdfModal) return;
     closePdfPreview(true);
@@ -2389,6 +2399,7 @@ function clearQuizTimers() {
 }
 
 function pauseQuiz() {
+  quizHistoryPushed = false;
   clearQuizTimers();
   saveClock(); syncStartUI(); show("view-start");
 }
@@ -3660,14 +3671,15 @@ function openStudyPaywall(trigger) {
             const mr = await fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${sessTok}` }, cache: "no-store" });
             const md = await mr.json().catch(() => ({}));
             if (mr.ok && md.ok) {
-              const activeWs = (md.workspaces || []).find(w => w.id === md.active_workspace_id) || (md.workspaces || [])[0] || {};
+              const activeWs = md.active_workspace || (md.workspaces || [])[0] || {};
+              const wsRd = activeWs.report_defaults || {};
               const cur = getReportDefaultsLocal();
               const nextDef = {
                 ...cur,
                 plan: activeWs.plan || (md.user?.plan) || "pro",
-                logo: activeWs.report_logo ?? cur.logo ?? "",
-                evaluator: activeWs.report_evaluator ?? cur.evaluator ?? "",
-                clinic: activeWs.report_clinic ?? cur.clinic ?? ""
+                logo: activeWs.report_logo || wsRd.logo || cur.logo || "",
+                evaluator: wsRd.evaluator ?? cur.evaluator ?? "",
+                clinic: wsRd.clinic ?? cur.clinic ?? ""
               };
               localStorage.setItem("bivec:report_defaults", JSON.stringify(nextDef));
               if (nextDef.logo) localStorage.setItem("bivec:report_logo_dataurl", nextDef.logo);
@@ -3697,7 +3709,7 @@ function buildInlineLogoRowHtml(triggerKey) {
           <div style="font-size:0.81rem;font-weight:600;color:var(--ink);">Tu logo en cada PDF</div>
           <div style="font-size:0.74rem;color:var(--muted);">Reemplaza la marca BIVEC por el logo de tu centro.</div>
         </div>
-        <button type="button" class="btn btn-soft btn-sm" onclick="window._bfReopenAfterPaywall=document.getElementById('reportSettingsModal')?.classList.contains('open')?'report':(document.getElementById('panelSettingsModal')?.classList.contains('open')?'panel':'');closeReportSettings();closePanelSettings();openStudyPaywall('${triggerKey || "report_logo"}');">Activar con Pase o Pro ›</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="window._bfReopenAfterPaywall=document.getElementById('reportSettingsModal')?.classList.contains('open')?'report':(document.getElementById('panelSettingsModal')?.classList.contains('open')?'panel':'');bfOverlayHistActive=false;closeReportSettings();closePanelSettings();openStudyPaywall('${triggerKey || "report_logo"}');">Activar con Pase o Pro ›</button>
       </div>`;
   }
   return `
@@ -3836,7 +3848,7 @@ function openReportSettings() {
     <button type="button" class="btn" style="width:100%;min-height:44px;" onclick="saveQuickEdit()">Guardar ajustes</button>
     <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
       <button type="button" class="btn btn-ghost btn-sm" style="min-height:38px;" onclick="applyQuickEdit(false);closeReportSettings();downloadPDF(false);">Descargar PDF directo</button>
-      ${_isIndPanel ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:38px;" onclick="closeReportSettings();openPanelSettings();">Ajustes de la evaluación ›</button>` : ""}
+      ${_isIndPanel ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:38px;" onclick="bfOverlayHistActive=false;closeReportSettings();openPanelSettings();">Ajustes de la evaluación ›</button>` : ""}
     </div>
   `;
   document.getElementById("reportSettingsModal").classList.add("open");
@@ -3959,7 +3971,8 @@ function closePdfPreview(fromPopState) {
   document.getElementById("pdfCanvasWrap").innerHTML = "";
   if (!fromPopState && pdfModalHistoryPushed) {
     pdfModalHistoryPushed = false;
-    try { history.back(); } catch(e) {}
+    bfOverlayHistIgnore = true;
+    try { history.back(); } catch(e) { bfOverlayHistIgnore = false; }
   } else {
     pdfModalHistoryPushed = false;
   }
@@ -6250,21 +6263,6 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
   } finally {
     btn.disabled = false; btn.innerHTML = orig;
   }
-}
-
-if (!STUDY_CODE) {
-  try {
-    const _st = localStorage.getItem("bivec:session") || "";
-    if (_st) {
-      fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${_st}` } })
-        .then(r => r.ok ? r.json() : null)
-        .then(me => {
-          if (me && me.ok && me.report_defaults) {
-            try { localStorage.setItem("bivec:report_defaults", JSON.stringify(me.report_defaults)); } catch(e) {}
-          }
-        }).catch(() => {});
-    }
-  } catch(e) {}
 }
 
 if (PANEL_CODE) {
