@@ -47,7 +47,7 @@
         "priceCurrency": "USD"
       },
       "author": {
-        "@id": "https://alexandericastro.github.io/#person",
+        "@id": "https://somosbivec.com/nosotros/#person",
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
         "sameAs": "https://orcid.org/0009-0001-3526-946X",
@@ -149,11 +149,11 @@
       --accent-hover: #0D1E33;
       --accent-soft: #F1F5F9;
       --signal: #0F766E;
-      --signal-soft: #FDF3EC;
+      --signal-soft:#ECFDF5;
       --ok: #0F766E;
       --warn: #475569;
       --review: #475569;
-      --review-bg: #F3F1EC;
+      --review-bg:#F8FAFC;
     }
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent !important; }
     *:focus:not(:focus-visible) { outline: none !important; }
@@ -212,7 +212,7 @@
     body.invite-mode #bfSeoGuide, body.panel-mode #bfSeoGuide, body.report-mode #bfSeoGuide { display: none !important; }
     .bf-seo-guide { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
     .bf-seo-guide h2 { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0 0 0.5rem; letter-spacing: -0.018em; }
-    .bf-seo-guide h3 { font-size: 0.92rem; font-weight: 650; color: var(--accent); margin: 1.15rem 0 0.35rem; }
+    .bf-seo-guide h3 { font-size: 0.92rem; font-weight:600; color: var(--accent); margin: 1.15rem 0 0.35rem; }
     .bf-seo-guide p { font-size: 0.86rem; color: var(--muted); line-height: 1.62; margin: 0 0 0.75rem; }
     .bf-seo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin: 0.85rem 0 1.2rem; }
     .bf-seo-item { background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.88rem; font-size: 0.81rem; color: var(--muted); line-height: 1.48; }
@@ -294,7 +294,7 @@
     .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 88px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
     .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; display: flex; align-items: center; gap: 0.2rem; }
-    .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; margin-bottom: 1rem; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #0F766E; border: 1px solid #99F6E4; margin-bottom: 1rem; }
     .sync-pill.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .webview-bar { display:none; background:#fffbeb; color:#92400e; border-bottom:1px solid #fde68a; padding:0.55rem 1rem; font-size:0.79rem; text-align:center; line-height:1.4; }
     .q-guide {
@@ -321,7 +321,7 @@
     .pill-btn { padding:0.42rem 0.85rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; transition:all 0.14s; }
     .pill-btn:hover { border-color:var(--accent); color:var(--accent); }
     .pill-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
-    .receipt-card { background:#fff; border:1px solid #bbf7d0; border-top:4px solid #166534; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+    .receipt-card { background:#fff; border:1px solid #99F6E4; border-top:4px solid #0F766E; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
     .receipt-code { font-family:ui-monospace,Menlo,monospace; font-size:1.35rem; font-weight:700; color:var(--accent); background:var(--subtle); padding:0.5rem 0.85rem; border-radius:6px; display:inline-block; margin:0.5rem 0 0.85rem; letter-spacing:0.04em; }
     .consort-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:0.9rem 1rem; margin:1.1rem 0 1.4rem; font-size:0.83rem; line-height:1.5; }
     .swipe-hint { display:none; font-size:0.75rem; color:var(--q-muted, #526072); }
@@ -390,9 +390,9 @@
     .status-switch .ss-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
     .status-switch .ss-track { width: 28px; height: 16px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background 0.16s ease; flex-shrink: 0; }
     .status-switch .ss-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,0.25); transition: transform 0.16s ease; }
-    .status-switch.is-open { background: #ecfdf5; border-color: rgba(22,101,52,0.22); color: #166534; }
-    .status-switch.is-open .ss-dot { background: #16a34a; }
-    .status-switch.is-open .ss-track { background: #16a34a; }
+    .status-switch.is-open { background: #ecfdf5; border-color: rgba(22,101,52,0.22); color: #0F766E; }
+    .status-switch.is-open .ss-dot { background: #0F766E; }
+    .status-switch.is-open .ss-track { background: #0F766E; }
     .status-switch.is-open .ss-thumb { transform: translateX(12px); }
     .inst-meta-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.62rem; border-radius: 999px; background: #F1F5F9; border: 1px solid #E2E8F0; color: #334155; font-size: 0.75rem; font-weight: 600; letter-spacing: -0.01em; }
     .csort { position: relative; display: inline-block; }
@@ -432,7 +432,7 @@
     .resp-card-tap:hover { border-color: rgba(30,58,95,0.22); background: #fcfdff; }
     .resp-card-tap:active { transform: scale(0.985); }
     .badge-rev { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.71rem; font-weight: 600; }
-    .badge-done { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: 0.71rem; font-weight: 600; }
+    .badge-done { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #ecfdf5; color: #0F766E; font-size: 0.71rem; font-weight: 600; }
 
     .adv-disc { margin: 0.15rem 0 0.85rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 0.52rem 0.75rem; font-size: 0.8rem; color: var(--muted); }
     .adv-disc summary { cursor: pointer; font-weight: 600; color: #475569; list-style: none; display: flex; align-items: center; justify-content: space-between; }
@@ -473,13 +473,13 @@
     .rep-synth-item:first-child { padding-top: 0; }
     .rep-synth-item:last-child { border-bottom: none; padding-bottom: 0; }
     .rep-synth-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
-    .rep-synth-head strong { font-size: 0.92rem; color: var(--ink); font-weight: 650; }
+    .rep-synth-head strong { font-size: 0.92rem; color: var(--ink); font-weight:600; }
     .rep-band-pill { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
     .rep-synth-item p { margin: 0; font-size: 0.85rem; color: #334155; line-height: 1.58; }
     .rep-combined-box { margin-top: 0.95rem; background: #f8fafc; border: 1px solid rgba(15,23,42,0.08); border-left: 3px solid var(--accent); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.85rem; color: #334155; line-height: 1.58; }
     .rep-combined-box strong { display: block; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
     .card-kicker { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
-    .card-kicker strong { font-size: 0.93rem; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+    .card-kicker strong { font-size: 0.93rem; font-weight:600; color: var(--ink); letter-spacing: -0.01em; }
     .card-kicker span { font-size: 0.76rem; color: var(--muted); }
     .panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; width: 100%; margin-top: 0.65rem; }
     .rep-banner .panel-actions { margin-top: 0; }
@@ -684,7 +684,7 @@
     }
     .save-acct-btn { height: 38px; padding: 0 0.78rem; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.36rem; white-space: nowrap; text-decoration: none; transition: border-color 0.14s, background 0.14s, color 0.14s; }
     .save-acct-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
-    .save-acct-btn.saved { background: #ecfdf5; border-color: rgba(22,101,52,0.24); color: #166534; }
+    .save-acct-btn.saved { background: #ecfdf5; border-color: rgba(22,101,52,0.24); color: #0F766E; }
     .bf-cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 1.15rem 0 1.25rem; background: #fff; }
     .bf-cmp-tbl { width: 100%; border-collapse: collapse; font-size: 0.79rem; min-width: 520px; }
     .bf-cmp-tbl th, .bf-cmp-tbl td { padding: 0.56rem 0.68rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -943,7 +943,7 @@
   .hero-upgrade-chip:hover { background:#E2E8F0; }
   .funnel-strip { display:flex; align-items:center; flex-wrap:wrap; gap:0.55rem; font-size:0.77rem; color:var(--muted); background:#FFFFFF; border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.85rem; margin-bottom:0.75rem; }
   .funnel-strip strong { color:var(--ink); }
-  .resp-bat-pill { display:inline-flex; align-items:center; gap:0.25rem; font-size:0.71rem; font-weight:600; padding:0.12rem 0.48rem; border-radius:999px; background:#EFF6FF; color:#1E3A8A; border:1px solid #BFDBFE; white-space:nowrap; }
+  .resp-bat-pill { display:inline-flex; align-items:center; gap:0.25rem; font-size:0.71rem; font-weight:600; padding:0.12rem 0.48rem; border-radius:999px; background:#EEF3F9; color:#1E3A8A; border:1px solid #BFDBFE; white-space:nowrap; }
   .solo-suite-card { margin-top:0.85rem; background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:0.95rem 1.05rem; display:flex; align-items:center; justify-content:space-between; gap:0.85rem; flex-wrap:wrap; }
   .solo-suite-card p { margin:0.2rem 0 0; font-size:0.79rem; color:var(--muted); line-height:1.45; }
   .logo-set-row { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; margin:0.7rem 0 0.75rem; padding:0.68rem 0.82rem; background:#FFFFFF; border:1px solid var(--line); border-radius:9px; }
@@ -954,10 +954,10 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u2" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u3" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u2"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u3"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1252,8 +1252,8 @@
 
     <div class="field" style="margin-top:0.85rem;">
       <label for="fCountry">País de residencia (opcional — para baremos regionales)</label>
-      <select id="fCountry" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
-        <option value="">Prefiero no decir</option>
+      <select id="fCountry" onchange="bfCountryTouched = true; bfCountrySource = this.value === 'NA' ? 'declined' : 'self_reported';" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
+        <option value="NA">Prefiero no decir</option>
         <option value="AR">Argentina</option>
         <option value="BO">Bolivia</option>
         <option value="CL">Chile</option>
@@ -1355,9 +1355,13 @@
       </div>
     </div>
 
-    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.9rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
+    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.45rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
+      <input type="checkbox" id="fAnonNorms" onchange="syncBfHfConsent()" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a los baremos abiertos de BIVEC (solo puntajes numéricos, sin nombres ni correos). Si la dejas sin marcar, tu informe se calcula 100 % en tu dispositivo y no se envía ningún dato a internet.</span>
+    </label>
+    <label id="bfHfConsentWrap" style="display:none;align-items:flex-start;gap:0.5rem;margin:0 0 0.9rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;cursor:pointer;line-height:1.45;">
+      <input type="checkbox" id="fConsentHf" style="width:16px;height:16px;margin-top:0.12rem;accent-color:#0F766E;flex-shrink:0;">
+      <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
     <div class="btn-row">
       <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Generar informe completo</button>
@@ -1889,13 +1893,44 @@ const K_PD  = `bfes_pd_v15_${STUDY_CODE || "open"}`;
 const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
 const K_CON = `bfes_consent_v15_${STUDY_CODE || "open"}`;
 let bfGeoCountry = "";
+let bfCountryTouched = false;
+let bfCountrySource = "declined";
 let bfInputMode = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ? "touch" : "mouse";
 let pendingAdvanceAfterSpeed = false;
+function syncBfHfConsent() {
+  const cb = document.getElementById("fAnonNorms");
+  const w = document.getElementById("bfHfConsentWrap");
+  const hf = document.getElementById("fConsentHf");
+  if (!w) return;
+  const show = Boolean(cb && cb.checked);
+  w.style.display = show ? "flex" : "none";
+  if (!show && hf) hf.checked = false;
+}
+(function wireInputModalityBf() {
+  let sawKey = false, sawPtr = "";
+  const upd = () => {
+    if (sawKey && sawPtr) bfInputMode = "mixed";
+    else if (sawKey) bfInputMode = "keyboard";
+    else if (sawPtr) bfInputMode = sawPtr;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (document.getElementById("view-quiz")?.style.display !== "none" && /^[1-5]$/.test(e.key)) { sawKey = true; upd(); }
+  }, { passive: true });
+  document.addEventListener("pointerdown", (e) => {
+    if (document.getElementById("view-quiz")?.style.display !== "none") {
+      sawPtr = (e.pointerType === "touch" || e.pointerType === "pen") ? "touch" : "mouse";
+      upd();
+    }
+  }, { passive: true });
+})();
 fetch(`${API_BASE}/api/geo`).then(r => r.ok ? r.json() : null).then(d => {
   if (d && d.country_iso && /^[A-Z]{2}$/.test(d.country_iso)) {
     bfGeoCountry = d.country_iso;
     const cs = document.getElementById("fCountry");
-    if (cs && !cs.value && cs.querySelector(`option[value="${bfGeoCountry}"]`)) cs.value = bfGeoCountry;
+    if (cs && !bfCountryTouched && cs.querySelector(`option[value="${bfGeoCountry}"]`)) {
+      cs.value = bfGeoCountry;
+      bfCountrySource = "ip_geo";
+    }
   }
 }).catch(() => {});
 function toggleOptPillBf(groupId, btn) {
@@ -1920,9 +1955,9 @@ function toggleCtxTagBf(btn) {
   }
 }
 function buildBfParadataPayload(useStd) {
-  const pgiRaw = !useStd ? Number(getPillVal("pgiPills", "0")) : 0;
+  const pgiRaw = Number(getPillVal("pgiPills", "0"));
   const pgiS = (Number.isInteger(pgiRaw) && pgiRaw >= 1 && pgiRaw <= 5) ? pgiRaw : null;
-  const ctxTags = !useStd ? [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3) : [];
+  const ctxTags = [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3);
   const hasItems = itemPd.some(Boolean);
   if (!hasItems && pgiS === null && !ctxTags.length) return undefined;
   const w = window.innerWidth || 1024;
@@ -1937,6 +1972,7 @@ function buildBfParadataPayload(useStd) {
       hour_local: new Date().getHours(),
       device_type: w <= 640 ? "mobile" : (w <= 1024 ? "tablet" : "desktop"),
       input_mode: bfInputMode,
+      country_source: bfCountrySource,
       nudge_count: speedNudgeCount || 0
     }
   };
@@ -3025,7 +3061,7 @@ function renderReport(useStd, opts = {}) {
       </div>`;
     })() : ""}
     ${(STUDY_CODE && !viewingFromPanel && buildBatteryNextUrl(label)) ? `
-    <div class="no-print" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:0.95rem 1.1rem;margin-bottom:0.95rem;display:flex;justify-content:space-between;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+    <div class="no-print" style="background:#EEF3F9;border:1px solid #bfdbfe;border-radius:12px;padding:0.95rem 1.1rem;margin-bottom:0.95rem;display:flex;justify-content:space-between;align-items:center;gap:0.85rem;flex-wrap:wrap;">
       <div style="flex:1 1 260px;">
         <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1e3a8a;margin-bottom:0.2rem;">Parte 1 de 2 lista · Continúa al segundo test</div>
         <div style="font-size:0.84rem;color:#1e293b;">Tu primer cuestionario quedó guardado. Ahora responde la segunda parte (1–3 min) con el mismo código.</div>
@@ -3495,14 +3531,14 @@ function renderThanksReceipt(done) {
     : `${window.location.pathname}?panel=${encodeURIComponent(STUDY_CODE)}#key=${encodeURIComponent(_guestKey)}`;
   el.innerHTML = `
     <div class="receipt-card">
-      <div style="font-size:0.78rem;font-weight:600;color:#166534;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación enviada</div>
+      <div style="font-size:0.78rem;font-weight:600;color:#0F766E;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación enviada</div>
       <h2 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h2>
       <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(titleTxt)}</strong>${instTxt ? " · " + esc(instTxt) : ""}. Quien coordina esta evaluación recibirá tu protocolo directamente en su panel.</p>
       <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
       <div class="receipt-code">${esc(code)}</div>
       <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(labelTxt)}</strong> · ${esc(nowTxt)}</div>
       ${buildBatteryNextUrl(labelTxt) ? `
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:0.9rem 1rem;margin:0.85rem 0 1rem;text-align:left;">
+      <div style="background:#EEF3F9;border:1px solid #bfdbfe;border-radius:10px;padding:0.9rem 1rem;margin:0.85rem 0 1rem;text-align:left;">
         <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1e3a8a;margin-bottom:0.25rem;">Parte 1 de 2 lista · Continúa al segundo test</div>
         <div style="font-size:0.84rem;color:#1e293b;margin-bottom:0.7rem;">Tu primer cuestionario quedó guardado. Ahora responde la segunda parte (1–3 min) con el mismo código.</div>
         <a class="btn btn-sm" href="${buildBatteryNextUrl(labelTxt)}">Continuar a la parte 2 →</a>
@@ -3591,7 +3627,9 @@ async function submitProtocolToDB(normKey, label, useStd) {
     const effConsentVer = consentVer || (window.BivecConsent ? window.BivecConsent.getConsentVersion(effJur) : `2.0-${effJur}`);
     // Anti-pollution & explicit opt-in: BOTH open-web and study mode require participant checkbox #fAnonNorms (never silent 1!)
     const effNormConsent = STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in && anonOptIn ? 1 : 0) : 1;
-    const pickedCountry = (!useStd && document.getElementById("fCountry")?.value) ? document.getElementById("fCountry").value.trim().toUpperCase() : bfGeoCountry;
+    const hfOptIn = Boolean(effNormConsent === 1 && document.getElementById("fConsentHf")?.checked);
+    const selCountryVal = (document.getElementById("fCountry")?.value || "NA").trim().toUpperCase();
+    const pickedCountry = selCountryVal === "NA" ? "NA" : (selCountryVal || (bfCountryTouched ? "NA" : (bfGeoCountry || "NA")));
     const bfParadata = buildBfParadataPayload(useStd);
     const res = await fetch(`${API_BASE}/api/submit`, {
       method: "POST",
@@ -3606,8 +3644,10 @@ async function submitProtocolToDB(normKey, label, useStd) {
         consent_ver: effConsentVer,
         consent_ts: consentTs || Math.floor(Date.now() / 1000),
         norm_consent: effNormConsent,
+        consent_hf: hfOptIn,
+        adult_attested: hfOptIn,
         intent_flag: STUDY_CODE ? "study" : "self",
-        country_iso: pickedCountry || undefined,
+        country_iso: pickedCountry,
         age_yr: ageYr,
         sex_code: sexCode,
         study_code: STUDY_CODE || null,
@@ -5885,7 +5925,7 @@ async function downloadGroupIndividualZip(btn) {
       if (!ban) {
         ban = document.createElement("div");
         ban.id = "zipProUpgradeBanner";
-        ban.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
+        ban.style.cssText = "background:#EEF3F9;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }
