@@ -2,7 +2,7 @@
 # CALIFICADOR OFICIAL EN R — TEST DE PERSONALIDAD BIG FIVE (BF-ES / IPIP-NEO-120)
 # BIVEC Open Lab · https://somosbivec.com/test-big-five-es/ · DOI: https://doi.org/10.5281/zenodo.25072172
 # Autor: Jaime Alexander Imbaquingo Castro (2026) · ORCID: 0009-0001-3526-946X
-# Licencia: CC BY-SA 4.0 (reactivos IPIP-NEO-120 en dominio público CC0 1.0)
+# Licencia del código: MIT · Manual y baremos BF-ES: CC BY-SA 4.0 · Reactivos IPIP-NEO-120: dominio público (CC0 1.0)
 # ==============================================================================
 # USO RAPIDO (100 % R Base, sin paquetes externos obligatorios):
 #   source("BF-ES_Calificador_R.R")

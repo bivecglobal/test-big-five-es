@@ -351,8 +351,8 @@
       main { padding:2rem 1rem 3.25rem; }
       .doc-card { padding:1.25rem; }
       .dl-list li { flex-direction:column; align-items:stretch; gap:0.55rem; }
-      .dl-actions { width:100%; }
-      .dl-actions .btn { flex:1; }
+      .dl-actions { width:100%; flex-wrap:wrap; }
+      .dl-actions .btn { flex:1 1 140px; white-space:normal; text-align:center; line-height:1.25; padding:0.45rem 0.7rem; }
       .cite-acts { flex-direction:column; align-items:stretch; }
       .cite-acts .btn { width:100%; min-height:42px; }
       .hero-open-btn { width:100%; min-height:42px; }
@@ -366,8 +366,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -688,7 +688,7 @@
       </tbody>
     </table>
   </div>
-  <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Variables del dataset CSV (<code>bf_es_norm_summary.csv</code>):</strong> <code>stratum</code> (general, varones, mujeres), <code>domain_code</code> (N, E, O, A, C), <code>domain_name</code>, <code>total_sample_n</code>, <code>mean</code>, <code>sd</code>, <code>cronbach_alpha</code>, <code>mcdonald_omega</code>, <code>sem</code>, <code>sample_provenance</code> · Espejo abierto en <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets ↗</a> y <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Zenodo DOI ↗</a>.</p>
+  <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Variables del dataset CSV (<code>bf_es_norm_summary.csv</code>):</strong> <code>stratum</code> (general, varones, mujeres), <code>domain_code</code> (N, E, O, A, C), <code>domain_name</code>, <code>total_sample_n</code>, <code>mean</code>, <code>sd</code>, <code>cronbach_alpha</code>, <code>mcdonald_omega</code>, <code>sem</code>, <code>sample_provenance</code> · Espejo abierto en <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets ↗</a> (Manual BF-ES v1.3.0 archivado en <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Zenodo DOI ↗</a>).</p>
   <div class="equiv-note">
     <p class="equiv-note-head">Equivalencia de escala web–manual (Directrices ITC)</p>
     <p class="equiv-note-sub">La interfaz web usa anclajes breves para facilitar la lectura en móvil, equivalentes punto a punto a la Escala de Exactitud del Manual BF-ES v1.3:</p>
@@ -714,9 +714,10 @@
 
   <div class="doc-card">
   <h2>Cómo citar en tu tesis o artículo (APA&nbsp;7.ª edición)</h2>
-  <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</div>
+  <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172</div>
   <div class="cite-acts">
     <button class="btn btn-soft" onclick="copyTextSafe(document.getElementById('apa').textContent, this, 'Copiar APA 7')">Copiar APA&nbsp;7</button>
+    <button class="btn btn-soft" onclick="copyTextSafe('https://doi.org/10.5281/zenodo.25072172', this, 'Copiar DOI')">Copiar DOI</button>
     <a class="btn btn-ghost" href="../colaborar/">Aportar datos o registrar mi tesis →</a>
     <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">Ver registro DOI en Zenodo ↗</a>
   </div>
@@ -805,6 +806,7 @@
         <button id="pvShareBtn" class="btn btn-ghost btn-sm" style="display:none;padding:0 0.6rem;" title="Compartir o guardar en Google Drive / WhatsApp" aria-label="Compartir archivo" onclick="shareCurrentPreview(this)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
+        <button type="button" id="pvCopyBtn" class="btn btn-soft btn-sm" style="display:none;" onclick="copyCurrentPreview(this)">Copiar código</button>
         <button id="pvDlBtn" class="btn btn-sm" onclick="downloadCurrentPreview(this)">Descargar</button>
         <button class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
       </div>
@@ -962,9 +964,19 @@ function downloadCurrentPreview(btn) {
   if (currentRelPath) directDownload(currentRelPath, btn);
 }
 
+let currentPreviewText = "";
+function copyCurrentPreview(btn) {
+  if (!currentPreviewText) return;
+  if (window.BivecCopy) window.BivecCopy(currentPreviewText, btn, "✓ Código copiado");
+  else copyTextSafe(currentPreviewText, btn, "Copiar código");
+}
+
 let pvModalHistoryPushed = false;
 function openModal(title, relPath) {
   currentRelPath = relPath;
+  currentPreviewText = "";
+  const cBtn = document.getElementById("pvCopyBtn");
+  if (cBtn) cBtn.style.display = "none";
   document.getElementById("pvTitle").textContent = title;
   document.getElementById("pvBody").classList.remove("is-pdf");
   document.getElementById("pdfBar").classList.remove("show");
@@ -1127,6 +1139,9 @@ async function previewText(title, relPath) {
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);
     const txt = await res.text();
+    currentPreviewText = txt;
+    const cBtn = document.getElementById("pvCopyBtn");
+    if (cBtn) cBtn.style.display = "inline-flex";
     const pre = document.createElement("pre");
     pre.className = "modal-code";
     pre.textContent = txt;
@@ -1314,6 +1329,7 @@ function runBatch() {
 }
 
 function copyTextSafe(txt, btn, origLbl) {
+  if (window.BivecCopy) { window.BivecCopy(txt, btn, "✓ Copiado"); return; }
   const done = () => {
     if (!btn) return;
     btn.textContent = "Copiado";

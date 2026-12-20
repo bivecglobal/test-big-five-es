@@ -954,10 +954,10 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261217p3" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u2" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261220v4"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u2"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1250,6 +1250,60 @@
       </div>
     </div>
 
+    <div class="field" style="margin-top:0.85rem;">
+      <label for="fCountry">País de residencia (opcional — para baremos regionales)</label>
+      <select id="fCountry" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
+        <option value="">Prefiero no decir</option>
+        <option value="AR">Argentina</option>
+        <option value="BO">Bolivia</option>
+        <option value="CL">Chile</option>
+        <option value="CO">Colombia</option>
+        <option value="CR">Costa Rica</option>
+        <option value="CU">Cuba</option>
+        <option value="DO">República Dominicana</option>
+        <option value="EC">Ecuador</option>
+        <option value="ES">España</option>
+        <option value="GT">Guatemala</option>
+        <option value="HN">Honduras</option>
+        <option value="MX">México</option>
+        <option value="NI">Nicaragua</option>
+        <option value="PA">Panamá</option>
+        <option value="PE">Perú</option>
+        <option value="PR">Puerto Rico</option>
+        <option value="PY">Paraguay</option>
+        <option value="SV">El Salvador</option>
+        <option value="US">Estados Unidos (Hispano)</option>
+        <option value="UY">Uruguay</option>
+        <option value="VE">Venezuela</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-top:0.85rem;">
+      <label>¿Cómo describirías tu nivel general de tensión o malestar esta semana? (1 toque · opcional)</label>
+      <div id="pgiPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPillBf('pgiPills', this)">1 · Ninguno</button>
+        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPillBf('pgiPills', this)">2 · Leve</button>
+        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPillBf('pgiPills', this)">3 · Moderado</button>
+        <button type="button" class="pill-btn" data-val="4" onclick="toggleOptPillBf('pgiPills', this)">4 · Alto</button>
+        <button type="button" class="pill-btn" data-val="5" onclick="toggleOptPillBf('pgiPills', this)">5 · Muy alto</button>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:0.75rem;">
+      <label>Contexto principal de esta semana (opcional · hasta 3)</label>
+      <div id="ctxTagsPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="trabajo" onclick="toggleCtxTagBf(this)">Trabajo</button>
+        <button type="button" class="pill-btn" data-val="estudios" onclick="toggleCtxTagBf(this)">Estudios</button>
+        <button type="button" class="pill-btn" data-val="familia" onclick="toggleCtxTagBf(this)">Familia</button>
+        <button type="button" class="pill-btn" data-val="salud" onclick="toggleCtxTagBf(this)">Salud</button>
+        <button type="button" class="pill-btn" data-val="sueno" onclick="toggleCtxTagBf(this)">Sueño</button>
+        <button type="button" class="pill-btn" data-val="economia" onclick="toggleCtxTagBf(this)">Economía</button>
+        <button type="button" class="pill-btn" data-val="relacion" onclick="toggleCtxTagBf(this)">Relaciones</button>
+        <button type="button" class="pill-btn" data-val="duelo" onclick="toggleCtxTagBf(this)">Duelo</button>
+        <button type="button" class="pill-btn" data-val="ninguno" onclick="toggleCtxTagBf(this)">Ninguno</button>
+      </div>
+    </div>
+
     <div id="openWebFields">
       <div class="field">
         <label for="fName">Tu nombre o código de participante (opcional — solo para tu PDF local)</label>
@@ -1301,14 +1355,14 @@
       </div>
     </div>
 
+    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.9rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
+      <input type="checkbox" id="fAnonNorms" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
+      <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a los baremos abiertos de BIVEC (solo puntajes numéricos, sin nombres ni correos). Si la dejas sin marcar, tu informe se calcula 100 % en tu dispositivo y no se envía ningún dato a internet.</span>
+    </label>
     <div class="btn-row">
       <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Generar informe completo</button>
       <button id="btnFinishSkip" class="btn btn-ghost" onclick="finishAssessment(true)">Omitir y ver informe</button>
     </div>
-    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin-top:0.9rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
-      <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a los baremos abiertos de BIVEC (solo puntajes numéricos, sin nombres ni correos). Si la dejas sin marcar, tu informe se calcula 100 % en tu dispositivo y no se envía ningún dato a internet.</span>
-    </label>
   </section>
 
   <!-- 3B. PANTALLA DE AGRADECIMIENTO Y COMPROBANTE (MODO CIEGO DE ESTUDIO) -->
@@ -1784,6 +1838,8 @@ if (STUDY_CODE) {
     .then(meta => {
       if (meta && meta.found) {
         STUDY_META = meta;
+        const pwNow = document.getElementById("practiceWrap");
+        if (pwNow) pwNow.style.display = meta.norm_opt_in ? "flex" : "none";
         document.getElementById("startTitle").textContent = meta.title || STUDY_CODE;
         document.getElementById("startSub").textContent =
           `Te invitamos a participar en esta evaluación${meta.institution ? " (" + meta.institution + ")" : ""}. Tómate unos segundos para leer cada afirmación con honestidad; tus respuestas son anónimas y no hay respuestas correctas ni incorrectas.`;
@@ -1829,8 +1885,62 @@ if (STUDY_CODE) {
 const K_ANS = `bfes_answers_v15_${STUDY_CODE || "open"}`;
 const K_SEC = `bfes_elapsed_v15_${STUDY_CODE || "open"}`;
 const K_RTS = `bfes_rts_v15_${STUDY_CODE || "open"}`;
+const K_PD  = `bfes_pd_v15_${STUDY_CODE || "open"}`;
 const K_SUB = `bfes_subid_v15_${STUDY_CODE || "open"}`;
 const K_CON = `bfes_consent_v15_${STUDY_CODE || "open"}`;
+let bfGeoCountry = "";
+let bfInputMode = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ? "touch" : "mouse";
+let pendingAdvanceAfterSpeed = false;
+fetch(`${API_BASE}/api/geo`).then(r => r.ok ? r.json() : null).then(d => {
+  if (d && d.country_iso && /^[A-Z]{2}$/.test(d.country_iso)) {
+    bfGeoCountry = d.country_iso;
+    const cs = document.getElementById("fCountry");
+    if (cs && !cs.value && cs.querySelector(`option[value="${bfGeoCountry}"]`)) cs.value = bfGeoCountry;
+  }
+}).catch(() => {});
+function toggleOptPillBf(groupId, btn) {
+  const was = btn.classList.contains("active");
+  document.querySelectorAll(`#${groupId} .pill-btn`).forEach(b => b.classList.remove("active"));
+  if (!was) btn.classList.add("active");
+}
+function toggleCtxTagBf(btn) {
+  const val = btn.dataset.val;
+  if (val === "ninguno") {
+    const was = btn.classList.contains("active");
+    document.querySelectorAll("#ctxTagsPills .pill-btn").forEach(b => b.classList.remove("active"));
+    if (!was) btn.classList.add("active");
+    return;
+  }
+  const ning = document.querySelector("#ctxTagsPills .pill-btn[data-val='ninguno']");
+  if (ning) ning.classList.remove("active");
+  if (btn.classList.contains("active")) btn.classList.remove("active");
+  else {
+    if (document.querySelectorAll("#ctxTagsPills .pill-btn.active").length >= 3) { showToast("Puedes elegir hasta 3 etiquetas de contexto."); return; }
+    btn.classList.add("active");
+  }
+}
+function buildBfParadataPayload(useStd) {
+  const pgiRaw = !useStd ? Number(getPillVal("pgiPills", "0")) : 0;
+  const pgiS = (Number.isInteger(pgiRaw) && pgiRaw >= 1 && pgiRaw <= 5) ? pgiRaw : null;
+  const ctxTags = !useStd ? [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3) : [];
+  const hasItems = itemPd.some(Boolean);
+  if (!hasItems && pgiS === null && !ctxTags.length) return undefined;
+  const w = window.innerWidth || 1024;
+  return {
+    unit: "q50",
+    items: hasItems ? itemPd.map((p, i) => p
+      ? [p.rf, p.rc, p.rev, p.fv, p.pos, p.blur, p.idle]
+      : [Math.max(0, Math.min(12000, Math.round((itemRts[i] || 0) / 50))), Math.max(0, Math.min(12000, Math.round((itemRts[i] || 0) / 50))), 0, answers[i] || 0, i + 1, 0, 0]) : [],
+    pgi_s: pgiS,
+    context_tags: ctxTags,
+    meta: {
+      hour_local: new Date().getHours(),
+      device_type: w <= 640 ? "mobile" : (w <= 1024 ? "tablet" : "desktop"),
+      input_mode: bfInputMode,
+      nudge_count: speedNudgeCount || 0
+    }
+  };
+}
 let consentTs = null;
 let consentVer = "";
 
@@ -1886,6 +1996,8 @@ try {
   if (Array.isArray(s) && s.length === 120) answers = s;
   const sr = JSON.parse(QUIZ_STORE.getItem(K_RTS) || "null");
   if (Array.isArray(sr) && sr.length === 120) itemRts = sr;
+  const spd = JSON.parse(QUIZ_STORE.getItem(K_PD) || "null");
+  if (Array.isArray(spd) && spd.length === 120) itemPd = spd;
   elapsedSec = parseInt(QUIZ_STORE.getItem(K_SEC) || "0", 10) || 0;
   submissionId = QUIZ_STORE.getItem(K_SUB) || "";
   if (!submissionId) {
@@ -1901,7 +2013,6 @@ function pauseActiveTiming() {
     itemActiveMs = Math.min(60000, itemActiveMs + seg);
     if (document.hidden && document.getElementById("view-quiz")?.style.display === "block") {
       curItemBlurs = Math.min(15, curItemBlurs + 1);
-      if (itemPd[idx]) itemPd[idx].blur = Math.min(15, (itemPd[idx].blur || 0) + 1);
     }
     qShownAt = null;
   }
@@ -2420,13 +2531,15 @@ async function resetQuiz() {
   window._savedSelfStudyCode = null;
   answers = new Array(120).fill(null);
   itemRts = new Array(120).fill(null);
+  itemPd = new Array(120).fill(null);
+  curItemBlurs = 0; pendingAdvanceAfterSpeed = false;
   itemActiveMs = 0; hydratedRtStats = null;
   speedNudgeCount = 0; speedLastNudgeIdx = -25; speedModalOpen = false;
   elapsedSec = 0; startTs = null; isAdvancing = false; submittedSignature = null;
   consentTs = null; consentVer = "";
   const _chkRst = document.getElementById("chkConsent"); if (_chkRst) _chkRst.checked = false;
   try {
-    QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); localStorage.removeItem(K_CON);
+    QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD); localStorage.removeItem(K_CON);
     submissionId = (crypto.randomUUID ? crypto.randomUUID() : `sub-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
     QUIZ_STORE.setItem(K_SUB, submissionId);
   } catch(e) {}
@@ -2494,10 +2607,25 @@ function closeSpeedModal() {
   document.getElementById("speedModal").classList.remove("open");
   startTs = Date.now();
   itemActiveMs = 0;
-  qShownAt = Date.now();
   isAdvancing = false;
   const sr = document.getElementById("scaleRow");
   if (sr) sr.classList.remove("cooling");
+  const qt = document.getElementById("qText");
+  if (qt) qt.classList.remove("fading");
+  if (pendingAdvanceAfterSpeed) {
+    pendingAdvanceAfterSpeed = false;
+    if (idx < 119) {
+      idx++;
+      renderQuestion();
+      return;
+    } else {
+      clearQuizTimers();
+      saveClock();
+      show("view-finish");
+      return;
+    }
+  }
+  qShownAt = Date.now();
 }
 
 const K_QTHEME = "bivec:quiz_theme";
@@ -2593,7 +2721,7 @@ function answer(val) {
   }
   curItemBlurs = 0;
   answers[idx] = val;
-  try { QUIZ_STORE.setItem(K_ANS, JSON.stringify(answers)); } catch(e) {}
+  try { QUIZ_STORE.setItem(K_ANS, JSON.stringify(answers)); QUIZ_STORE.setItem(K_PD, JSON.stringify(itemPd)); } catch(e) {}
   document.querySelectorAll(".scale-opt").forEach(opt => {
     const isSel = Number(opt.dataset.v) === val;
     opt.classList.toggle("is-picked", isSel);
@@ -2605,6 +2733,11 @@ function answer(val) {
   document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
 
   const triggerSpeed = shouldShowSpeedBump(idx);
+  if (triggerSpeed && idx < 119) {
+    pendingAdvanceAfterSpeed = true;
+    openSpeedModal();
+    return;
+  }
 
   // Confirmación táctil limpia sin parpadeo global (300 ms total anti-doble-toque)
   const qt = document.getElementById("qText");
@@ -2617,10 +2750,6 @@ function answer(val) {
       idx++;
       renderQuestion();
       if (qt) qt.classList.remove("fading");
-      if (triggerSpeed) {
-        openSpeedModal();
-        return;
-      }
       cooldownTimer = setTimeout(() => {
         isAdvancing = false;
         if (sr) sr.classList.remove("cooling");
@@ -3434,7 +3563,7 @@ async function finishAssessment(useStd) {
     SAVED_DONE = doneObj;
     try {
       if (K_DONE) QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
-      QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS);
+      QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD);
     } catch(e) {}
     renderThanksReceipt(doneObj);
     return;
@@ -3460,8 +3589,10 @@ async function submitProtocolToDB(normKey, label, useStd) {
   try {
     const effJur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
     const effConsentVer = consentVer || (window.BivecConsent ? window.BivecConsent.getConsentVersion(effJur) : `2.0-${effJur}`);
-    // Anti-pollution & explicit opt-in: open mode uploads ONLY if user checked #fAnonNorms; studies follow STUDY_META.norm_opt_in
-    const effNormConsent = STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in ? 1 : 0) : 1;
+    // Anti-pollution & explicit opt-in: BOTH open-web and study mode require participant checkbox #fAnonNorms (never silent 1!)
+    const effNormConsent = STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in && anonOptIn ? 1 : 0) : 1;
+    const pickedCountry = (!useStd && document.getElementById("fCountry")?.value) ? document.getElementById("fCountry").value.trim().toUpperCase() : bfGeoCountry;
+    const bfParadata = buildBfParadataPayload(useStd);
     const res = await fetch(`${API_BASE}/api/submit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -3476,21 +3607,27 @@ async function submitProtocolToDB(normKey, label, useStd) {
         consent_ts: consentTs || Math.floor(Date.now() / 1000),
         norm_consent: effNormConsent,
         intent_flag: STUDY_CODE ? "study" : "self",
+        country_iso: pickedCountry || undefined,
         age_yr: ageYr,
         sex_code: sexCode,
         study_code: STUDY_CODE || null,
         participant_code: STUDY_CODE ? (label || "Anónimo").slice(0, 32) : "",
         submission_id: submissionId || "",
-        paradata_v1: itemPd.some(Boolean) ? {
-          items: itemPd.map((p, i) => p
-            ? [p.rf, p.rc, p.rev, p.fv, p.pos, p.blur, p.idle]
-            : [Math.max(0, Math.min(12000, Math.round((itemRts[i] || 0) / 50))), Math.max(0, Math.min(12000, Math.round((itemRts[i] || 0) / 50))), 0, answers[i] || 0, i + 1, 0, 0])
-        } : undefined
+        paradata_v1: bfParadata
       })
     });
     const data = await res.json().catch(() => null);
     if (res.ok && data?.ok) {
       submittedSignature = sig;
+      if (STUDY_CODE && STUDY_META && STUDY_META.next_study_code) {
+        try {
+          sessionStorage.setItem("bivec:bat_cons_" + STUDY_META.next_study_code, JSON.stringify({
+            ver: effConsentVer,
+            ts: consentTs || Math.floor(Date.now() / 1000),
+            at: Date.now()
+          }));
+        } catch (e) {}
+      }
       if (STUDY_CODE && STUDY_META.show_results && K_DONE) {
         const doneObj = {
           receipt_code: data.receipt_code || "OK",
@@ -3507,7 +3644,7 @@ async function submitProtocolToDB(normKey, label, useStd) {
         SAVED_DONE = doneObj;
         try {
           QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
-          QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS);
+          QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD);
         } catch(e) {}
       }
     }
@@ -3566,8 +3703,10 @@ async function saveSelfToSuite(btn) {
         norm_consent: 0,
         skip_norm_rollup: true,
         intent_flag: "study",
+        country_iso: (document.getElementById("fCountry")?.value || bfGeoCountry || undefined),
         submission_id: `self_${Date.now()}_${rnd}`,
-        norm_key: lastReportData?.normKey || "general"
+        norm_key: lastReportData?.normKey || "general",
+        paradata_v1: buildBfParadataPayload(false)
       })
     });
     if (!subRes.ok) throw new Error("Se creó el registro pero no se pudieron subir las respuestas.");
@@ -4968,7 +5107,7 @@ async function loadEvaluatorPanel(opts) {
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
           <button type="button" class="btn btn-soft btn-sm" ${k.total_n === 0 ? `disabled style="opacity:0.5;cursor:not-allowed;" title="Disponible al recibir la primera respuesta"` : `onclick="openPanelVerificationAnexo()"`}>Certificado de aplicación</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
-          ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
         </div>
         <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
           <summary>Texto para tesis y descargas extra</summary>
@@ -6190,7 +6329,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     const caXls = data.consent_audit || _panelLastData?.consent_audit || {};
     const ethicsRows = [
       ["Instrumento aplicado", "Test de Personalidad Big Five (BF-ES · IPIP-NEO-120 · v1.3.0)"],
-      ["Referencia oficial (DOI)", "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172"],
+      ["Referencia oficial (DOI)", "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172"],
       ["Código de estudio", data.study.code],
       ["Institución", data.study.institution || "No especificada"],
       ["Marco ético y legal aplicado", caXls.legal_framework || "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (0 PII)"],
