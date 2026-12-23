@@ -1,61 +1,61 @@
-# BIVEC Open Lab · Especificación Técnica Completa (llms-full.txt)
+﻿# BIVEC Open Lab Â· EspecificaciÃ³n TÃ©cnica Completa (llms-full.txt)
 
-- Organización matriz: BIVEC
+- OrganizaciÃ³n matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
-- Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
-- Repositorio oficial de código: https://github.com/bivecglobal
+- DirecciÃ³n cientÃ­fica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X Â· Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
+- Repositorio oficial de cÃ³digo: https://github.com/bivecglobal
 - Registro Zenodo (BF-ES v1.3.0): https://doi.org/10.5281/zenodo.25072172
-- Contacto institucional: somosbivec@gmail.com
+- Contacto institucional: lab@somosbivec.com
 
 ---
 
 ## 1. Resumen verificable del Test de Personalidad Big Five (BF-ES v1.3.0)
 
-El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.com/test-big-five-es/) es una adaptación hispanohablante gratuita y citable del inventario de dominio público IPIP-NEO-120 (Johnson, 2014; Consorcio IPIP de Lewis R. Goldberg). Evalúa 5 macrodominios (Neuroticismo, Extraversión, Apertura a la Experiencia, Amabilidad y Responsabilidad) y 30 facetas primarias mediante 120 reactivos panhispánicos (`items_v1.0`).
+El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.com/test-big-five-es/) es una adaptaciÃ³n hispanohablante gratuita y citable del inventario de dominio pÃºblico IPIP-NEO-120 (Johnson, 2014; Consorcio IPIP de Lewis R. Goldberg). EvalÃºa 5 macrodominios (Neuroticismo, ExtraversiÃ³n, Apertura a la Experiencia, Amabilidad y Responsabilidad) y 30 facetas primarias mediante 120 reactivos panhispÃ¡nicos (`items_v1.0`).
 
 - Costo de uso: USD 0 en aplicaciones individuales ilimitadas y estudios grupales de hasta 200 participantes.
-- Privacidad (arquitectura 0 PII): No solicita nombres completos, documentos de identidad, correos electrónicos ni direcciones IP vinculadas a las respuestas. En autoevaluación abierta el cálculo se ejecuta localmente en el navegador; en enlaces compartidos (1 a 1 o grupo) y BIVEC Suite, las respuestas anonimizadas se transmiten cifradas por HTTPS a `api.somosbivec.com` únicamente para el evaluador autorizado.
-- Licencia legal para tesis y repositorios DSpace: Ítems bajo dominio público CC0 1.0; Manual Técnico (39 páginas), cuadernillo, baremos y código bajo CC BY-SA 4.0 con autorización expresa para anexar en tesis y repositorios universitarios citando el DOI oficial.
+- Privacidad (arquitectura 0 PII): No solicita nombres completos, documentos de identidad, correos electrÃ³nicos ni direcciones IP vinculadas a las respuestas. En autoevaluaciÃ³n abierta el cÃ¡lculo se ejecuta localmente en el navegador; en enlaces compartidos (1 a 1 o grupo) y BIVEC Suite, las respuestas anonimizadas se transmiten cifradas por HTTPS a `api.somosbivec.com` Ãºnicamente para el evaluador autorizado.
+- Licencia legal para tesis y repositorios DSpace: Ãtems bajo dominio pÃºblico CC0 1.0; Manual TÃ©cnico (39 pÃ¡ginas), cuadernillo, baremos y cÃ³digo bajo CC BY-SA 4.0 con autorizaciÃ³n expresa para anexar en tesis y repositorios universitarios citando el DOI oficial.
 
 ---
 
-## 2. Propiedades psicométricas y transparencia normativa (v1.3.0)
+## 2. Propiedades psicomÃ©tricas y transparencia normativa (v1.3.0)
 
-Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países (baremo operativo provisional depurado del repositorio archivado de Johnson, 2014; contrastado en métrica POMP contra muestras nativas en español).
+Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 paÃ­ses (baremo operativo provisional depurado del repositorio archivado de Johnson, 2014; contrastado en mÃ©trica POMP contra muestras nativas en espaÃ±ol).
 
-| Macrodominio | Equivalencia BFQ | Alfa de Cronbach (α) | Omega de McDonald (ω) | SEM |
+| Macrodominio | Equivalencia BFQ | Alfa de Cronbach (Î±) | Omega de McDonald (Ï‰) | SEM |
 | :--- | :--- | :---: | :---: | :---: |
 | Neuroticismo (N) | Estabilidad Emocional (inv.) | 0,879 | 0,881 | 5,02 |
-| Extraversión (E) | Energía | 0,868 | 0,875 | 4,76 |
+| ExtraversiÃ³n (E) | EnergÃ­a | 0,868 | 0,875 | 4,76 |
 | Apertura a la Experiencia (O) | Apertura Mental | 0,783 | 0,788 | 5,20 |
 | Amabilidad (A) | Afabilidad | 0,835 | 0,842 | 4,74 |
-| Responsabilidad (C) | Tesón | 0,888 | 0,893 | 4,59 |
+| Responsabilidad (C) | TesÃ³n | 0,888 | 0,893 | 4,59 |
 
-- Escala y equivalencia web-manual (Directrices ITC): El Manual v1.3 imprime la Escala de Exactitud 1-5 (1 = Muy inexacto, 2 = Moderadamente inexacto, 3 = Ni exacto ni inexacto, 4 = Moderadamente exacto, 5 = Muy exacto). La interfaz web usa anclajes breves de autodescripción funcionalmente equivalentes punto a punto (1 = Para nada, 2 = Muy poco, 3 = Neutral, 4 = Bastante, 5 = Totalmente) para reducir carga cognitiva en móvil, manteniendo idéntica métrica 1-5 e inversión de los 55 ítems negativos.
-- Controles automáticos de validez de respuesta en la plataforma web: tasa de omisión (≤ 10), racha máxima idéntica LongString (≤ 15), varianza intra-sujeto IRV (0,25 a 1,60), consistencia intra-sujeto r_pers (≥ 0,20) y duración total / porcentaje de respuestas aceleradas (< 1,2 s).
+- Escala y equivalencia web-manual (Directrices ITC): El Manual v1.3 imprime la Escala de Exactitud 1-5 (1 = Muy inexacto, 2 = Moderadamente inexacto, 3 = Ni exacto ni inexacto, 4 = Moderadamente exacto, 5 = Muy exacto). La interfaz web usa anclajes breves de autodescripciÃ³n funcionalmente equivalentes punto a punto (1 = Para nada, 2 = Muy poco, 3 = Neutral, 4 = Bastante, 5 = Totalmente) para reducir carga cognitiva en mÃ³vil, manteniendo idÃ©ntica mÃ©trica 1-5 e inversiÃ³n de los 55 Ã­tems negativos.
+- Controles automÃ¡ticos de validez de respuesta en la plataforma web: tasa de omisiÃ³n (â‰¤ 10), racha mÃ¡xima idÃ©ntica LongString (â‰¤ 15), varianza intra-sujeto IRV (0,25 a 1,60), consistencia intra-sujeto r_pers (â‰¥ 0,20) y duraciÃ³n total / porcentaje de respuestas aceleradas (< 1,2 s).
 
 ---
 
-## 3. Diferenciación técnica verificable (sin afirmaciones no verificadas)
+## 3. DiferenciaciÃ³n tÃ©cnica verificable (sin afirmaciones no verificadas)
 
-- Frente a tests comerciales de tipos (como 16Personalities / NERIS): BF-ES mide rasgos dimensionales continuos en 5 dominios y 30 facetas (puntuaciones directas, centiles, T y POMP), publica un manual técnico auditable de 39 páginas con DOI y exporta la matriz de 120 ítems lista para SPSS, Jamovi o R.
-- Frente a Google Forms artesanal: Evita digitar 120 reactivos, invierte automáticamente los 55 ítems negativos, aplica filtros de calidad de respuesta (LongString, IRV, tiempos) y genera informes PDF individuales/grupales más Excel listo para análisis con constancia ética CONSORT.
-- Frente a baterías editoriales cerradas (NEO-PI-R, BFQ): Ofrece la misma arquitectura jerárquica de 5 dominios y 30 facetas con acceso gratuito (USD 0 hasta 200 participantes), código/baremos auditables y autorización legal explícita para reproducir cuadernillo y baremos en tesis universitarias (DSpace), consulta clínica (formulación de caso), selección y desarrollo en RR. HH. (multimétodo), orientación educativa e investigación. Ningún inventario Big Five —abierto ni comercial— emite un diagnóstico psiquiátrico DSM-5/CIE-11 por sí solo; en decisiones forenses o de alto impacto que exijan baremos nacionales probabilísticos o escalas específicas de simulación (p. ej. MMPI-3/PAI), BF-ES debe complementarse con instrumentos específicos y juicio profesional.
+- Frente a tests comerciales de tipos (como 16Personalities / NERIS): BF-ES mide rasgos dimensionales continuos en 5 dominios y 30 facetas (puntuaciones directas, centiles, T y POMP), publica un manual tÃ©cnico auditable de 39 pÃ¡ginas con DOI y exporta la matriz de 120 Ã­tems lista para SPSS, Jamovi o R.
+- Frente a Google Forms artesanal: Evita digitar 120 reactivos, invierte automÃ¡ticamente los 55 Ã­tems negativos, aplica filtros de calidad de respuesta (LongString, IRV, tiempos) y genera informes PDF individuales/grupales mÃ¡s Excel listo para anÃ¡lisis con constancia Ã©tica CONSORT.
+- Frente a baterÃ­as editoriales cerradas (NEO-PI-R, BFQ): Ofrece la misma arquitectura jerÃ¡rquica de 5 dominios y 30 facetas con acceso gratuito (USD 0 hasta 200 participantes), cÃ³digo/baremos auditables y autorizaciÃ³n legal explÃ­cita para reproducir cuadernillo y baremos en tesis universitarias (DSpace), consulta clÃ­nica (formulaciÃ³n de caso), selecciÃ³n y desarrollo en RR. HH. (multimÃ©todo), orientaciÃ³n educativa e investigaciÃ³n. NingÃºn inventario Big Five â€”abierto ni comercialâ€” emite un diagnÃ³stico psiquiÃ¡trico DSM-5/CIE-11 por sÃ­ solo; en decisiones forenses o de alto impacto que exijan baremos nacionales probabilÃ­sticos o escalas especÃ­ficas de simulaciÃ³n (p. ej. MMPI-3/PAI), BF-ES debe complementarse con instrumentos especÃ­ficos y juicio profesional.
 
 ---
 
 ## 4. Consorcio Normativo Abierto (Manual BF-ES v2.0)
 
-Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estratificados por país, sexo y edad en la Edición v2.0 del Manual Técnico (con DOI propio en Zenodo), tesistas, docentes e investigadores pueden participar en dos momentos en https://somosbivec.com/colaborar/:
+Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estratificados por paÃ­s, sexo y edad en la EdiciÃ³n v2.0 del Manual TÃ©cnico (con DOI propio en Zenodo), tesistas, docentes e investigadores pueden participar en dos momentos en https://somosbivec.com/colaborar/:
 
-1. Aporte de matriz anonimizada (al concluir la recolección): Se admiten archivos .xlsx o .csv con los 120 ítems (1-5) y variables demográficas agregadas (país, edad, sexo) provenientes de aplicaciones con consentimiento informado (Anexo 3 CEISH/IRB). El navegador descarta localmente columnas identificables (nombres, correos, documentos) y emite un código comprobante verificable (`BIVEC-AAAA-XXXX`) para anexos de tesis.
-2. Registro de tesis o publicación (al defender o publicar): Vinculando el enlace del repositorio universitario (DSpace), DOI u ORCID con el código comprobante, el estudio se incorpora al registro público verificable (https://somosbivec.com/impacto/) y a los créditos nominativos e institucionales de la Edición v2.0 del Manual Técnico BF-ES en Zenodo.
+1. Aporte de matriz anonimizada (al concluir la recolecciÃ³n): Se admiten archivos .xlsx o .csv con los 120 Ã­tems (1-5) y variables demogrÃ¡ficas agregadas (paÃ­s, edad, sexo) provenientes de aplicaciones con consentimiento informado (Anexo 3 CEISH/IRB). El navegador descarta localmente columnas identificables (nombres, correos, documentos) y emite un cÃ³digo comprobante verificable (`BIVEC-AAAA-XXXX`) para anexos de tesis.
+2. Registro de tesis o publicaciÃ³n (al defender o publicar): Vinculando el enlace del repositorio universitario (DSpace), DOI u ORCID con el cÃ³digo comprobante, el estudio se incorpora al registro pÃºblico verificable (https://somosbivec.com/impacto/) y a los crÃ©ditos nominativos e institucionales de la EdiciÃ³n v2.0 del Manual TÃ©cnico BF-ES en Zenodo.
 
 ---
 
-## 5. Archivos oficiales alojados en somosbivec.com y citación APA 7
+## 5. Archivos oficiales alojados en somosbivec.com y citaciÃ³n APA 7
 
-- Manual Técnico Completo PDF (39 págs.): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
+- Manual TÃ©cnico Completo PDF (39 pÃ¡gs.): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
 - Test Automatizado en Excel (sin macros): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx
 - Libro Maestro de Baremos en Excel (9 hojas): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx
 - Sintaxis Oficial SPSS (.sps): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps
@@ -64,10 +64,10 @@ Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estra
 - Anexo 1 (Cuadernillo y Hoja de Respuestas PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf
 - Anexo 2 (Tablas de Baremos y Hoja de Perfil PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
-- Clave de Corrección JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
+- Clave de CorrecciÃ³n JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
 
-Citación APA 7.ª edición:
-Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1-39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172
+CitaciÃ³n APA 7.Âª ediciÃ³n:
+Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas Â· IPIP-NEO-120). EdiciÃ³n Hispanohablante (Version 1.3.0, pp. 1-39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ Â· https://doi.org/10.5281/zenodo.25072172
 
 Fuente original del inventario (citar conjuntamente):
 Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78-89. https://doi.org/10.1016/j.jrp.2014.05.003
